@@ -4,7 +4,7 @@
 **Scope:** corpus only. No appliance lowering, no quantization, no fixed-point work.
 **Snapshot:** Sol 4129 (Marte Standard Sol) · **Settlement:** Aurelia Commons
 **Registry:** `aurelia-commons-geo-v1` (HITL-owned, read-only)
-**Date:** 2026-12-04 · **Corpus commit:** `1851b2d` · **Seal:** pending (`aurelia-civic-v1`).
+**Date:** 2026-12-04 · **Corpus commit:** `1851b2d` · **Seal:** `aurelia-civic-v1`.
 
 ---
 
