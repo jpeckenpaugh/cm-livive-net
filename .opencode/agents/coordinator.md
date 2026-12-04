@@ -56,6 +56,9 @@ permissions:
   - action: shell
     resource: ".venv/bin/python scripts/render_scenario.py*"
     effect: allow
+  - action: shell
+    resource: ".venv/bin/python scripts/extract_pdf_text.py*"
+    effect: allow
   - action: subagent
     resource: "author"
     effect: allow
@@ -120,3 +123,15 @@ read-only engine module and anchors its permitted output root at this repository
 so scenarios outside the engine can render. Add `--brand-yaml` only when the
 scenario has an approved brand file; omit `--illustrations-yaml` when the run has
 no illustrations.
+
+## Page-text verification
+
+For matrix page verification, extract page-marked text outside the ingestion tree:
+
+```sh
+.venv/bin/python scripts/extract_pdf_text.py \
+  --pdf-dir scenarios/<slug>/documents/pdf \
+  --out-dir scenarios/<slug>/reports/pagetext
+```
+
+Read the per-document `.txt` files. Do not copy this text into `documents/`.

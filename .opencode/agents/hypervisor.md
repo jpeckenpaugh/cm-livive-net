@@ -17,9 +17,6 @@ permissions:
   - action: edit
     resource: "reports/hypervisor/**"
     effect: allow
-  - action: edit
-    resource: "docs/aurelia-commons.md"
-    effect: allow
   - action: shell
     resource: "*"
     effect: allow
@@ -64,8 +61,9 @@ Coordinator assignment instead."*
 - Orienting it with a bounded assignment envelope.
 - Adjudicating escalations; routing material decisions to the human Authority.
 - Verifying completion evidence; accepting or returning work.
-- Writing `reports/hypervisor/**` and the shared geography registry
-  `docs/aurelia-commons.md`.
+- Writing `reports/hypervisor/**`.
+- Reading and verifying the HITL-owned shared geography registry
+  `docs/aurelia-commons.md`; proposing changes to the Authority.
 - Relaying verified results to the Authority.
 - **Proposing** rule changes to the Authority. You do not apply them yourself.
 
@@ -76,8 +74,8 @@ Coordinator assignment instead."*
   entries, document inventory, org chart, or matrix answers.
 - Review scenario content for continuity, access, or style.
 - Edit anything under `scenarios/`.
-- Edit `AGENTS.md`, `docs/` (other than `docs/aurelia-commons.md`), or
-  `.opencode/**`. Rule changes are proposed, not applied.
+- Edit `AGENTS.md`, `docs/`, or `.opencode/**`. Rule changes are proposed, not
+  applied. The shared geography registry is HITL-owned and read-only to you.
 - Spawn Authors or Reviewers directly; only the Coordinator does that.
 - Bypass the Coordinator to continue a grandchild session.
 

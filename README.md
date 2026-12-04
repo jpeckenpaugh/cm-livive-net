@@ -58,6 +58,7 @@ AGENTS.md                       binding rules loaded by every agent
 docs/
   hypervisor-protocol.md        state machine, envelopes, gates, failure modes
   scenario-isolation.md         one-scenario-per-coordinator and concurrency rules
+  aurelia-commons.md            HITL-owned shared geography registry
 .opencode/
   opencode.json                 project config (subagent depth)
   agents/
@@ -68,6 +69,7 @@ docs/
     superdo.md                  break-glass only; not used in supervised runs
 scripts/
   render_scenario.py            repo-root render wrapper (anchors engine output root)
+  extract_pdf_text.py           read-only page-text extraction for matrix verification
   release_seal.py               nested Merkle seal and verifier
 releases/
   <tag>/
@@ -110,7 +112,9 @@ file bytes → file leaves → group roots → corpus Merkle root → manifest s
 ```
 
 This is a tamper-evident content seal, not an identity signature. Add a GPG or SSH
-signature to the tag if authorship must be proven.
+signature to the tag if authorship must be proven. The seal covers the Cafe Marte
+release only; later docs, scripts, and TODO 02 changes do not alter it, and
+`verify` should still pass.
 
 Current seal: **`cafe-marte-v1`**, 42 files, 561,229 bytes.
 
@@ -163,14 +167,18 @@ The complete rules are in [`AGENTS.md`](AGENTS.md). In short:
   matrix (60 page-verified), G0–G6 passed on evidence. Tag `cafe-marte-v1`; seal
   `7e971bf781adc65bcf3d00cc14e7c3bbcfd68639d5a9d666968f3c339f08f248`.
 - Next: TODO 02 — two concurrent civic scenarios (Public Library and City Hall) in
-  Aurelia Commons, with the shared geography registry written first.
+  Aurelia Commons. Prepared: shared registry written, page-text extraction
+  allowlisted, comment-box/quarantine seam specified in
+  `todo/hypervisor/02-two-scenarios.md`.
 
 ## Documentation
 
 - [AGENTS.md](AGENTS.md) — binding rules for all agents.
 - [docs/hypervisor-protocol.md](docs/hypervisor-protocol.md) — protocol detail.
 - [docs/scenario-isolation.md](docs/scenario-isolation.md) — isolation and concurrency.
+- [docs/aurelia-commons.md](docs/aurelia-commons.md) — HITL-owned shared geography.
 - [releases/cafe-marte-v1/SEAL.txt](releases/cafe-marte-v1/SEAL.txt) — current release seal.
 - `scripts/release_seal.py` — nested Merkle seal and verifier.
+- `scripts/extract_pdf_text.py` — page-text extraction for matrix verification.
 - `rag-data-synthesizer/docs/corpus-generation-workflow.md` — the upstream
   authoring workflow this experiment supervises.

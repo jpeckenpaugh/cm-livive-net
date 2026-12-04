@@ -212,7 +212,7 @@ ledger. This is enforced by **permissions**, not just by instruction.
 
 | Seat | Local read | Edit | Shell | Subagent | Web / browser / MCP |
 |---|---|---|---|---|---|
-| **Hypervisor** | all | `reports/hypervisor/**` and `docs/aurelia-commons.md`; rule changes proposed only | yes | `coordinator` only | allowed for tooling only, never for content |
+| **Hypervisor** | all | `reports/hypervisor/**` only; rule changes proposed | yes | `coordinator` only | allowed for tooling only, never for content |
 | **Coordinator** | all | plan, staff, ledger, brand, reports, evaluation under its scenario | narrow allowlist (git status/diff/log, ls, renderer) | `author`, `reviewer` | **denied** |
 | **Author** | all | `scenarios/**/documents/markdown/**` only | denied | denied | **denied** |
 | **Reviewer** | all | denied | denied | denied | **denied** |
@@ -234,10 +234,15 @@ Consequences:
 | `documents/markdown/**` | Author | read and spot-check only |
 | reviewer findings | Reviewer | read and verify only |
 | `AGENTS.md`, `docs/**`, `.opencode/**` | Human Authority | propose only |
+| `docs/aurelia-commons.md` (shared geography) | Human Authority | read and verify only; propose changes |
 | `reports/hypervisor/**`, gate decisions | Hypervisor | write |
 
 A pre-populated scenario artifact is a boundary breach even if labelled
 "proposed." The Coordinator must independently derive and own it.
+
+Matrix rows that depend on rendered pages are verified from page-marked text
+produced by `scripts/extract_pdf_text.py` and kept under
+`scenarios/<slug>/reports/pagetext/`, outside the ingestion tree.
 
 If a task appears to require an outside source, the correct response is to stop
 and escalate. The answer is either already in the corpus, deliberately unknown,

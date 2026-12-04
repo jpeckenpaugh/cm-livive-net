@@ -36,13 +36,16 @@ even as a "proposed" seed. A pre-filled file is a boundary breach.
 | Asset | Access |
 |---|---|
 | `rag-data-synthesizer/` (submodule) | read-only for everyone; never modify |
+| `docs/aurelia-commons.md` | read-only ground truth; HITL owns changes |
 | `AGENTS.md`, `docs/` | read-only for everyone; Human Authority owns changes |
 | `.opencode/agents/` | read-only for everyone; Human Authority owns changes |
 | `LICENSE` | read-only |
 
 A Coordinator may read the engine docs and other scenarios' **structure** as a
 pattern reference. It may never copy facts, names, IDs, or prose from another
-scenario.
+scenario. Cross-entity facts come only from `docs/aurelia-commons.md`; a
+Coordinator may not invent neighbouring-entity facts or read another scenario's
+internal corpus to answer them.
 
 ## 3. Document IDs and namespaces
 
@@ -51,8 +54,8 @@ Each scenario uses its own stable prefix:
 | Scenario | Prefix | Example |
 |---|---|---|
 | Cafe Marte | `CM-` | `CM-OPS-003` |
-| Lunar bakery | `LB-` | `LB-OPS-002` |
-| Orbital repair | `OR-` | `OR-HR-001` |
+| Aurelia Public Library | `PL-` | `PL-OPS-002` |
+| Aurelia City Hall | `CH-` | `CH-HR-001` |
 
 IDs are unique within a scenario and never reused across scenarios. Ledger entry
 IDs follow the same prefix (`CME-001`, `LBE-001`). Query IDs follow the scenario
@@ -81,6 +84,19 @@ Rules:
 - Do not edit PDFs by hand; edit Markdown and re-render.
 - The engine's own venv/requirements are shared read-only; do not install into it
   per scenario.
+
+### Page-text verification
+
+Matrix rows that depend on rendered pages are verified from extracted text:
+
+```sh
+.venv/bin/python scripts/extract_pdf_text.py \
+  --pdf-dir scenarios/<slug>/documents/pdf \
+  --out-dir scenarios/<slug>/reports/pagetext
+```
+
+The output is page-marked UTF-8 text under `reports/pagetext/`, outside the PDF
+ingestion tree. It is verification evidence, not corpus content.
 
 ## 5. Report namespacing
 
