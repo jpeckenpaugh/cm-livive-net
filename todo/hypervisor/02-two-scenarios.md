@@ -1,6 +1,6 @@
 # TODO 02 — Two Concurrent Civic Scenarios
 
-**Status:** ready — preconditions prepared
+**Status:** complete — committed at `1851b2d`; seal pending
 **Owner:** Hypervisor
 **Authority:** Human in the Loop (HITL)
 **Scope:** corpus only — no appliance lowering; produce a lowering-readiness note.
@@ -96,7 +96,20 @@ negatives), de-anonymization (`T0/T1/T2`), redaction, and quarantine/escalation.
 - [x] `scripts/render_scenario.py` available and allowlisted.
 - [x] `scripts/extract_pdf_text.py` available and allowlisted for the Coordinator.
 - [x] Isolation rules updated for `PL-` and `CH-`.
-- [ ] Hypervisor checks G0a/G0b for this run.
+- [x] Hypervisor checks G0a/G0b for this run.
+
+## Result (completed)
+
+- Commit `1851b2d`: both scenarios, PDFs, matrices, reports, page text, Hypervisor
+  logs, and the comparative report.
+- Aurelia Public Library and Aurelia City Hall each reached G6: 12 documents and
+  12 PDFs each (57 + 47 pages), hashes and index links verified.
+- Comparative report: `reports/hypervisor/todo-02-comparative.md`.
+- Verdict: **GO for corpus scale-out; NO-GO for appliance lowering.**
+- M-06: the Library governance document reproduces the evaluation legend in
+  `PL-ADM-001` §3.7; accepted as a v1 defect, cleanup before lowering.
+- Fiction notices and the page footer: accepted as a D-010 carry-over.
+- Seal `aurelia-civic-v1`: pending.
 
 ## Phases and gates
 

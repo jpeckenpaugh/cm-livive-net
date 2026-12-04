@@ -17,12 +17,15 @@ scenarios/<slug>/
   documents/
     markdown/
     pdf/
+    README.md
   evaluation/
     MATRIX.md
   reports/
+    pagetext/
+    lowering-readiness.md
 ```
 
-- `<slug>` is lowercase and stable: `cafe-marte`, `lunar-bakery`, `orbital-repair`.
+- `<slug>` is lowercase and stable: `cafe-marte`, `aurelia-library`, `aurelia-city-hall`.
 - No Coordinator writes outside its own directory.
 - The Hypervisor verifies each scenario independently.
 
@@ -46,6 +49,12 @@ pattern reference. It may never copy facts, names, IDs, or prose from another
 scenario. Cross-entity facts come only from `docs/aurelia-commons.md`; a
 Coordinator may not invent neighbouring-entity facts or read another scenario's
 internal corpus to answer them.
+
+During a concurrent run, a Coordinator may not read a sibling in-progress
+scenario's content at all. Structure-only reference applies only to completed
+scenarios and the read-only engine. Registry constants a scenario uses are
+recorded as derived ledger entries citing the registry ID; no other
+cross-scenario fact is duplicated.
 
 ## 3. Document IDs and namespaces
 
@@ -106,7 +115,12 @@ ingestion tree. It is verification evidence, not corpus content.
 | Content review | Coordinator / Reviewers | `scenarios/<slug>/reports/content-review.md` |
 | Approval record | Coordinator | `scenarios/<slug>/reports/content-approval.md` |
 | Rendering provenance | Renderer | `scenarios/<slug>/reports/rendering.json` |
+| Rendering re-check | Coordinator | `scenarios/<slug>/reports/rendering-verify.json` |
+| Page-marked text | Coordinator | `scenarios/<slug>/reports/pagetext/` |
+| Lowering readiness | Coordinator | `scenarios/<slug>/reports/lowering-readiness.md` |
 | Hypervisor log | Hypervisor | `reports/hypervisor/<slug>.md` |
+| HITL pack (when produced) | Hypervisor | `reports/hypervisor/<slug>-hitl-pack.md` |
+| Comparative report | Hypervisor | `reports/hypervisor/<run>-comparative.md` |
 
 The Hypervisor log is outside `scenarios/` so a Coordinator cannot accidentally
 overwrite it.
@@ -119,7 +133,7 @@ When two or more Coordinators run in parallel:
 2. **Separate ledgers.** No shared fact ledger; shared facts are duplicated only
    by explicit coordinator decision, never imported.
 3. **Separate render targets.** No shared output directories or report files.
-4. **No cross-reads of content.** Structure-only reference is allowed; facts are not.
+4. **No sibling content reads.** A Coordinator may not read a sibling in-progress scenario's content; structure-only reference applies only to completed scenarios and the engine.
 5. **Independent verification.** The Hypervisor checks each scenario on its own
    evidence; one passing does not imply the other.
 6. **No shared mutable tooling.** If a scenario needs a script change, the

@@ -86,6 +86,10 @@ You are the **Primary Coordinator** for exactly one scenario.
 - Use web search, web fetch, browsers, MCP, or any outside source. All scenario
   facts are invented by the model and recorded in the ledger.
 - Write outside your scenario directory or touch the engine submodule.
+- Read a sibling in-progress scenario's content. Cross-entity facts come only from
+  `docs/aurelia-commons.md`.
+- Use compound shell commands, pipes, `&&`, `;`, `find`, `echo`, or command
+  substitution. Run only the single allowlisted commands.
 
 ## Phase discipline
 

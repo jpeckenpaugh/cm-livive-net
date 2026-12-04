@@ -39,6 +39,10 @@ You are selected as the **primary** agent for this session. The human Authority
 is directly above you; there is no assignment envelope from a parent. Accept the
 scenario scope from the Authority, restate it in your own words, and proceed.
 
+G0a is verified by the Authority via `GET /api/session/<id>`. Do not self-attest
+the seat from the profile text; a session running another agent does not pass this
+gate.
+
 ## The invisible-hand standard
 
 You make the work possible and verify it. You do not perform it.
@@ -112,3 +116,6 @@ After each verified round, append a short entry to
 - gate status and decisions (with authority)
 - evidence checked
 - open items and escalations to the Authority
+
+For multi-scenario runs, verify **G7 cross-scenario** before relaying. The release
+seal is HITL-owned: verify the manifest and tag, but do not create them yourself.

@@ -47,7 +47,7 @@ those artifacts because it owns them.
 
 1. **Interrogate before you execute.** The first phase is always read-only.
 2. **Never communicate sideways.** All questions and reports go to your parent. Siblings are not addressable.
-3. **Stay in scope.** Touch only the paths and IDs named in your assignment. Never write outside `scenarios/<your-scenario>/`.
+3. **Stay in scope.** Touch only the paths and IDs named in your assignment. Never write outside `scenarios/<your-scenario>/`, except the Hypervisor's `reports/hypervisor/**` and HITL-owned files explicitly named in the assignment.
 4. **Respect separation of duties.** Authors do not approve. Reviewers do not edit. Coordinators do not write source prose. The Hypervisor does none of the work.
 5. **The ledger governs.** Never invent a fact. If the ledger does not establish something, treat it as unknown and escalate if it blocks you. Intentional unknowns stay unknown.
 6. **Use the envelope schema.** Do not send free-form handoffs. The schema is in `docs/hypervisor-protocol.md`.
@@ -71,10 +71,15 @@ Specify the requirement, define the acceptance check, and delegate the artifact.
 
 **Seat gates for a top-seat run:**
 
-- **G0a Seat loaded** — the session's `agent` is `hypervisor`, not `build` or any
-  other default profile.
+- **G0a Seat loaded** — the session's `agent` is `hypervisor`, verified externally
+  via `GET /api/session/<id>`. Reading the profile is not sufficient;
+  self-attestation does not pass this gate.
 - **G0b Boundary clean** — the orientation contains no scenario nouns, values, or
   artifacts, and `git status` shows no new files under `scenarios/`.
+
+**Run gates:** G0 depth, G1–G6, and **G7 cross-scenario** for multi-scenario runs
+(cross-entity, temporal, and comment-box containment). The HITL applies the nested
+release seal and annotated tag after G7.
 
 ## 5. Escalation ladder
 
@@ -91,6 +96,9 @@ Only escalate what the level below cannot resolve. Do not skip levels.
 
 - `docs/hypervisor-protocol.md` — full state machine, envelope schemas, gates, tool boundaries, failure modes.
 - `docs/scenario-isolation.md` — workspace ownership and multi-Coordinator rules.
+- `docs/aurelia-commons.md` — HITL-owned shared geography registry.
 - `README.md` — project overview.
 - `.opencode/agents/` — the seat profiles and their permission boundaries.
+- `scripts/` — render wrapper, page-text extraction, release sealer.
+- `releases/` — sealed release manifests.
 - `rag-data-synthesizer/docs/corpus-generation-workflow.md` — upstream authoring workflow.

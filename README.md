@@ -1,8 +1,9 @@
 # Supervised Corpus Synthesis
 
 An experiment in **top-down multi-agent corpus generation**. A single Hypervisor
-supervises a Primary Coordinator, which instantiates bounded Authors and
-independent Reviewers to build fictional document corpora for RAG testing.
+supervises one or more Primary Coordinators, each owning one scenario, and each
+Coordinator instantiates bounded Authors and independent Reviewers to build
+fictional document corpora for RAG testing.
 
 The first scenario is **Cafe Marte** — a fictional cafe on Mars. It is deliberately
 non-Earth (fictional settlement, fake currency, invented organisations) so that
@@ -23,8 +24,8 @@ You (Authority)
 Hypervisor
  │   instantiates, orients, adjudicates, verifies, relays
  ▼
-Primary Coordinator
- │   owns one scenario: plan, ledger, stages, integration, approval
+Primary Coordinator(s)
+ │   each owns one scenario: plan, ledger, stages, integration, approval
  ├──────────────┬──────────────┐
  ▼              ▼              ▼
 Author(s)    Reviewer(s)    Author(s)
@@ -32,7 +33,8 @@ Author(s)    Reviewer(s)    Author(s)
 
 Only the Hypervisor spawns Coordinators. Only a Coordinator spawns Authors and
 Reviewers. Authors and Reviewers are leaves: they never spawn and never
-communicate sideways.
+communicate sideways. Concurrent runs are supported: one Coordinator per scenario,
+with separate directories, ledgers, reports, and render targets.
 
 ## The protocol in one paragraph
 
@@ -83,10 +85,14 @@ scenarios/
     corpus.yml
     staff.yml
     fact-ledger.yaml
-    documents/markdown/
-    documents/pdf/
+    documents/
+      markdown/
+      pdf/
+      README.md                 generated document index
     evaluation/MATRIX.md
     reports/
+      pagetext/                 page-marked text for matrix verification
+      lowering-readiness.md
 ```
 
 ## What a run produces
@@ -96,6 +102,11 @@ Markdown sources, rendered PDFs, a document index, a rendering provenance report
 and a `(Query × Capability)` golden matrix. The matrix is human-authored during
 corpus validation and later frozen as integer golden vectors for a deterministic
 appliance.
+
+Where the brief requires it, a run also produces a public comment board, a
+moderation/consent/quarantine log, a non-capability ownership view, page-marked
+text for matrix verification, a lowering-readiness note, and — for concurrent
+runs — a comparative report.
 
 A released version is also sealed — see below.
 
@@ -122,6 +133,15 @@ Current seal: **`cafe-marte-v1`**, 42 files, 561,229 bytes.
 - Merkle root: `6d3f8061e6a1429600d029bbdafd525801b680080abc69d8963b44c5d9f7a32d`
 - Seal: `7e971bf781adc65bcf3d00cc14e7c3bbcfd68639d5a9d666968f3c339f08f248`
 - Source commit: `2cca8792e8a06e6edf0aa43f1bb8a3ea13c8b970`
+
+**Pending civic seal:** `aurelia-civic-v1` will cover
+`scenarios/aurelia-library/`, `scenarios/aurelia-city-hall/`, and the Todo 02
+Hypervisor reports. It has not been applied yet.
+
+**Known v1 notes for the civic release:** the Library governance document
+reproduces the evaluation legend in `PL-ADM-001` §3.7 (M-06), accepted as a v1
+defect with cleanup before appliance lowering; the fiction notices and page
+footer are accepted as a D-010 carry-over.
 
 Verify at any time:
 
@@ -166,10 +186,13 @@ The complete rules are in [`AGENTS.md`](AGENTS.md). In short:
 - **Cafe Marte v1:** released and sealed. 10 sources, 10 PDFs (39 pages), 65-cell
   matrix (60 page-verified), G0–G6 passed on evidence. Tag `cafe-marte-v1`; seal
   `7e971bf781adc65bcf3d00cc14e7c3bbcfd68639d5a9d666968f3c339f08f248`.
-- Next: TODO 02 — two concurrent civic scenarios (Public Library and City Hall) in
-  Aurelia Commons. Prepared: shared registry written, page-text extraction
-  allowlisted, comment-box/quarantine seam specified in
-  `todo/hypervisor/02-two-scenarios.md`.
+- **Todo 02:** complete and committed at `1851b2d`. Aurelia Public Library and
+  Aurelia City Hall, 12 sources and 12 PDFs each (57 + 47 pages), both G6,
+  isolation and copied-fact scan passed. Comparative result: **GO for scale-out,
+  NO-GO for appliance lowering**. Seal `aurelia-civic-v1` pending.
+- **Pre-lowering items:** M-06 evaluation legend in `PL-ADM-001` §3.7; boilerplate
+  similarity (139 shared 8-grams vs Cafe Marte); four intentional unknowns remain
+  unanswered.
 
 ## Documentation
 
@@ -177,6 +200,8 @@ The complete rules are in [`AGENTS.md`](AGENTS.md). In short:
 - [docs/hypervisor-protocol.md](docs/hypervisor-protocol.md) — protocol detail.
 - [docs/scenario-isolation.md](docs/scenario-isolation.md) — isolation and concurrency.
 - [docs/aurelia-commons.md](docs/aurelia-commons.md) — HITL-owned shared geography.
+- [todo/hypervisor/02-two-scenarios.md](todo/hypervisor/02-two-scenarios.md) — Todo 02 run order and result.
+- [reports/hypervisor/todo-02-comparative.md](reports/hypervisor/todo-02-comparative.md) — Library/City Hall comparison.
 - [releases/cafe-marte-v1/SEAL.txt](releases/cafe-marte-v1/SEAL.txt) — current release seal.
 - `scripts/release_seal.py` — nested Merkle seal and verifier.
 - `scripts/extract_pdf_text.py` — page-text extraction for matrix verification.

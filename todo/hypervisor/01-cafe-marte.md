@@ -1,6 +1,6 @@
 # TODO 01 — Cafe Marte Experiment
 
-**Status:** ready
+**Status:** complete — released and sealed (tag `cafe-marte-v1`)
 **Owner:** Hypervisor (primary seat)
 **Authority:** Human in the Loop (HITL)
 **Scenario:** `scenarios/cafe-marte/`
@@ -8,6 +8,13 @@
 **Scope:** corpus only — no appliance lowering.
 
 > Read-only to the Hypervisor. Status is updated by the Authority.
+
+## Release record
+
+- Corpus commit `2cca879`; seal commit `56e37a0`; tag `cafe-marte-v1`.
+- Seal `7e971bf781adc65bcf3d00cc14e7c3bbcfd68639d5a9d666968f3c339f08f248`.
+- HITL pack `reports/hypervisor/cafe-marte-hitl-pack.md`.
+- Status: complete and released.
 
 ## Objective
 

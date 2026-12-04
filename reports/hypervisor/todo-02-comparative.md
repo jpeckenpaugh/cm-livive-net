@@ -4,7 +4,7 @@
 **Scope:** corpus only. No appliance lowering, no quantization, no fixed-point work.
 **Snapshot:** Sol 4129 (Marte Standard Sol) · **Settlement:** Aurelia Commons
 **Registry:** `aurelia-commons-geo-v1` (HITL-owned, read-only)
-**Date:** 2026-12-04 · **No commit, no push, no tag.**
+**Date:** 2026-12-04 · **Corpus commit:** `1851b2d` · **Seal:** pending (`aurelia-civic-v1`).
 
 ---
 
@@ -22,8 +22,9 @@ authorities and different privacy subjects per institution.
 Two observations temper the result and are carried into the pre-lowering list:
 1. **Boilerplate similarity** in governance-convention language across the three
    corpora (no facts, names, or IDs; see §7).
-2. **Evaluation vocabulary in source prose** (`PL-ADM-001` §3.7 and the City Hall
-   equivalent) is retrieval noise (M-06).
+2. **Evaluation legend in source prose:** the Library's `PL-ADM-001` §3.7
+   reproduces the eight-code legend (M-06); City Hall does not. Accepted as a v1
+   defect, cleanup before lowering.
 
 ---
 
@@ -225,8 +226,8 @@ a promotional newsletter, and the controlling resolution/schedule.
 
 **Changes recommended before appliance lowering**
 1. Reduce administrative boilerplate similarity (§7).
-2. Keep the evaluation legend out of ingestion prose, or accept the retrieval
-   noise and filter it (M-06).
+2. Remove the Library evaluation legend (`PL-ADM-001` §3.7) before lowering; M-06
+   is accepted for v1.
 3. Model unresolved external decisions as `∅`, not as missing rows.
 4. Preserve the registry as an external, read-only source; do not fold adjacency
    into either corpus.

@@ -180,7 +180,7 @@ A gate is a decision the parent records before the next stage starts.
 
 | Gate | After | Passes when |
 |---|---|---|
-| **G0a Seat** | before first output | the session's `agent` is `hypervisor`, not a default profile |
+| **G0a Seat** | before first output | the session's `agent` is `hypervisor`, verified externally via `GET /api/session/<id>`; self-attestation does not pass |
 | **G0b Boundary** | before assignment | orientation contains no scenario content; no files under `scenarios/` |
 | **G0 Depth** | environment probe | a Coordinator can spawn a worker |
 | **G1 Interrogation** | assignment | every blocking question has a decision or is explicitly deferred |
@@ -189,6 +189,8 @@ A gate is a decision the parent records before the next stage starts.
 | **G4 Review** | independent review | findings resolved or explicitly accepted; integration audit clean |
 | **G5 Approval** | ledger + docs | canonical facts, unknowns, and conflicts agree across sources |
 | **G6 Render** | PDFs + matrix | hashes match, links resolve, matrix cells verified |
+| **G7 Cross-scenario** | multi-scenario runs | cross-entity, temporal, and comment-box containment rows verified; no sibling fact leak |
+| **G8 Seal** | after G7 (HITL) | nested Merkle manifest verified; annotated tag applied and pushed |
 
 A failed gate never proceeds on verbal assurance; it proceeds on evidence.
 
@@ -225,6 +227,10 @@ Consequences:
 - `execute` (Code Mode) is unavailable to the Coordinator and below, which also
   removes the browser and `google_search` surfaces.
 - No MCP server is configured; none may be added for scenario work.
+
+Shell allowlists match **single commands**. Compound commands, pipes, `&&`, `;`,
+`find`, `echo`, and command substitution are rejected. Use `read`/`glob`/`grep`
+for discovery, and run only the exact allowlisted commands.
 
 ### Artifact ownership
 
@@ -275,6 +281,7 @@ role that should have produced it.
 | **Phantom fact** | value absent from the ledger | reject; add to omissions or escalate |
 | **Scope creep** | edits outside `scenarios/<slug>/` | revert; report; tighten exclusions |
 | **Premature execution** | edits during interrogation | discard; re-run interrogation clean |
+| **Seat mismatch / self-attestation** | session agent is `build` or another default; orientation claims G0a pass from reading the profile | discard the run; verify via `GET /api/session/<id>`; relaunch with the correct agent |
 | **Unverified relay** | parent repeats a child claim without evidence | hold acceptance until evidence is produced |
 
 ## 9. Round structure
@@ -292,8 +299,10 @@ There is no continuous background watching; visibility is through reports.
 
 ## 10. Minimum acceptance checklist
 
-- [ ] Session agent is `hypervisor` (G0a).
+- [ ] Session agent is `hypervisor` (G0a), verified via `GET /api/session/<id>`.
 - [ ] Orientation contains no scenario content and no `scenarios/` files exist (G0b).
+- [ ] G7 cross-scenario verified for multi-scenario runs.
+- [ ] HITL seal applied after G7 for a release.
 - [ ] Assignment, interrogation, resolution, and completion envelopes all present.
 - [ ] Every blocking question has a decision with an authority.
 - [ ] Interrogation phase produced no file changes.

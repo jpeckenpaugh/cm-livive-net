@@ -2,6 +2,10 @@
 
 Use this to start a run. The prompt is deliberately **scope-only**.
 
+> This file records the Cafe Marte launch. For a new run, replace the scenario,
+> the TODO file, and the prior decisions; the seat-selection and G0a checks still
+> apply.
+
 ## G0a — select the seat
 
 The session must actually run the `hypervisor` profile. A prompt that says "you
@@ -13,6 +17,10 @@ are the Hypervisor" does **not** load the profile.
 ```sh
 opencode run --agent hypervisor --title "cafe-marte orientation" "<prompt>"
 ```
+
+- API (most reliable for detached runs): create the session with `POST /api/session`
+  (`agent: hypervisor`, model `opencode-go/deepseek-v4.1-flash`), send the prompt
+  with `POST /api/session/<id>/prompt`, then verify the seat.
 
 Verify before trusting the run:
 
