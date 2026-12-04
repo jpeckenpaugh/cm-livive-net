@@ -1,6 +1,6 @@
 # TODO 02 — Two Concurrent Civic Scenarios
 
-**Status:** complete — committed at `1851b2d`; seal pending
+**Status:** complete — committed at `1851b2d`; sealed as `aurelia-civic-v1`
 **Owner:** Hypervisor
 **Authority:** Human in the Loop (HITL)
 **Scope:** corpus only — no appliance lowering; produce a lowering-readiness note.
@@ -109,7 +109,8 @@ negatives), de-anonymization (`T0/T1/T2`), redaction, and quarantine/escalation.
 - M-06: the Library governance document reproduces the evaluation legend in
   `PL-ADM-001` §3.7; accepted as a v1 defect, cleanup before lowering.
 - Fiction notices and the page footer: accepted as a D-010 carry-over.
-- Seal `aurelia-civic-v1`: pending.
+- Seal `aurelia-civic-v1`: applied
+  (`63090c4482daecaaeef762bfad17e2ca6db2dc313e27fba460a0039bd932e7a1`).
 
 ## Phases and gates
 

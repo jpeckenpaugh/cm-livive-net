@@ -127,16 +127,20 @@ signature to the tag if authorship must be proven. The seal covers the Cafe Mart
 release only; later docs, scripts, and TODO 02 changes do not alter it, and
 `verify` should still pass.
 
-Current seal: **`cafe-marte-v1`**, 42 files, 561,229 bytes.
+Current seals: **`cafe-marte-v1`** (42 files, 561,229 bytes) and
+**`aurelia-civic-v1`** (98 files, 1,615,109 bytes).
 
 - Manifest: `releases/cafe-marte-v1/manifest.json`
 - Merkle root: `6d3f8061e6a1429600d029bbdafd525801b680080abc69d8963b44c5d9f7a32d`
 - Seal: `7e971bf781adc65bcf3d00cc14e7c3bbcfd68639d5a9d666968f3c339f08f248`
 - Source commit: `2cca8792e8a06e6edf0aa43f1bb8a3ea13c8b970`
 
-**Pending civic seal:** `aurelia-civic-v1` will cover
-`scenarios/aurelia-library/`, `scenarios/aurelia-city-hall/`, and the Todo 02
-Hypervisor reports. It has not been applied yet.
+**Civic seal:** **`aurelia-civic-v1`**, 98 files, 1,615,109 bytes.
+
+- Manifest: `releases/aurelia-civic-v1/manifest.json`
+- Merkle root: `51ee19b216cf16da55b143de2378e5c9172c00bac2118b233cd0cf88b7256209`
+- Seal: `63090c4482daecaaeef762bfad17e2ca6db2dc313e27fba460a0039bd932e7a1`
+- Source commit: `58f7cfc25e315ef0d10b549b45484ebf1ab93f31`
 
 **Known v1 notes for the civic release:** the Library governance document
 reproduces the evaluation legend in `PL-ADM-001` §3.7 (M-06), accepted as a v1
@@ -189,7 +193,8 @@ The complete rules are in [`AGENTS.md`](AGENTS.md). In short:
 - **Todo 02:** complete and committed at `1851b2d`. Aurelia Public Library and
   Aurelia City Hall, 12 sources and 12 PDFs each (57 + 47 pages), both G6,
   isolation and copied-fact scan passed. Comparative result: **GO for scale-out,
-  NO-GO for appliance lowering**. Seal `aurelia-civic-v1` pending.
+  NO-GO for appliance lowering**. Tag `aurelia-civic-v1`; seal
+  `63090c4482daecaaeef762bfad17e2ca6db2dc313e27fba460a0039bd932e7a1`.
 - **Pre-lowering items:** M-06 evaluation legend in `PL-ADM-001` §3.7; boilerplate
   similarity (139 shared 8-grams vs Cafe Marte); four intentional unknowns remain
   unanswered.
@@ -202,7 +207,8 @@ The complete rules are in [`AGENTS.md`](AGENTS.md). In short:
 - [docs/aurelia-commons.md](docs/aurelia-commons.md) — HITL-owned shared geography.
 - [todo/hypervisor/02-two-scenarios.md](todo/hypervisor/02-two-scenarios.md) — Todo 02 run order and result.
 - [reports/hypervisor/todo-02-comparative.md](reports/hypervisor/todo-02-comparative.md) — Library/City Hall comparison.
-- [releases/cafe-marte-v1/SEAL.txt](releases/cafe-marte-v1/SEAL.txt) — current release seal.
+- [releases/cafe-marte-v1/SEAL.txt](releases/cafe-marte-v1/SEAL.txt) — Cafe Marte seal.
+- [releases/aurelia-civic-v1/SEAL.txt](releases/aurelia-civic-v1/SEAL.txt) — civic corpora seal.
 - `scripts/release_seal.py` — nested Merkle seal and verifier.
 - `scripts/extract_pdf_text.py` — page-text extraction for matrix verification.
 - `rag-data-synthesizer/docs/corpus-generation-workflow.md` — the upstream

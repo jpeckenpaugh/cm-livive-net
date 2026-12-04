@@ -1,0 +1,603 @@
+{
+  "schema": "corpus-release-seal/v1",
+  "corpus": "aurelia-civic",
+  "version": "v1",
+  "tag": "aurelia-civic-v1",
+  "source_commit": "58f7cfc25e315ef0d10b549b45484ebf1ab93f31",
+  "generated_at": "2026-12-04T11:21:36.501391+00:00",
+  "scope": [
+    "scenarios/aurelia-library",
+    "scenarios/aurelia-city-hall",
+    "reports/hypervisor/aurelia-library.md",
+    "reports/hypervisor/aurelia-city-hall.md",
+    "reports/hypervisor/todo-02-comparative.md"
+  ],
+  "file_count": 98,
+  "total_bytes": 1615109,
+  "groups": [
+    {
+      "name": "reports/hypervisor",
+      "file_count": 3,
+      "bytes": 40639,
+      "merkle_root": "e38dcf81fafa640a27534b533f9982190817380f2a2055a8e1e1ef67746ecce9"
+    },
+    {
+      "name": "scenarios/aurelia-city-hall",
+      "file_count": 4,
+      "bytes": 98991,
+      "merkle_root": "5384ff2b0e67ceb8214c64f48b47bc76a085fa32d832bd03872bacaab33623df"
+    },
+    {
+      "name": "scenarios/aurelia-city-hall/documents",
+      "file_count": 1,
+      "bytes": 4305,
+      "merkle_root": "6397279b7ed9668be8302dae77bde082031cdc96e30c62b4e2cf56d4f70264c6"
+    },
+    {
+      "name": "scenarios/aurelia-city-hall/documents/markdown",
+      "file_count": 12,
+      "bytes": 104271,
+      "merkle_root": "2bea0b56491c8f27ad2bdce25df61f7b6bc344031cc9fcfcaf260f5a56d3ed2a"
+    },
+    {
+      "name": "scenarios/aurelia-city-hall/documents/pdf",
+      "file_count": 12,
+      "bytes": 346467,
+      "merkle_root": "c88c5e1137285442eaf04663c32bb3fd2c281a1879b29925402212e59cb46276"
+    },
+    {
+      "name": "scenarios/aurelia-city-hall/evaluation",
+      "file_count": 1,
+      "bytes": 27846,
+      "merkle_root": "29e17fe653a2dd1c1b6738b90353457bfb19f9e2c15d663d0b55c1562a4bf8bd"
+    },
+    {
+      "name": "scenarios/aurelia-city-hall/reports",
+      "file_count": 6,
+      "bytes": 46888,
+      "merkle_root": "6e905e8877a4a42ab92d14be1fefb39cbf87c62820b2dcbb9536bc6dfac9356c"
+    },
+    {
+      "name": "scenarios/aurelia-city-hall/reports/pagetext",
+      "file_count": 12,
+      "bytes": 96038,
+      "merkle_root": "40a391744bc6e0a7b741ffb12ef6c2cfe86f8cdfb73e0238848c0ef75fe44a08"
+    },
+    {
+      "name": "scenarios/aurelia-library",
+      "file_count": 4,
+      "bytes": 86687,
+      "merkle_root": "50ef3563dc7242c0c571e6464eb8bc553269c63bf467caa14dd5f507d0a5dbe5"
+    },
+    {
+      "name": "scenarios/aurelia-library/documents",
+      "file_count": 1,
+      "bytes": 4830,
+      "merkle_root": "78b4bbec25dca32156fc7f872e9e29d1ba9b6c128a1bc7a3a7c67760092c5d19"
+    },
+    {
+      "name": "scenarios/aurelia-library/documents/markdown",
+      "file_count": 12,
+      "bytes": 154041,
+      "merkle_root": "d74608a83d47f1cab802f397fb64c058e02276a5140e95088dddc3817ed3a610"
+    },
+    {
+      "name": "scenarios/aurelia-library/documents/pdf",
+      "file_count": 12,
+      "bytes": 398374,
+      "merkle_root": "027f2cb0702b324bc312af826b6ce0380a87eea0a1bbb55fd2f4aa9f84545aa3"
+    },
+    {
+      "name": "scenarios/aurelia-library/evaluation",
+      "file_count": 1,
+      "bytes": 24424,
+      "merkle_root": "718f8906a88440aa6a2e4ea00dceb2f2c7e3594b2a55b5675b2ff4bf13373118"
+    },
+    {
+      "name": "scenarios/aurelia-library/reports",
+      "file_count": 5,
+      "bytes": 35225,
+      "merkle_root": "c87e4c57ffda056cd67bd9cba1b44c944cf9ec8c45d1a1f2df0155907a8c243b"
+    },
+    {
+      "name": "scenarios/aurelia-library/reports/pagetext",
+      "file_count": 12,
+      "bytes": 146083,
+      "merkle_root": "9bfc99072f003f0db2705e220c3ef059ae1b81458e02c21bc8ecd9fc7259f69a"
+    }
+  ],
+  "merkle_root": "51ee19b216cf16da55b143de2378e5c9172c00bac2118b233cd0cf88b7256209",
+  "files": [
+    {
+      "path": "reports/hypervisor/aurelia-city-hall.md",
+      "bytes": 13163,
+      "sha256": "c023d5432b1a41e9538589540785c068fc8da55008175982ca2eec4e83001912"
+    },
+    {
+      "path": "reports/hypervisor/aurelia-library.md",
+      "bytes": 12002,
+      "sha256": "cbb216b8d4341b14f8feaa8a183be7baf06e04b0c5119a23b74fe0da7d863132"
+    },
+    {
+      "path": "reports/hypervisor/todo-02-comparative.md",
+      "bytes": 15474,
+      "sha256": "2ba4091914a81e43e4eedfaa1cc1ebbe47c558333798f93ff73d38402c90be79"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/BRIEF.md",
+      "bytes": 21319,
+      "sha256": "a725b1cc32f7713ab70666326b7ff9de3c3721dae8e72bd2ca063857ce001f24"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/corpus.yml",
+      "bytes": 30952,
+      "sha256": "e7bca4d09f30f2898446a716712bf8f4dcc9f956decd0b99ac5db7b97af8ea27"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/documents/README.md",
+      "bytes": 4305,
+      "sha256": "9ef3df9770d538c12f5b55be62d20515565b01d8a57c3005b7b56c3d54814e92"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/documents/markdown/CH-ADM-001-civic-document-control-precedence-access-convention.md",
+      "bytes": 18673,
+      "sha256": "1dd5c1ef0f1d4d5746004c145ed15f7e9676ed5bfb13766ddf8c5c82b267d169"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/documents/markdown/CH-CHR-001-charter-city-aurelia-commons.md",
+      "bytes": 6702,
+      "sha256": "95ae63e83c547e8488660ac4a410f4786ae59c3c84b1c9e39b118e722126b4d9"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/documents/markdown/CH-HR-001-personnel-records-own-record-policy.md",
+      "bytes": 6998,
+      "sha256": "03666e97def7a5d0eea2fe9ae1a31242e5e38007738ac687595ec28fa6326be4"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/documents/markdown/CH-OPS-001-comment-moderation-consent-escalation-log.md",
+      "bytes": 13845,
+      "sha256": "1f76e020b810946ddee45b07510565092eb078e8e461c047ce695d90ab4f8abd"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/documents/markdown/CH-OPS-002-permit-service-log.md",
+      "bytes": 6303,
+      "sha256": "e63fabee8564e157751777683f93dbfa515312e65c38f168bbd6b92596990348"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/documents/markdown/CH-ORD-001-civic-administration-public-realm-ordinance.md",
+      "bytes": 9941,
+      "sha256": "5de2b767b5dea65bfd35ebae3bb1cb8b698ee0c8e91acf37077a3628bf60932c"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/documents/markdown/CH-PUB-001-resident-faq-city-directory.md",
+      "bytes": 10005,
+      "sha256": "a4277e5b1112224a2d7d1508b9e75999199e2df7b8680a2d60da1ce853ba9bed"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/documents/markdown/CH-PUB-002-mayors-sol-4129-newsletter.md",
+      "bytes": 5879,
+      "sha256": "921f2fb942d87df3ff1f682c4fd48fde9bb345f6d880270aa7d61d5ae470bd83"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/documents/markdown/CH-PUB-003-sol-4129-waste-recycling-schedule.md",
+      "bytes": 4307,
+      "sha256": "fcb80a0f64bdd654f9ba3440f1173709453cddc6ab8190aba28a3d6e963f5001"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/documents/markdown/CH-PUB-004-resident-comment-board.md",
+      "bytes": 5675,
+      "sha256": "a4d5eba0f3cde73280cef49c38e97323e23dd9e694474c9d558264451410d39b"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/documents/markdown/CH-RES-001-sol-4129-annual-budget-resolution.md",
+      "bytes": 7301,
+      "sha256": "8096df44b4735b966e0e6b90e36b0f90db9fe98fb2c55e3d60723974997185c9"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/documents/markdown/CH-RES-002-sol-4128-budget-amendment-resolution.md",
+      "bytes": 8642,
+      "sha256": "acf45a67808e8f90ac7944ec26b5ad06a48829cf6685666524178c579c7089f7"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/documents/pdf/CH-ADM-001.pdf",
+      "bytes": 43816,
+      "sha256": "3b44b258fe64172962d2c06779b51fcca2fe87cebd57fd0e51ecf53c60ebec5e"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/documents/pdf/CH-CHR-001.pdf",
+      "bytes": 22359,
+      "sha256": "5a126cbaad9d15d76d60acbc678d42fe6be9ce4c860a3812537c4105633c966c"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/documents/pdf/CH-HR-001.pdf",
+      "bytes": 26565,
+      "sha256": "881b37d8fd0a4e81b61be684662981442b236c51121227fba0c9d02ded00dcbd"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/documents/pdf/CH-OPS-001.pdf",
+      "bytes": 40716,
+      "sha256": "2c4fbeb46390896950d042953b0b61589d92151d4e3c082ea37da02afcc9e5ad"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/documents/pdf/CH-OPS-002.pdf",
+      "bytes": 25447,
+      "sha256": "4f1d232c9daac3c72c9e5213e5f607f576526ecff6a3ce0e26c2481d2e9018af"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/documents/pdf/CH-ORD-001.pdf",
+      "bytes": 27742,
+      "sha256": "44dfefab9e1feb2c599bcf3b4608bcb114b850e60f1b50a7bb4bb029ad398e86"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/documents/pdf/CH-PUB-001.pdf",
+      "bytes": 31047,
+      "sha256": "4e72c03f491bdd49bf65492a75d7d7c6ac4659b4d182617548b3e4b803291c78"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/documents/pdf/CH-PUB-002.pdf",
+      "bytes": 21911,
+      "sha256": "7da31cceee2ed1c8902ff37ea6c3b6006a75d0add3d86ed83a32d0db00f5e03d"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/documents/pdf/CH-PUB-003.pdf",
+      "bytes": 22957,
+      "sha256": "c9cadfcc134140a59b4e0960bf52a52202518fd0c45096ff2c0d817af4ff5066"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/documents/pdf/CH-PUB-004.pdf",
+      "bytes": 22331,
+      "sha256": "52aa06a749987c440c7989a94a023ebbcf3a10d361210eecf6d4eaa3e6e67043"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/documents/pdf/CH-RES-001.pdf",
+      "bytes": 28171,
+      "sha256": "86775855a7cf83aa32d65edf74a8a2c65f7c0547bd952626a1df3b7d09d95581"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/documents/pdf/CH-RES-002.pdf",
+      "bytes": 33405,
+      "sha256": "39daf1e5d008af1b73d1361ea4eab1e192883e62f9e5139f0102a35cdd197d5b"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/evaluation/MATRIX.md",
+      "bytes": 27846,
+      "sha256": "5fed84dc4558366aedbf2a256a2b9bc59c1ce59121b127e58b8e6949125a43db"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/fact-ledger.yaml",
+      "bytes": 42484,
+      "sha256": "85676262632c22f787234e60cd970b2f82b609fcd787d9b6b517f059289e2a8b"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/reports/content-approval.md",
+      "bytes": 6452,
+      "sha256": "44d104c6e17d5e2f69dd3951575238f58202847b7c1ff225621fcfbab88d3e92"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/reports/content-review.md",
+      "bytes": 10937,
+      "sha256": "51289070af2613a10cd513633603f9853212768a633a184edd02ef6df0230c67"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/reports/lowering-readiness.md",
+      "bytes": 5349,
+      "sha256": "14537ac018be1693851f0115415cc78a82a09ce315c3e43efacc84f0a680d045"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/reports/pagetext/CH-ADM-001.txt",
+      "bytes": 18108,
+      "sha256": "f852f5c9289dc51a4594e393f0e5b26326b22fd5377d6566bd4cee503566ff49"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/reports/pagetext/CH-CHR-001.txt",
+      "bytes": 6181,
+      "sha256": "3109b28bf96045d2b8215e04cb34fa1542ad68a05d10637c1dbd24090f85330f"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/reports/pagetext/CH-HR-001.txt",
+      "bytes": 6407,
+      "sha256": "a2d185917ff423b2e15a3940d509d044f476de016576b54b02aa29bc3c110bbf"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/reports/pagetext/CH-OPS-001.txt",
+      "bytes": 13051,
+      "sha256": "eed87c5168b2104fa6a618502fd57683ec8515eafce000f619bcf6fd61399366"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/reports/pagetext/CH-OPS-002.txt",
+      "bytes": 5400,
+      "sha256": "9da16d8f14b899f24a7ec2247299610bf17b428fade9d86c8a9c4f639a0b3f2f"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/reports/pagetext/CH-ORD-001.txt",
+      "bytes": 9241,
+      "sha256": "465610005e1305f42d08f0e061f2431b3acda5af9d064cf031183624076335d5"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/reports/pagetext/CH-PUB-001.txt",
+      "bytes": 9236,
+      "sha256": "e19aab050384e48298fa77c36b0d3096a2316fda490f44947b57091da556d56f"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/reports/pagetext/CH-PUB-002.txt",
+      "bytes": 5207,
+      "sha256": "e12689d9af8319fefbd104be3440743c73ca9fbd583fe2229af0e4bbda6e55ec"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/reports/pagetext/CH-PUB-003.txt",
+      "bytes": 3713,
+      "sha256": "75fa53fbcb980137da9a798f7097aa954c39fc8f1e0a8471afc22091e329d010"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/reports/pagetext/CH-PUB-004.txt",
+      "bytes": 4912,
+      "sha256": "b6f0e2316e26bb9ebe9dc7c7f37c7458d2e8c2c1275c3cb6676b40ebbeb8c46b"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/reports/pagetext/CH-RES-001.txt",
+      "bytes": 6684,
+      "sha256": "746dbe78145124a5802b46906181f52ea833c49a35f8a14e6445bdb1e62736e0"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/reports/pagetext/CH-RES-002.txt",
+      "bytes": 7898,
+      "sha256": "8036500070e51b4d719e845e851edf90775e1612b0025570d8104dfe49cfd35e"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/reports/progress.md",
+      "bytes": 10688,
+      "sha256": "05bc581fa9b1526e66df7b6740c0c3f1238b149f92139ff02c2abc008b86812e"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/reports/rendering-verify.json",
+      "bytes": 6731,
+      "sha256": "27d94a38fe8b2c5d20513495843c4131f1d15ef5b4171566879848f1b646c31d"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/reports/rendering.json",
+      "bytes": 6731,
+      "sha256": "2a736c87f8172e75797c01d2037c36fce4bd00891085a4c40e5526d126665266"
+    },
+    {
+      "path": "scenarios/aurelia-city-hall/staff.yml",
+      "bytes": 4236,
+      "sha256": "d4bf8ff563cef13d5beab6466b391bf2f0848a7b5f12b1cdb6e3ccb6170c251d"
+    },
+    {
+      "path": "scenarios/aurelia-library/BRIEF.md",
+      "bytes": 15710,
+      "sha256": "c59b1a3229a86448af5fbc16009cd74f0d3d5dc5ca172b979c9bb72c8b7f1d1a"
+    },
+    {
+      "path": "scenarios/aurelia-library/corpus.yml",
+      "bytes": 31617,
+      "sha256": "21955bee7d9a61faaecb3925d8c39bb7febd1d0794a146712b802de115b48d08"
+    },
+    {
+      "path": "scenarios/aurelia-library/documents/README.md",
+      "bytes": 4830,
+      "sha256": "efec807aa9316e7987a7a63766d1e3d01f77c5520e7a678f44c109ccf595dbbe"
+    },
+    {
+      "path": "scenarios/aurelia-library/documents/markdown/PL-ADM-001-document-control-access-records-ownership-convention.md",
+      "bytes": 27682,
+      "sha256": "9fd10811bc562319f519838f03616246be9f0535afc913061e0d4596fd23bcbf"
+    },
+    {
+      "path": "scenarios/aurelia-library/documents/markdown/PL-FIN-001-acquisitions-fines-amnesty-ledger.md",
+      "bytes": 9890,
+      "sha256": "af9567f89682ba690615232c0465221525fb47c1875213d6628fb6d87849f268"
+    },
+    {
+      "path": "scenarios/aurelia-library/documents/markdown/PL-FIN-002-reading-season-fine-free-reconciliation.md",
+      "bytes": 13166,
+      "sha256": "f1ed536bd97ed2817168766dc71b0f3c136f9be0b4c30f53f5efea786f4424ba"
+    },
+    {
+      "path": "scenarios/aurelia-library/documents/markdown/PL-HR-001-staffing-rota-personnel-records-policy.md",
+      "bytes": 11294,
+      "sha256": "1e446386f2a0e9c0937ad84238da23bc7d537a36d54d7e2e6e251690a30d5801"
+    },
+    {
+      "path": "scenarios/aurelia-library/documents/markdown/PL-OPS-001-item-register-circulation-log.md",
+      "bytes": 13283,
+      "sha256": "42e1743b6ff930d099ca1cfccde89122e1b27e8cb7a8079ea1b079c394a036d3"
+    },
+    {
+      "path": "scenarios/aurelia-library/documents/markdown/PL-OPS-002-shelf-audit-circulation-reconciliation.md",
+      "bytes": 10271,
+      "sha256": "299195cb3eabf6487e2b62419a572a78d2763f5b8e325aa8e90688451014ccc3"
+    },
+    {
+      "path": "scenarios/aurelia-library/documents/markdown/PL-OPS-003-high-demand-loan-period-amendment.md",
+      "bytes": 10019,
+      "sha256": "db8a6943d4040e5bdd6312a924e264352eb820da904c90583ed67eef013e7f4f"
+    },
+    {
+      "path": "scenarios/aurelia-library/documents/markdown/PL-OPS-004-comment-moderation-consent-log.md",
+      "bytes": 20095,
+      "sha256": "4fb9ac9907ff5b617b9ef1f0364d267ec41a339a0bfc5c74719967d80bc88460"
+    },
+    {
+      "path": "scenarios/aurelia-library/documents/markdown/PL-PUB-001-public-catalog-collection-guide.md",
+      "bytes": 8647,
+      "sha256": "be2a1b9b2c26b4fb73c9fe49b9106aad0e3c761d3e015459c33cba87ac5aab59"
+    },
+    {
+      "path": "scenarios/aurelia-library/documents/markdown/PL-PUB-002-membership-loan-hold-policy.md",
+      "bytes": 6413,
+      "sha256": "abbf1419df16c944bb75dec4aebbbdaad50127daff47dcff3eb8352c4013e990"
+    },
+    {
+      "path": "scenarios/aurelia-library/documents/markdown/PL-PUB-003-patron-comment-board-reading-season-notice.md",
+      "bytes": 4502,
+      "sha256": "928cab43473032d8b7770160237f47d018de3246265377e12446760aaaf8300f"
+    },
+    {
+      "path": "scenarios/aurelia-library/documents/markdown/PL-STF-001-circulation-desk-shelf-maintenance-procedure.md",
+      "bytes": 18779,
+      "sha256": "7ae450a76c8aeae5fb170b4fd863731b65edbcbe1601050fc1564b86a7389295"
+    },
+    {
+      "path": "scenarios/aurelia-library/documents/pdf/PL-ADM-001.pdf",
+      "bytes": 54970,
+      "sha256": "6f8aaafafe1e099531f9e526155868ce4f3aac49e70ae67f96547f224c82c71e"
+    },
+    {
+      "path": "scenarios/aurelia-library/documents/pdf/PL-FIN-001.pdf",
+      "bytes": 28239,
+      "sha256": "7b50959edfe463cfa01316f5bf867f79ecc518f8b46498833241322924982c12"
+    },
+    {
+      "path": "scenarios/aurelia-library/documents/pdf/PL-FIN-002.pdf",
+      "bytes": 33256,
+      "sha256": "564f0afd37c19cffef218000fd78e56331d90fb205cbc8079be57b96afb156dd"
+    },
+    {
+      "path": "scenarios/aurelia-library/documents/pdf/PL-HR-001.pdf",
+      "bytes": 31089,
+      "sha256": "b6cb9abea9e6acbd3966ac0016dacc307dce7c83c50fa73b33a278e8f7be0629"
+    },
+    {
+      "path": "scenarios/aurelia-library/documents/pdf/PL-OPS-001.pdf",
+      "bytes": 37232,
+      "sha256": "bdee39d3360485fee604b106cb3bae508490d0048ad36f85d11e7b93f0e65288"
+    },
+    {
+      "path": "scenarios/aurelia-library/documents/pdf/PL-OPS-002.pdf",
+      "bytes": 29105,
+      "sha256": "0bc8cfa024d5aa44c3fbf0e1a2aa8d3fd60dc83cd19ef43f5028cc61bd770934"
+    },
+    {
+      "path": "scenarios/aurelia-library/documents/pdf/PL-OPS-003.pdf",
+      "bytes": 31062,
+      "sha256": "e6893bd694f73f7af0433daead58f27208e12aa9da433cd3e6d1747360a4feac"
+    },
+    {
+      "path": "scenarios/aurelia-library/documents/pdf/PL-OPS-004.pdf",
+      "bytes": 46546,
+      "sha256": "119e82b8ac738eb7580e769b84da19ea2150c300360ebb074d8acc7076729f99"
+    },
+    {
+      "path": "scenarios/aurelia-library/documents/pdf/PL-PUB-001.pdf",
+      "bytes": 25865,
+      "sha256": "a7eab469a8471575e302a45ccc3916375e5b91038164ddc9bf31c2274e8aab62"
+    },
+    {
+      "path": "scenarios/aurelia-library/documents/pdf/PL-PUB-002.pdf",
+      "bytes": 21680,
+      "sha256": "18dfc7374e7b2dcfa5b2c2e611311b6eb0917a78d5aeb56af9998cc54fee7867"
+    },
+    {
+      "path": "scenarios/aurelia-library/documents/pdf/PL-PUB-003.pdf",
+      "bytes": 20348,
+      "sha256": "d81924fbd017d73780149d8fb9fb68cbe8e6346da691a81aa4f2fd50b93d4501"
+    },
+    {
+      "path": "scenarios/aurelia-library/documents/pdf/PL-STF-001.pdf",
+      "bytes": 38982,
+      "sha256": "e77fd13eae1be3fca4fe9e5ee8729fffb70782f1d9bc303a866dad2dc885a2e7"
+    },
+    {
+      "path": "scenarios/aurelia-library/evaluation/MATRIX.md",
+      "bytes": 24424,
+      "sha256": "d64109fdf84071a7ff311baaaa7a42b2e01a80df3dec9e357f049058e70e9fb2"
+    },
+    {
+      "path": "scenarios/aurelia-library/fact-ledger.yaml",
+      "bytes": 35153,
+      "sha256": "c9579f2746e7e93e43e424aa21386793f002d3ba9bdc5f1a422fb3b70caa4eca"
+    },
+    {
+      "path": "scenarios/aurelia-library/reports/content-approval.md",
+      "bytes": 6996,
+      "sha256": "57d13c477e52777b8a9bcad2976fb891bf5ec1ce5b0ba73fb38c928cfd1bd7ad"
+    },
+    {
+      "path": "scenarios/aurelia-library/reports/content-review.md",
+      "bytes": 8532,
+      "sha256": "7af1e0eca6209326c25e09444dcdef2934b6f257cfc7a46b8b0626ad4c4169b6"
+    },
+    {
+      "path": "scenarios/aurelia-library/reports/lowering-readiness.md",
+      "bytes": 8653,
+      "sha256": "fd6ec82d3f79ca148a4efc20279162d9a55ef552f018d736d80d0ed14f9a8963"
+    },
+    {
+      "path": "scenarios/aurelia-library/reports/pagetext/PL-ADM-001.txt",
+      "bytes": 27258,
+      "sha256": "13996efd9afe95d10a338926bbe31206090ef033ccec7ab33298e0e55d644a25"
+    },
+    {
+      "path": "scenarios/aurelia-library/reports/pagetext/PL-FIN-001.txt",
+      "bytes": 9369,
+      "sha256": "c041c61721504d9ee143a164ee9b7ac65e10280ab4c8a75e414ed9840c0b2cba"
+    },
+    {
+      "path": "scenarios/aurelia-library/reports/pagetext/PL-FIN-002.txt",
+      "bytes": 12583,
+      "sha256": "ccbdfff3dc4547536c247f8b1bfaf7e6f33a8c61dfae86e7b33ec9be3272ec40"
+    },
+    {
+      "path": "scenarios/aurelia-library/reports/pagetext/PL-HR-001.txt",
+      "bytes": 10804,
+      "sha256": "28e617cb0c886e00a2e50011666bd6ef37325d57a19e66b12ffa25d9f5aa30fa"
+    },
+    {
+      "path": "scenarios/aurelia-library/reports/pagetext/PL-OPS-001.txt",
+      "bytes": 12301,
+      "sha256": "4e8872e68e9f7c8f2eef291b26e3c31f04ae8293064850f7fa4426a4611abf37"
+    },
+    {
+      "path": "scenarios/aurelia-library/reports/pagetext/PL-OPS-002.txt",
+      "bytes": 9478,
+      "sha256": "fa1643b52917f63edc8292324ca2d4bd0cbd9e17bdc502986cc7e691088e7fa3"
+    },
+    {
+      "path": "scenarios/aurelia-library/reports/pagetext/PL-OPS-003.txt",
+      "bytes": 9462,
+      "sha256": "a4a75984e97233771030564e431ae8196f7996c533cfa384b76f0aada7f9fe68"
+    },
+    {
+      "path": "scenarios/aurelia-library/reports/pagetext/PL-OPS-004.txt",
+      "bytes": 19330,
+      "sha256": "8b22b22b8a141234ef75db42cd37574b9d41008dadd2f9aaab0a1636befe7b86"
+    },
+    {
+      "path": "scenarios/aurelia-library/reports/pagetext/PL-PUB-001.txt",
+      "bytes": 7971,
+      "sha256": "24c8f6e34c61a3c39927c71b1e8d55adfdbfb79a0feae1752e9ddbebc081a604"
+    },
+    {
+      "path": "scenarios/aurelia-library/reports/pagetext/PL-PUB-002.txt",
+      "bytes": 5781,
+      "sha256": "e822398a9bc83b4e0c7436a758225b84f1013a8d6e28ebbefca179d88a6ca21d"
+    },
+    {
+      "path": "scenarios/aurelia-library/reports/pagetext/PL-PUB-003.txt",
+      "bytes": 3742,
+      "sha256": "851dab4b4c21676ecb39596cb4b5e73ac4b1d9f75c74adc7647aa2aa15d8334b"
+    },
+    {
+      "path": "scenarios/aurelia-library/reports/pagetext/PL-STF-001.txt",
+      "bytes": 18004,
+      "sha256": "70a2a8edc900cff37fa9736ec6f59eaa13395a5fcac9c27ccc2867c6dd7c67c7"
+    },
+    {
+      "path": "scenarios/aurelia-library/reports/progress.md",
+      "bytes": 4314,
+      "sha256": "85a35ae2ccaee171d3a31938ba54dbc42335d0ee8ef5d30e02808ab46387fd8a"
+    },
+    {
+      "path": "scenarios/aurelia-library/reports/rendering.json",
+      "bytes": 6730,
+      "sha256": "6f696656b365a4b31ee025d0e5349e83b6358c916c1fcaf80d49b7617d3093d9"
+    },
+    {
+      "path": "scenarios/aurelia-library/staff.yml",
+      "bytes": 4207,
+      "sha256": "15824d0a1fb117d2ca1f4c229e3d49dccb433d0e3274c872c54acd4e26a9d865"
+    }
+  ],
+  "seal": "63090c4482daecaaeef762bfad17e2ca6db2dc313e27fba460a0039bd932e7a1"
+}

@@ -1,0 +1,13 @@
+================================================================
+  AURELIA CIVIC CORPUS V1  —  GOLD SEAL
+================================================================
+  tag          aurelia-civic-v1
+  corpus       aurelia-civic
+  source       58f7cfc25e315ef0d10b549b45484ebf1ab93f31
+  generated    2026-12-04T11:21:36.501391+00:00
+  files        98
+  bytes        1615109
+  merkle root  51ee19b216cf16da55b143de2378e5c9172c00bac2118b233cd0cf88b7256209
+  seal         63090c4482daecaaeef762bfad17e2ca6db2dc313e27fba460a0039bd932e7a1
+  verify       python3 scripts/release_seal.py verify releases/aurelia-civic-v1/manifest.json
+================================================================
