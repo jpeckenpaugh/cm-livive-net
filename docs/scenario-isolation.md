@@ -1,0 +1,123 @@
+# Scenario Isolation and Concurrency
+
+Rules that let multiple Primary Coordinators run at the same time without
+touching each other's work.
+
+## 1. Ownership
+
+Every scenario is a directory under `scenarios/` and has **exactly one**
+Coordinator with exclusive write authority.
+
+```
+scenarios/<slug>/
+  BRIEF.md
+  corpus.yml
+  staff.yml
+  fact-ledger.yaml
+  documents/
+    markdown/
+    pdf/
+  evaluation/
+    MATRIX.md
+  reports/
+```
+
+- `<slug>` is lowercase and stable: `cafe-marte`, `lunar-bakery`, `orbital-repair`.
+- No Coordinator writes outside its own directory.
+- The Hypervisor verifies each scenario independently.
+
+## 2. Shared, read-only assets
+
+| Asset | Access |
+|---|---|
+| `rag-data-synthesizer/` (submodule) | read-only for everyone; never modify |
+| `AGENTS.md`, `docs/` | read-only for everyone; Hypervisor owns changes |
+| `.opencode/agents/` | read-only for everyone; Hypervisor owns changes |
+| `LICENSE` | read-only |
+
+A Coordinator may read the engine docs and other scenarios' **structure** as a
+pattern reference. It may never copy facts, names, IDs, or prose from another
+scenario.
+
+## 3. Document IDs and namespaces
+
+Each scenario uses its own stable prefix:
+
+| Scenario | Prefix | Example |
+|---|---|---|
+| Cafe Marte | `CM-` | `CM-OPS-003` |
+| Lunar bakery | `LB-` | `LB-OPS-002` |
+| Orbital repair | `OR-` | `OR-HR-001` |
+
+IDs are unique within a scenario and never reused across scenarios. Ledger entry
+IDs follow the same prefix (`CME-001`, `LBE-001`). Query IDs follow the scenario
+(`CM-Q01`).
+
+## 4. Rendering
+
+Render with explicit paths into the scenario's own output directory:
+
+```sh
+.venv/bin/python rag-data-synthesizer/scripts/render_pdfs.py \
+  --input-dir scenarios/cafe-marte/documents/markdown \
+  --output-dir scenarios/cafe-marte/documents/pdf \
+  --corpus-yaml scenarios/cafe-marte/corpus.yml \
+  --brand-yaml scenarios/cafe-marte/brand.yml \
+  --illustrations-yaml scenarios/cafe-marte/illustrations.yml \
+  --report scenarios/cafe-marte/reports/rendering.json
+```
+
+Rules:
+
+- One render invocation per scenario; never point `--output-dir` at another scenario.
+- The render report lives under the scenario, not the repo root.
+- Do not edit PDFs by hand; edit Markdown and re-render.
+- The engine's own venv/requirements are shared read-only; do not install into it
+  per scenario.
+
+## 5. Report namespacing
+
+| Report | Owner | Path |
+|---|---|---|
+| Scenario progress | Coordinator | `scenarios/<slug>/reports/progress.md` |
+| Content review | Coordinator / Reviewers | `scenarios/<slug>/reports/content-review.md` |
+| Approval record | Coordinator | `scenarios/<slug>/reports/content-approval.md` |
+| Rendering provenance | Renderer | `scenarios/<slug>/reports/rendering.json` |
+| Hypervisor log | Hypervisor | `reports/hypervisor/<slug>.md` |
+
+The Hypervisor log is outside `scenarios/` so a Coordinator cannot accidentally
+overwrite it.
+
+## 6. Concurrency contract
+
+When two or more Coordinators run in parallel:
+
+1. **Separate directories.** Each gets a distinct `scenarios/<slug>/`.
+2. **Separate ledgers.** No shared fact ledger; shared facts are duplicated only
+   by explicit coordinator decision, never imported.
+3. **Separate render targets.** No shared output directories or report files.
+4. **No cross-reads of content.** Structure-only reference is allowed; facts are not.
+5. **Independent verification.** The Hypervisor checks each scenario on its own
+   evidence; one passing does not imply the other.
+6. **No shared mutable tooling.** If a scenario needs a script change, the
+   Hypervisor owns the change and records it once, outside any scenario.
+7. **Ordering.** Coordinators may start simultaneously. If they must share a
+   resource, the Hypervisor serialises that resource, not the scenarios.
+
+## 7. Failure handling
+
+- Cross-scenario write detected → revert, mark the round failed, re-run from the
+  last clean gate.
+- ID collision → reject the artifact; the scenario prefix decides ownership.
+- Shared-file edit → restore from the engine's committed state; report the breach.
+- Render contamination (one scenario's PDF contains another's facts) → delete the
+  output, re-render from source, audit the ledger.
+
+## 8. Checklist before a Coordinator starts
+
+- [ ] `scenarios/<slug>/` exists or is created by the Coordinator alone.
+- [ ] Prefix chosen and reserved.
+- [ ] No other Coordinator owns the directory.
+- [ ] Render paths point inside the scenario.
+- [ ] Report namespace is empty or owned.
+- [ ] Engine submodule is clean and read-only.
