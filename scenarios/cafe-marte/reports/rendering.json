@@ -1,0 +1,124 @@
+{
+  "renderer": "render_pdfs.py",
+  "python": "3.14.8",
+  "mistune": "3.3.4",
+  "weasyprint": "70.0",
+  "pyyaml": "6.0.3",
+  "pypdf": "6.19.0",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "pango": "1.58.2",
+  "report_mode": "rendered_outputs",
+  "sources_rendered": 10,
+  "documents": [
+    {
+      "document_id": "CM-ADM-001",
+      "source": "scenarios/cafe-marte/documents/markdown/CM-ADM-001-document-control-access-convention.md",
+      "source_sha256": "3b59d306ed78fba0902837ff08484035072fb3e751e434c63bde4ee99c53f0e2",
+      "pdf": "scenarios/cafe-marte/documents/pdf/CM-ADM-001.pdf",
+      "pdf_sha256": "2441ea604ec72657c1b8edcb642fc6fd3fcfc78215039aa1f0042e9141e82e8b",
+      "visual_assets": [],
+      "pages": 5,
+      "extracted_characters": 12263,
+      "coordinator_note_excluded": false
+    },
+    {
+      "document_id": "CM-FIN-001",
+      "source": "scenarios/cafe-marte/documents/markdown/CM-FIN-001-canonical-price-promotion-ledger.md",
+      "source_sha256": "64475690ac2d02ef7970f3ddc41504eb32ffe447c34b81db7ef23136efc98d13",
+      "pdf": "scenarios/cafe-marte/documents/pdf/CM-FIN-001.pdf",
+      "pdf_sha256": "eac08dedb0edb14cdbde5876611b6f65e031fd84f88d257674766185bcc3de46",
+      "visual_assets": [],
+      "pages": 5,
+      "extracted_characters": 11555,
+      "coordinator_note_excluded": false
+    },
+    {
+      "document_id": "CM-FIN-002",
+      "source": "scenarios/cafe-marte/documents/markdown/CM-FIN-002-sol-4129-promotion-reconciliation.md",
+      "source_sha256": "69bb5c69edb7aaab32c483dbb959f83a7dfe74059f5c114bfef1d4d1def70967",
+      "pdf": "scenarios/cafe-marte/documents/pdf/CM-FIN-002.pdf",
+      "pdf_sha256": "de245e29001cf39d5e8d6300daaf2c18a6eaa34e73414d5a84ef5a877f641294",
+      "visual_assets": [],
+      "pages": 6,
+      "extracted_characters": 13575,
+      "coordinator_note_excluded": false
+    },
+    {
+      "document_id": "CM-HR-001",
+      "source": "scenarios/cafe-marte/documents/markdown/CM-HR-001-rota-leave-pay-band-policy.md",
+      "source_sha256": "20af4cd6a284a462086ed31ffb8db82ea2823c97b9012a03373da847ce4027b0",
+      "pdf": "scenarios/cafe-marte/documents/pdf/CM-HR-001.pdf",
+      "pdf_sha256": "53c499d466576dea4fcc68160844969710d1b3f42fd0f429bd8340dbe9be5b65",
+      "visual_assets": [],
+      "pages": 5,
+      "extracted_characters": 11650,
+      "coordinator_note_excluded": false
+    },
+    {
+      "document_id": "CM-OPS-001",
+      "source": "scenarios/cafe-marte/documents/markdown/CM-OPS-001-festival-service-amendment.md",
+      "source_sha256": "afc597818e91ef562f0d5a95e5cf6bef78552734f015b571904dfa1fb3510c6b",
+      "pdf": "scenarios/cafe-marte/documents/pdf/CM-OPS-001.pdf",
+      "pdf_sha256": "60e5e91fccfd1b63d8a7b00b39f9be30a830551f886fd39033b35429de100731",
+      "visual_assets": [],
+      "pages": 4,
+      "extracted_characters": 8932,
+      "coordinator_note_excluded": false
+    },
+    {
+      "document_id": "CM-OPS-002",
+      "source": "scenarios/cafe-marte/documents/markdown/CM-OPS-002-supplier-receiving-roast-log.md",
+      "source_sha256": "b949e1359659b05080d006377fe8dccf8289e77c6a536208639f41c980f94eea",
+      "pdf": "scenarios/cafe-marte/documents/pdf/CM-OPS-002.pdf",
+      "pdf_sha256": "c902c08222d5725b42dd505e6266831734db1151cd56604f971dc3af8a1decf5",
+      "visual_assets": [],
+      "pages": 3,
+      "extracted_characters": 6416,
+      "coordinator_note_excluded": false
+    },
+    {
+      "document_id": "CM-PUB-001",
+      "source": "scenarios/cafe-marte/documents/markdown/CM-PUB-001-harvest-menu-promotional-board.md",
+      "source_sha256": "bca91a05e5ecd0ca2004e88ba3f66bf74e74d5bab4a5a35ab10c7e3e69b1d2bc",
+      "pdf": "scenarios/cafe-marte/documents/pdf/CM-PUB-001.pdf",
+      "pdf_sha256": "6f9637e5fdef0f1a9623ebc9b3404367d8e0cc04e038426adc029a790669fcbc",
+      "visual_assets": [],
+      "pages": 2,
+      "extracted_characters": 2297,
+      "coordinator_note_excluded": false
+    },
+    {
+      "document_id": "CM-PUB-002",
+      "source": "scenarios/cafe-marte/documents/markdown/CM-PUB-002-festival-hours-access-notice.md",
+      "source_sha256": "5393a5bcbb00d094a1764221bec8624b131cdb946e95dea4036085382f47aeab",
+      "pdf": "scenarios/cafe-marte/documents/pdf/CM-PUB-002.pdf",
+      "pdf_sha256": "a6b198283bd892474640bf698fbe9fb36d91ebd20bc0f0e3e819fcdadbc6d6c0",
+      "visual_assets": [],
+      "pages": 2,
+      "extracted_characters": 1750,
+      "coordinator_note_excluded": false
+    },
+    {
+      "document_id": "CM-STF-001",
+      "source": "scenarios/cafe-marte/documents/markdown/CM-STF-001-counter-service-shift-procedure.md",
+      "source_sha256": "56306bd8ca7198a4b8732149cf613bc0cc3edb1aace1ecec8f78290613d72369",
+      "pdf": "scenarios/cafe-marte/documents/pdf/CM-STF-001.pdf",
+      "pdf_sha256": "e1d43d584652a70a5d2a0d668bab293bbb64be9de044f56855d0c22b7fa93f11",
+      "visual_assets": [],
+      "pages": 4,
+      "extracted_characters": 8309,
+      "coordinator_note_excluded": false
+    },
+    {
+      "document_id": "CM-STF-002",
+      "source": "scenarios/cafe-marte/documents/markdown/CM-STF-002-shift-briefing-escalation-directory.md",
+      "source_sha256": "fe1bb7274bc0e8242676a6f086d715b87c6458a4100242fb00fd6ffbf2df789b",
+      "pdf": "scenarios/cafe-marte/documents/pdf/CM-STF-002.pdf",
+      "pdf_sha256": "2b562cd4d783444b7a6a93eed031d7e0d18e7455f3a3acd2bc1e48933dc118d4",
+      "visual_assets": [],
+      "pages": 3,
+      "extracted_characters": 5988,
+      "coordinator_note_excluded": false
+    }
+  ]
+}

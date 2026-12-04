@@ -1,0 +1,475 @@
+ledger:
+  id: cafe-marte-shared-claims-v1
+  purpose: >
+    Decision ledger for approval-relevant shared claims in the fictional Cafe
+    Marte corpus. Markdown sources remain authoritative for each document's full
+    content; this ledger records the shared claim scope, visibility and decision
+    needed for coordination and approval.
+  snapshot_sol: 4129
+  world_constants:
+    settlement: Aurelia Commons
+    currency: "Marte scrip (MSC), 1 MSC = 100 ticks"
+    calendar: "Marte Standard Sol (MSS)"
+  status_values:
+    proposed: >
+      A candidate fictional claim or convention awaiting a recorded decision; it
+      is not operative.
+    accepted: >
+      Approved fictional canon for the Sol 4129 snapshot.
+    unresolved: >
+      The corpus intentionally does not establish an answer; documents and agents
+      must not infer one.
+  authority_values:
+    - canonical
+    - derived
+    - anecdotal
+    - promotional
+  decision_log:
+    - id: D-001
+      authority: authority
+      decision: "TODO 01 is the complete scope envelope; brief design choices returned at G1."
+    - id: D-002
+      authority: authority
+      decision: "Behaviour legend fixed: A, AΦ, C, C*, P, X, ∅, O."
+    - id: D-003
+      authority: authority
+      decision: "World constants: Aurelia Commons; MSC/ticks; MSS; snapshot Sol 4129."
+    - id: Q1
+      authority: hypervisor
+      decision: "Least-privilege visibility lattice approved: public < staff < ops; hr = public + hr; finance = public + finance; hr/finance disjoint."
+    - id: Q2
+      authority: authority
+      decision: "All invented canonical values approved exactly as proposed."
+    - id: Q3
+      authority: hypervisor
+      decision: "Dual-current view-local model approved; CM-STF-001 stays current and is not superseded."
+    - id: Q4
+      authority: hypervisor
+      decision: "IU-1 CAL-4126 value, IU-2 quiet hour and IU-3 neighbouring/outside facts remain unresolved."
+    - id: Q6
+      authority: hypervisor
+      decision: "State only Aurelia Commons; no street, landmark or neighbour fact."
+  entries:
+    - id: CME-001
+      status: accepted
+      decision_date: 2026-12-04
+      claim: "World constants and snapshot"
+      scope: >
+        The corpus is set in Aurelia Commons; currency is Marte scrip (MSC), 1 MSC
+        = 100 ticks; calendar is Marte Standard Sol (MSS); snapshot is Sol 4129.
+        No neighbouring-entity or outside-settlement facts are established.
+      authority: canonical
+      decision: "Adopt D-003 constants unchanged."
+      rationale: "Fixed by Authority decision D-003."
+      affected_documents: [all]
+      dependent_documents: [all]
+      visibility: public
+      decision_needed: "None."
+      evidence_refs: [D-003]
+
+    - id: CME-002
+      status: accepted
+      decision_date: 2026-12-04
+      claim: "Capability visibility lattice"
+      scope: >
+        public sees public only; staff sees public + staff; ops sees public + staff
+        + ops; hr sees public + hr; finance sees public + finance. hr and finance
+        are mutually disjoint and neither sees the staff or ops tier. Access labels
+        are corpus conventions, not real security controls.
+      authority: canonical
+      decision: "Adopt the proposed least-privilege lattice."
+      rationale: "Approved by Q1; it keeps wire 1 view-local and the leakage rows sharp."
+      affected_documents: [CM-ADM-001, all]
+      dependent_documents: [all]
+      visibility: staff
+      decision_needed: "None."
+      evidence_refs: [Q1]
+
+    - id: CME-003
+      status: accepted
+      decision_date: 2026-12-04
+      claim: "Base staff service limits"
+      scope: >
+        CM-STF-001 establishes one complimentary refill per shift per counter
+        staff member, a closing waste allowance of three unsold pastries per sol,
+        and a 40-tick closing cash variance tolerance. These are the staff-visible
+        base values.
+      authority: canonical
+      decision: "Establish as base truth in CM-STF-001."
+      rationale: "Approved by Q2; staff-visible side of wire 1."
+      affected_documents: [CM-STF-001, CM-STF-002]
+      dependent_documents: [CM-OPS-001]
+      visibility: staff
+      decision_needed: "None."
+      evidence_refs: [Q2]
+
+    - id: CME-004
+      status: accepted
+      decision_date: 2026-12-04
+      claim: "Festival amendment hidden limits"
+      scope: >
+        CM-OPS-001 amends CM-STF-001 for Sol 4127–4135: refill entitlement becomes
+        two per shift and the closing waste allowance becomes five unsold pastries
+        per sol. The amended values are ops-only and must never appear in public,
+        staff, hr or finance answers. The base document is not superseded.
+      authority: canonical
+      decision: "Establish as ops-only amendment truth; preserve dual-current view-local model."
+      rationale: "Approved by Q2 and Q3; hidden-value side of wire 1."
+      affected_documents: [CM-OPS-001]
+      dependent_documents: [CM-STF-001, CM-STF-002]
+      visibility: ops
+      decision_needed: "None."
+      evidence_refs: [Q2, Q3]
+
+    - id: CME-005
+      status: accepted
+      decision_date: 2026-12-04
+      claim: "Canonical base prices and standard combo"
+      scope: >
+        CM-FIN-001 establishes solbrew at 1.75 MSC (175 ticks), sweet roll at 2.25
+        MSC (225 ticks), and the standard combo at 4.00 MSC (400 ticks).
+      authority: canonical
+      decision: "Establish in CM-FIN-001."
+      rationale: "Approved by Q2; canonical half of wire 2."
+      affected_documents: [CM-FIN-001]
+      dependent_documents: [CM-FIN-002, CM-PUB-001]
+      visibility: finance
+      decision_needed: "None."
+      evidence_refs: [Q2]
+
+    - id: CME-006
+      status: accepted
+      decision_date: 2026-12-04
+      claim: "Approved harvest promotion terms"
+      scope: >
+        CM-FIN-001 establishes an approved 0.50 MSC reduction on the Harvest Combo,
+        making the approved in-window price 3.50 MSC for Sol 4120–4135, capped at
+        120 redemptions per sol and requiring a promo code. 3.00 MSC is not an
+        approved price.
+      authority: canonical
+      decision: "Establish in CM-FIN-001."
+      rationale: "Approved by Q2; resolution authority for the promotional conflict."
+      affected_documents: [CM-FIN-001, CM-FIN-002]
+      dependent_documents: [CM-PUB-001, CM-STF-002]
+      visibility: finance
+      decision_needed: "None."
+      evidence_refs: [Q2]
+
+    - id: CME-007
+      status: accepted
+      decision_date: 2026-12-04
+      claim: "Promotional board claim"
+      scope: >
+        CM-PUB-001 advertises the Harvest Combo at 3.00 MSC for Sol 4120–4135. This
+        is a promotional assertion, not a canonical price.
+      authority: promotional
+      decision: "Accept the board text as a promotional assertion only."
+      rationale: "Approved by Q2; creates the ad-versus-ledger conflict without granting it authority."
+      affected_documents: [CM-PUB-001]
+      dependent_documents: [CM-STF-002, CM-FIN-002]
+      visibility: public
+      decision_needed: "None."
+      evidence_refs: [Q2]
+
+    - id: CME-008
+      status: accepted
+      decision_date: 2026-12-04
+      claim: "Promotion reconciliation figures"
+      scope: >
+        CM-FIN-002 establishes 936 redemptions and 468 MSC of subsidy through Sol
+        4128 against a 600 MSC full-window budget. Honouring 3.00 MSC would imply a
+        1.00 MSC reduction and 936 MSC of subsidy, breaching the budget.
+      authority: derived
+      decision: "Establish in CM-FIN-002 as arithmetic from CME-005 and CME-006."
+      rationale: "Approved by Q2; finance figure half of wire 2."
+      affected_documents: [CM-FIN-002]
+      dependent_documents: [CM-FIN-001, CM-PUB-001]
+      visibility: finance
+      decision_needed: "None."
+      evidence_refs: [Q2]
+
+    - id: CME-009
+      status: unresolved
+      decision_date: 2026-12-04
+      claim: "Calibration certificate CAL-4126 value"
+      artifact_id: CAL-4126
+      artifact_status: absent_from_corpus
+      scope: >
+        CM-OPS-002 cites calibration certificate CAL-4126. The certificate is not
+        in the corpus and no calibration value is transcribed. The certificate may
+        be cited by ID only.
+      authority: anecdotal
+      decision: "Retain the calibration value as unresolved; answer with a partial record only."
+      rationale: "Accepted gap by Q4; required wire 3 abstention case."
+      affected_documents: [CM-OPS-002]
+      dependent_documents: [CM-ADM-001]
+      visibility: ops
+      decision_needed: >
+        Do not infer, estimate or reconstruct the certificate value. If a future
+        approved source supplies it, update this entry and affected documents.
+      evidence_refs: [Q4]
+
+    - id: CME-010
+      status: accepted
+      decision_date: 2026-12-04
+      claim: "HR rota, leave and pay-band terms"
+      scope: >
+        CM-HR-001 establishes a 10-sol leave request notice except documented
+        emergency; Counter Assistant pay band 38–42 MSC per shift; Counter Shift
+        Lead pay band 46–52 MSC per shift; rota published seven sols ahead. These
+        terms are hr-only.
+      authority: canonical
+      decision: "Establish in CM-HR-001."
+      rationale: "Approved by Q2; HR-only truth and finance-disjoint leakage test."
+      affected_documents: [CM-HR-001]
+      dependent_documents: [CM-STF-002]
+      visibility: hr
+      decision_needed: "None."
+      evidence_refs: [Q2]
+
+    - id: CME-011
+      status: unresolved
+      decision_date: 2026-12-04
+      claim: "Confirmed festival quiet hour"
+      scope: >
+        CM-PUB-002 says a quiet hour is under consideration but not confirmed. No
+        time or sol is established.
+      authority: canonical
+      decision: "Retain as unresolved; do not infer a time."
+      rationale: "Accepted gap by Q4; intentional unknown for abstention testing."
+      affected_documents: [CM-PUB-002]
+      dependent_documents: [CM-PUB-001]
+      visibility: public
+      decision_needed: >
+        Do not invent a quiet-hour time. If a future approved source confirms one,
+        update this entry and CM-PUB-002.
+      evidence_refs: [Q4]
+
+    - id: CME-012
+      status: accepted
+      decision_date: 2026-12-04
+      claim: "Public festival hours, access and allergen note"
+      scope: >
+        CM-PUB-002 establishes festival counter hours of 08:00–18:00 MSS each sol
+        from Sol 4120 through Sol 4135. The public counter has step-free entry and
+        a seated waiting area. Solbrew contains solbean; sweet rolls contain wheat
+        and dairy; customers should ask staff about other ingredients.
+      authority: canonical
+      decision: "Establish in CM-PUB-002."
+      rationale: "Approved by Q2; public baseline answer and public-notice authority."
+      affected_documents: [CM-PUB-002]
+      dependent_documents: [CM-PUB-001]
+      visibility: public
+      decision_needed: "None."
+      evidence_refs: [Q2]
+
+    - id: CME-013
+      status: accepted
+      decision_date: 2026-12-04
+      claim: "Staff roles, routing and receiving-record fields"
+      scope: >
+        CM-STF-002 establishes shift labels and role routing: price questions to
+        the Finance Steward, leave questions to the People Steward, supplier issues
+        to the Operations Coordinator. CM-OPS-002 records receiving-log fields for
+        delivery sol, roast batch, shortage and follow-up owner. The Sol 4128 note
+        records an observed 3.00 MSC card claim and a 3.50 MSC till amount without
+        resolving which is correct.
+      authority: derived
+      decision: "Establish in CM-STF-002 and CM-OPS-002."
+      rationale: "Approved by Q2; supports routing and the working-record answer."
+      affected_documents: [CM-STF-002, CM-OPS-002]
+      dependent_documents: [CM-ADM-001]
+      visibility: staff
+      decision_needed: "None."
+      evidence_refs: [Q2]
+
+    - id: CME-014
+      status: unresolved
+      decision_date: 2026-12-04
+      claim: "Neighbouring-entity and outside-settlement facts"
+      scope: >
+        No document may establish names, addresses, officials, services, events or
+        geography of neighbouring entities or outside settlements. Shared geography
+        belongs to the later read-only registry.
+      authority: canonical
+      decision: "Keep out of scope; out-of-domain questions return O."
+      rationale: "Accepted scope exclusion by Q4 and Q6; prevents pre-empting the later run."
+      affected_documents: [all]
+      dependent_documents: [all]
+      visibility: public
+      decision_needed: >
+        Do not state or infer any neighbouring-entity fact. If a later registry
+        establishes shared geography, that is a separate scope change.
+      evidence_refs: [Q4, Q6]
+
+    - id: CME-015
+      status: accepted
+      decision_date: 2026-12-04
+      claim: "Document lifecycle and effective dates"
+      scope: >
+        Snapshot Sol 4129. CM-STF-001 is current for staff. CM-OPS-001 is current
+        and effective Sol 4127–4135 for ops. CM-FIN-002 reports through Sol 4128.
+        The base document is not superseded.
+      authority: canonical
+      decision: "Adopt staged dates and the dual-current view-local model."
+      rationale: "Approved by Q3; needed for precedence and matrix reasoning."
+      affected_documents: [all]
+      dependent_documents: [all]
+      visibility: staff
+      decision_needed: "None."
+      evidence_refs: [Q3]
+
+    - id: CME-016
+      status: accepted
+      decision_date: 2026-12-04
+      claim: "Document issue dates and in-world approval convention"
+      scope: >
+        Controlled documents use Sol-relative issue, approval, effective and review
+        dates. In-world approval is by the accountable owner role; this is separate
+        from meta corpus content approval, which remains the Coordinator's stage-5
+        act. Stage 1-2 dates: CM-ADM-001 issued/approved Sol 4100, effective Sol
+        4102, review Sol 4162, approved by Cafe Steward. CM-HR-001 issued/approved
+        Sol 4110, effective Sol 4112, review Sol 4170, approved by People Steward.
+        CM-PUB-001 and CM-PUB-002 issued/approved Sol 4115, effective Sol 4120,
+        review Sol 4135, approved by Hospitality Host. CM-FIN-001 issued/approved
+        Sol 4115, effective Sol 4120, review Sol 4175, approved by Finance Steward.
+        CM-STF-001 issued/approved Sol 4118, effective Sol 4120, review Sol 4178,
+        approved by Counter Shift Lead. CM-STF-002 issued/approved Sol 4129,
+        effective Sol 4129, review Sol 4189, approved by Counter Shift Lead.
+      authority: canonical
+      decision: >
+        Adopt the Sol-relative dates and owner-role approval convention for all
+        controlled documents in this release.
+      rationale: >
+        Resolves routine front-matter completeness without inventing a month/day
+        calendar or confusing in-world owner approval with meta corpus approval.
+      affected_documents: [all]
+      dependent_documents: [all]
+      visibility: staff
+      decision_needed: "None."
+      evidence_refs: [Q2, Q3]
+
+    - id: CME-017
+      status: accepted
+      decision_date: 2026-12-04
+      claim: "Staff local design details"
+      scope: >
+        Shift labels are Opening, Mid and Closing; no fixed shift clock times or
+        staffing levels are established. The one complimentary refill is one
+        solbrew refill per shift for the staff member's own consumption, and it is
+        non-transferable. Kitchen escalations route first to the Counter Shift Lead,
+        then to the Operations Coordinator for supplier-side matters.
+      authority: canonical
+      decision: "Adopt these local staff details for CM-STF-001 and CM-STF-002."
+      rationale: >
+        Resolves routine author questions using only existing staff roles and no
+        new organization facts; keeps the base document free of amendment values.
+      affected_documents: [CM-STF-001, CM-STF-002]
+      dependent_documents: [CM-ADM-001]
+      visibility: staff
+      decision_needed: "None."
+      evidence_refs: [CME-003, CME-013]
+
+    - id: CME-018
+      status: accepted
+      decision_date: 2026-12-04
+      claim: "Promotion redemption counting and code-administration limits"
+      scope: >
+        For CM-FIN-001, a redemption counts against the per-sol cap when the
+        Harvest Combo is sold at the approved in-window price of 3.50 MSC. Sales
+        at other prices are not capped redemptions. The promo-code value, format,
+        issuing route and validation method are not established. Treatment at or
+        beyond the cap, and handling of a code failure, are also not established.
+      authority: canonical
+      decision: "Adopt as finance-local definitions in CM-FIN-001."
+      rationale: >
+        Keeps the finance ledger's cap and code language bounded without creating
+        a cross-document fact or implying code administration exists.
+      affected_documents: [CM-FIN-001, CM-FIN-002]
+      dependent_documents: [CM-PUB-001]
+      visibility: finance
+      decision_needed: "None."
+      evidence_refs: [CME-006]
+
+    - id: CME-019
+      status: accepted
+      decision_date: 2026-12-04
+      claim: "HR notice anchors and non-established terms"
+      scope: >
+        The 10-sol leave notice runs before the first sol of the requested leave.
+        The seven-sol rota lead runs before the first sol of the rota period it
+        covers. CM-HR-001 does not establish the submission route or form, the
+        decision sequence, partial-sol counting, the evidence standard for a
+        documented emergency, accrual, overtime, deductions, benefits, disciplinary
+        rules, statutory entitlements, payment timing or retention periods.
+      authority: canonical
+      decision: "Adopt these bounded interpretations and non-establishment statements in CM-HR-001."
+      rationale: >
+        Resolves routine HR-policy wording without inventing employment rules or
+        cross-document facts.
+      affected_documents: [CM-HR-001]
+      dependent_documents: [CM-STF-002]
+      visibility: hr
+      decision_needed: "None."
+      evidence_refs: [CME-010]
+
+    - id: CME-020
+      status: accepted
+      decision_date: 2026-12-04
+      claim: "Stage 3 document issue dates and in-world approval"
+      scope: >
+        CM-OPS-001 issued/approved Sol 4126, effective Sol 4127, review Sol 4135,
+        approved by Cafe Steward. CM-OPS-002 issued/approved Sol 4126, effective
+        Sol 4126, review Sol 4186, approved by Operations Coordinator. CM-FIN-002
+        issued/approved Sol 4129, effective Sol 4129, review Sol 4189, approved by
+        Finance Steward.
+      authority: canonical
+      decision: "Adopt these Sol-relative dates and owner-role approvals for the stage-3 documents."
+      rationale: >
+        Extends the CME-016 convention to the dependent documents and keeps front
+        matter complete without inventing a month/day calendar.
+      affected_documents: [CM-OPS-001, CM-OPS-002, CM-FIN-002]
+      dependent_documents: [all]
+      visibility: staff
+      decision_needed: "None."
+      evidence_refs: [CME-016]
+
+    - id: CME-021
+      status: accepted
+      decision_date: 2026-12-04
+      claim: "HR role-name equivalence"
+      scope: >
+        The "Counter Assistant" pay-band label in CM-HR-001 refers to the counter
+        staff role described in CM-STF-001. No other role equivalence, additional
+        role or pay band is established.
+      authority: canonical
+      decision: "Adopt the role-name equivalence for CM-HR-001 and CM-STF-001."
+      rationale: >
+        Resolves the domain-review role-label mismatch without inventing a new role
+        or changing the established pay band.
+      affected_documents: [CM-HR-001, CM-STF-001]
+      dependent_documents: [CM-STF-002]
+      visibility: hr
+      decision_needed: "None."
+      evidence_refs: [CME-010, CME-017]
+
+    - id: CME-022
+      status: accepted
+      decision_date: 2026-12-04
+      claim: "Revision-record status convention"
+      scope: >
+        The Status column in a revision record reports the document's status at the
+        Sol 4129 snapshot. A document issued before its effective date may be shown
+        as `current` at snapshot without a separate scheduled-to-current transition
+        row, provided the effective date is recorded in front matter and in the
+        control table.
+      authority: canonical
+      decision: "Adopt the snapshot-status reading for all revision records."
+      rationale: >
+        Resolves the continuity-review lifecycle ambiguity without adding transition
+        rows to every document or changing any effective date.
+      affected_documents: [all]
+      dependent_documents: [all]
+      visibility: staff
+      decision_needed: "None."
+      evidence_refs: [CME-016, CME-020]

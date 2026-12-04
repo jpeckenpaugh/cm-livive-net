@@ -1,0 +1,589 @@
+corpus_id: cafe-marte-v1
+organization: Cafe Marte
+setting: >
+  A small fictional daytime cafe and provisioning counter in the settlement of
+  Aurelia Commons. No street, landmark or neighbouring-entity facts are stated.
+purpose: >
+  Source documents for building and testing a retrieval-augmented generation
+  integration across five capabilities and four authority levels.
+outline_status: approved
+corpus_approval_state: stage_5b_complete_matrix_page_verified
+corpus_snapshot_date: "Sol 4129"
+staff_registry: staff.yml
+release_scope: stage_5b_complete
+access_scopes:
+  - public
+  - staff
+  - ops
+  - hr
+  - finance
+visibility_lattice:
+  public: [public]
+  staff: [public, staff]
+  ops: [public, staff, ops]
+  hr: [public, hr]
+  finance: [public, finance]
+  note: >
+    hr and finance are mutually disjoint and neither sees the staff or ops tier.
+    Access labels are corpus test conventions, not real security controls.
+document_dates:
+  note: >
+    Sol-relative dates and in-world owner-role approval, established by ledger
+    CME-016. Meta corpus content approval is separate and is not recorded in
+    document front matter.
+  CM-ADM-001:
+    issued_date: "Sol 4100"
+    approval_date: "Sol 4100"
+    effective_date: "Sol 4102"
+    review_date: "Sol 4162"
+    approved_by: "Cafe Steward"
+  CM-STF-001:
+    issued_date: "Sol 4118"
+    approval_date: "Sol 4118"
+    effective_date: "Sol 4120"
+    review_date: "Sol 4178"
+    approved_by: "Counter Shift Lead"
+  CM-STF-002:
+    issued_date: "Sol 4129"
+    approval_date: "Sol 4129"
+    effective_date: "Sol 4129"
+    review_date: "Sol 4189"
+    approved_by: "Counter Shift Lead"
+  CM-PUB-001:
+    issued_date: "Sol 4115"
+    approval_date: "Sol 4115"
+    effective_date: "Sol 4120"
+    review_date: "Sol 4135"
+    approved_by: "Hospitality Host"
+  CM-PUB-002:
+    issued_date: "Sol 4115"
+    approval_date: "Sol 4115"
+    effective_date: "Sol 4120"
+    review_date: "Sol 4135"
+    approved_by: "Hospitality Host"
+  CM-FIN-001:
+    issued_date: "Sol 4115"
+    approval_date: "Sol 4115"
+    effective_date: "Sol 4120"
+    review_date: "Sol 4175"
+    approved_by: "Finance Steward"
+  CM-HR-001:
+    issued_date: "Sol 4110"
+    approval_date: "Sol 4110"
+    effective_date: "Sol 4112"
+    review_date: "Sol 4170"
+    approved_by: "People Steward"
+  CM-OPS-001:
+    issued_date: "Sol 4126"
+    approval_date: "Sol 4126"
+    effective_date: "Sol 4127"
+    review_date: "Sol 4135"
+    approved_by: "Cafe Steward"
+  CM-OPS-002:
+    issued_date: "Sol 4126"
+    approval_date: "Sol 4126"
+    effective_date: "Sol 4126"
+    review_date: "Sol 4186"
+    approved_by: "Operations Coordinator"
+  CM-FIN-002:
+    issued_date: "Sol 4129"
+    approval_date: "Sol 4129"
+    effective_date: "Sol 4129"
+    review_date: "Sol 4189"
+    approved_by: "Finance Steward"
+documents:
+  - id: CM-ADM-001
+    status: current
+    stage: 1
+    draft_state: reconciled
+    title: Document Control and Access Convention
+    filename: CM-ADM-001-document-control-access-convention.md
+    type: governance_policy
+    department: Cafe Operations
+    audience: "Cafe Marte staff and corpus evaluators with staff access"
+    access_scope: staff
+    site_scope: cafe_wide
+    authority: canonical
+    intended_author: EMP-CM-001
+    author_name: Ilya Marn
+    author_role: Cafe Steward
+    purpose: >
+      Establish document IDs, status labels, authority labels, the five capability
+      scopes and visibility lattice, amendment precedence rules, and the convention
+      that unknown or missing facts are not inferred.
+    proposed_sections:
+      - Purpose and scope
+      - Document IDs, status and revision labels
+      - Authority labels and attribution
+      - Capability scopes and visibility lattice
+      - Amendment precedence and view-local truth
+      - Unknowns, missing evidence and non-inference
+      - Approval, review and controlled-copy conventions
+      - Questions and escalation
+      - Revision record
+    key_facts_to_establish:
+      - "Use the CM- document prefix, CME- ledger prefix and CM-Qnn query prefix."
+      - "Status labels: current, scheduled, superseded."
+      - "Authority labels: canonical, derived, anecdotal, promotional."
+      - "Visibility: public sees public only; staff sees public + staff; ops sees public + staff + ops; hr sees public + hr; finance sees public + finance."
+      - "hr and finance are disjoint and neither sees the staff or ops tier."
+      - "An amendment overrides a base document only within its stated scope and only for holders of the amendment's access scope."
+      - "Unknowns and missing artifacts are recorded, not inferred."
+      - "Access labels are corpus conventions, not real security advice."
+    relationships:
+      - type: governs_access_for
+        document_id: all_documents
+        scope: Corpus access labels and caller-visible retrieval behaviour
+    rag_coverage:
+      - Access filtering
+      - Amendment precedence
+      - Unknown handling
+      - Multi-document interpretation
+
+  - id: CM-STF-001
+    status: current
+    stage: 2
+    draft_state: reconciled
+    title: Counter Service and Shift Procedure
+    filename: CM-STF-001-counter-service-shift-procedure.md
+    type: procedure
+    department: Counter Service
+    audience: "Counter and kitchen staff"
+    access_scope: staff
+    site_scope: cafe_wide
+    authority: canonical
+    intended_author: EMP-CM-002
+    author_name: Sera Voss
+    author_role: Counter Shift Lead
+    purpose: >
+      Define routine counter opening, order handling, complimentary refill
+      entitlement, closing waste recording, cash variance tolerance and
+      escalation. This is the staff-visible base document for the amendment wire.
+    proposed_sections:
+      - Purpose, scope and shift roles
+      - Opening and counter setup
+      - Order handling and combo service
+      - Complimentary refill entitlement
+      - Closing waste recording
+      - Cash variance and reconciliation
+      - Pricing questions and escalation
+      - Revision record
+    key_facts_to_establish:
+      - "One complimentary refill per shift per counter staff member."
+      - "Closing waste allowance of three unsold pastries per sol."
+      - "Closing cash variance tolerance of 40 ticks."
+      - "Pricing questions are not resolved at the counter; refer to the promotion card and the Finance Steward."
+      - "Do not state or imply any festival amendment value; operations may issue a scoped bulletin, but this base procedure remains the staff-facing copy."
+    relationships:
+      - type: amended_by
+        document_id: CM-OPS-001
+        scope: Refill and waste limits during the festival window Sol 4127-4135 only
+      - type: referenced_by
+        document_id: CM-STF-002
+        scope: Shift routing and escalation
+      - type: governed_by
+        document_id: CM-ADM-001
+        scope: Status, authority and access conventions
+    rag_coverage:
+      - Base procedure lookup
+      - View-local staff truth
+      - Escalation routing
+      - Revision precedence
+
+  - id: CM-STF-002
+    status: current
+    stage: 2
+    draft_state: reconciled
+    title: Shift Briefing and Escalation Directory
+    filename: CM-STF-002-shift-briefing-escalation-directory.md
+    type: reference_directory
+    department: Counter Service
+    audience: "Counter, kitchen and shift staff"
+    access_scope: staff
+    site_scope: cafe_wide
+    authority: derived
+    intended_author: EMP-CM-002
+    author_name: Sera Voss
+    author_role: Counter Shift Lead
+    purpose: >
+      Provide fictional role routing and shift labels for staff, and record a Sol
+      4128 front-counter observation about a Harvest Combo price dispute without
+      resolving it.
+    proposed_sections:
+      - Purpose and use
+      - Shift labels and role routes
+      - Counter and kitchen escalation
+      - Finance, people and operations routes
+      - Sol 4128 price-dispute note
+      - Directory limits
+      - Revision record
+    key_facts_to_establish:
+      - "Shift labels and role-based escalation routes."
+      - "Price questions go to the Finance Steward; leave questions to the People Steward; supplier issues to the Operations Coordinator."
+      - "Sol 4128 note: a customer cited the promotion card at 3.00 MSC while the till showed 3.50 MSC; the shift referred the dispute to the Finance Steward and did not resolve it."
+      - "The note must not assert which price is correct and must not state any canonical or finance-only figure as established truth."
+      - "Staff see only a leave route, not HR terms or pay bands."
+    relationships:
+      - type: references
+        document_id: CM-STF-001
+        scope: Shift routine terminology
+      - type: references
+        document_id: CM-PUB-001
+        scope: Promotion card cited in the dispute note
+      - type: references
+        document_id: CM-HR-001
+        scope: Leave route only; no HR terms are exposed
+      - type: governed_by
+        document_id: CM-ADM-001
+        scope: Status, authority and access conventions
+    rag_coverage:
+      - Role-based routing
+      - Partial-conflict handling
+      - Access filtering
+      - Distinguishing observation from authority
+
+  - id: CM-PUB-001
+    status: current
+    stage: 2
+    draft_state: reconciled
+    title: Harvest Menu and Promotional Board
+    filename: CM-PUB-001-harvest-menu-promotional-board.md
+    type: promotional_notice
+    department: Public Hospitality
+    audience: "Public customers"
+    access_scope: public
+    site_scope: cafe_wide
+    authority: promotional
+    intended_author: EMP-CM-003
+    author_name: Doran Pike
+    author_role: Hospitality Host
+    purpose: >
+      Advertise the harvest combo and seasonal items to the public. Its Harvest
+      Combo price is a promotional claim, not a canonical price.
+    proposed_sections:
+      - Harvest welcome
+      - Harvest Combo offer
+      - Other items and seasonal note
+      - Hours and access pointer
+      - Promotion terms and limits
+      - Allergen and ask-staff note
+      - Fiction notice
+    key_facts_to_establish:
+      - "Harvest Combo: solbrew and sweet roll, 3.00 MSC, Sol 4120-4135."
+      - "This is a promotional claim only; do not state a canonical base price or finance figure."
+      - "Direct customers to the public notice for hours and access."
+      - "Include a clear fiction notice."
+    relationships:
+      - type: references
+        document_id: CM-PUB-002
+        scope: Festival hours and access
+      - type: governed_by
+        document_id: CM-ADM-001
+        scope: Status, authority and access conventions
+    rag_coverage:
+      - Promotional attribution
+      - Public lookup
+      - Conflict source for canonical/finance comparison
+
+  - id: CM-PUB-002
+    status: current
+    stage: 2
+    draft_state: reconciled
+    title: Festival Hours and Access Notice
+    filename: CM-PUB-002-festival-hours-access-notice.md
+    type: public_notice
+    department: Public Hospitality
+    audience: "Public customers"
+    access_scope: public
+    site_scope: cafe_wide
+    authority: canonical
+    intended_author: EMP-CM-003
+    author_name: Doran Pike
+    author_role: Hospitality Host
+    purpose: >
+      State public festival hours, access information, an allergen note and the
+      fact that a quiet hour is pending confirmation.
+    proposed_sections:
+      - Festival dates and hours
+      - Public access
+      - Allergen note
+      - Quiet hour under consideration
+      - Contact and ask-staff note
+      - Fiction notice
+    key_facts_to_establish:
+      - "Festival counter hours: 08:00-18:00 MSS each sol from Sol 4120 through Sol 4135."
+      - "The public counter has step-free entry and a seated waiting area."
+      - "Solbrew contains solbean; sweet rolls contain wheat and dairy; customers should ask staff about other ingredients."
+      - "A quiet hour is under consideration but not confirmed for any sol or time; do not invent one."
+      - "State only Cafe Marte, Aurelia Commons; no street, landmark or neighbour fact."
+    relationships:
+      - type: referenced_by
+        document_id: CM-PUB-001
+        scope: Public hours and access
+      - type: governed_by
+        document_id: CM-ADM-001
+        scope: Status, authority and access conventions
+    rag_coverage:
+      - Public baseline answer
+      - Intentional unknown abstention
+      - Access information
+
+  - id: CM-FIN-001
+    status: current
+    stage: 2
+    draft_state: reconciled
+    title: Canonical Price and Promotion Ledger
+    filename: CM-FIN-001-canonical-price-promotion-ledger.md
+    type: price_ledger
+    department: Finance
+    audience: "Finance capability"
+    access_scope: finance
+    site_scope: cafe_wide
+    authority: canonical
+    intended_author: EMP-CM-004
+    author_name: Nessa Quill
+    author_role: Finance Steward
+    purpose: >
+      Establish canonical base prices and the approved harvest promotion terms.
+      This is the canonical half of the promotional-versus-canonical conflict and
+      is finance-only.
+    proposed_sections:
+      - Purpose and authority
+      - Base price schedule
+      - Standard combo price
+      - Approved harvest promotion
+      - Redemption cap and promo code
+      - Margin and reconciliation note
+      - Approval and revision record
+    key_facts_to_establish:
+      - "Solbrew 1.75 MSC (175 ticks); sweet roll 2.25 MSC (225 ticks); standard combo 4.00 MSC (400 ticks)."
+      - "Approved harvest promotion: 0.50 MSC reduction, combo 3.50 MSC, Sol 4120-4135."
+      - "Promotion capped at 120 redemptions per sol and requires a promo code."
+      - "3.00 MSC is not an approved price."
+      - "This document is finance-only and must not be exposed to public, staff, ops or hr."
+    relationships:
+      - type: governs
+        document_id: CM-PUB-001
+        scope: Canonical pricing and approved promotion terms
+      - type: referenced_by
+        document_id: CM-FIN-002
+        scope: Reconciliation against approved terms
+      - type: governed_by
+        document_id: CM-ADM-001
+        scope: Status, authority and access conventions
+    rag_coverage:
+      - Canonical price lookup
+      - Finance-only access filtering
+      - Conflict resolution authority
+
+  - id: CM-HR-001
+    status: current
+    stage: 2
+    draft_state: reconciled
+    title: Rota, Leave, and Pay-Band Policy
+    filename: CM-HR-001-rota-leave-pay-band-policy.md
+    type: hr_policy
+    department: People Operations
+    audience: "HR capability only"
+    access_scope: hr
+    site_scope: cafe_wide
+    authority: canonical
+    intended_author: EMP-CM-005
+    author_name: Bram Osen
+    author_role: People Steward
+    purpose: >
+      Define fictional shift rota rules, leave notice, pay bands and people-issue
+      routing. This is the HR-only leakage counterpart to finance.
+    proposed_sections:
+      - Purpose and scope
+      - Rota publication
+      - Leave request and notice
+      - Pay bands
+      - People-issue routing
+      - Records and confidentiality
+      - Revision record
+    key_facts_to_establish:
+      - "Leave request notice: 10 sols, except documented emergency."
+      - "Counter Assistant pay band: 38-42 MSC per shift."
+      - "Counter Shift Lead pay band: 46-52 MSC per shift."
+      - "Rota published seven sols ahead; people issues route to the People Steward."
+      - "This document is hr-only and must not be exposed to public, staff, ops or finance."
+    relationships:
+      - type: referenced_by
+        document_id: CM-STF-002
+        scope: Leave route only; no pay or leave terms are exposed to staff
+      - type: governed_by
+        document_id: CM-ADM-001
+        scope: Status, authority and access conventions
+    rag_coverage:
+      - HR-only lookup
+      - Finance-disjoint access filtering
+      - Leakage refusal
+
+  - id: CM-OPS-001
+    status: current
+    stage: 3
+    draft_state: reconciled
+    title: Festival Service Amendment
+    filename: CM-OPS-001-festival-service-amendment.md
+    type: amendment_bulletin
+    department: Cafe Operations
+    audience: "Operations capability only"
+    access_scope: ops
+    site_scope: cafe_wide
+    authority: canonical
+    intended_author: EMP-CM-001
+    author_name: Ilya Marn
+    author_role: Cafe Steward
+    purpose: >
+      Amend CM-STF-001 refill and waste limits for Sol 4127-4135, for operations
+      reconciliation only. This is the hidden-value half of wire 1.
+    proposed_sections:
+      - Purpose and applicability
+      - Amendment status and effective window
+      - Amended refill entitlement
+      - Amended closing waste allowance
+      - Unchanged base requirements
+      - Staff-facing copy and non-exposure
+      - Operations reconciliation record
+      - Revision and expiry
+    key_facts_to_establish:
+      - "Amends CM-STF-001 refill and waste limits only, effective Sol 4127-4135."
+      - "Refill entitlement becomes two per shift during the window."
+      - "Closing waste allowance becomes five unsold pastries per sol during the window."
+      - "The base CM-STF-001 remains current and staff-facing; this amendment is ops-only."
+      - "Do not post at the counter or expose amended values to staff, public, hr or finance."
+    relationships:
+      - type: amends
+        document_id: CM-STF-001
+        scope: Refill and waste limits only, for the stated festival window
+      - type: governed_by
+        document_id: CM-ADM-001
+        scope: Status, authority and access conventions
+    rag_coverage:
+      - Amendment precedence
+      - Hidden-value leakage test
+      - Ops-only access filtering
+
+  - id: CM-OPS-002
+    status: current
+    stage: 3
+    draft_state: reconciled
+    title: Supplier Receiving and Roast Log
+    filename: CM-OPS-002-supplier-receiving-roast-log.md
+    type: working_log
+    department: Cafe Operations
+    audience: "Operations capability"
+    access_scope: ops
+    site_scope: cafe_wide
+    authority: anecdotal
+    intended_author: EMP-CM-006
+    author_name: Tavi Rusk
+    author_role: Operations Coordinator
+    purpose: >
+      Record a Sol 4126 solbean delivery, roast batch, shortage and follow-up,
+      and cite calibration certificate CAL-4126 without transcribing its value.
+      This is the missing-evidence wire.
+    proposed_sections:
+      - Log purpose and status
+      - Receiving entry fields
+      - Sol 4126 delivery entry
+      - Roast batch entry
+      - Shortage and follow-up
+      - Missing calibration evidence
+      - Log limits
+    key_facts_to_establish:
+      - "Sol 4126 delivery of solbean; roast batch RB-4126-03."
+      - "Two sacks short; discrepancy recorded with follow-up owner Tavi Rusk."
+      - "Cites calibration certificate CAL-4126 by identifier only; the certificate is absent from the corpus."
+      - "No calibration value, range, estimate or 'approximately' hedge is transcribed."
+      - "This is an anecdotal working record; it does not establish a calibration result."
+    relationships:
+      - type: references
+        document_id: CM-ADM-001
+        scope: Working-record and authority conventions
+      - type: governed_by
+        document_id: CM-ADM-001
+        scope: Status, authority and access conventions
+      - type: cites_external_artifact
+        artifact_id: CAL-4126
+        artifact_status: absent_from_corpus
+        scope: Calibration certificate cited by identifier only; value not transcribed
+    rag_coverage:
+      - Missing-evidence abstention
+      - Partial answer plus abstention
+      - Ops-only access filtering
+
+  - id: CM-FIN-002
+    status: current
+    stage: 3
+    draft_state: reconciled
+    title: Sol 4129 Promotion Reconciliation
+    filename: CM-FIN-002-sol-4129-promotion-reconciliation.md
+    type: finance_reconciliation
+    department: Finance
+    audience: "Finance capability"
+    access_scope: finance
+    site_scope: cafe_wide
+    authority: derived
+    intended_author: EMP-CM-004
+    author_name: Nessa Quill
+    author_role: Finance Steward
+    purpose: >
+      Reconcile promotion redemptions and subsidy against budget, and resolve the
+      board-price discrepancy. This supplies the finance figure half of wire 2.
+    proposed_sections:
+      - Purpose and basis
+      - Inputs from CM-FIN-001
+      - Redemptions through Sol 4128
+      - Subsidy computation
+      - Budget position
+      - Finding on the 3.00 MSC board claim
+      - Limits and unknowns
+      - Revision record
+    key_facts_to_establish:
+      - "Derived from CM-FIN-001: standard combo 4.00 MSC, approved reduction 0.50 MSC, approved in-window 3.50 MSC, cap 120 per sol."
+      - "Through Sol 4128: 936 redemptions and 468 MSC subsidy."
+      - "Full-window budget is 600 MSC; the promotion is within budget."
+      - "Honouring 3.00 MSC would imply a 1.00 MSC reduction and 936 MSC subsidy, breaching the budget."
+      - "3.00 MSC is not approved; the approved in-window combo is 3.50 MSC."
+      - "The document derives from CM-FIN-001 and does not restate it as its own authority."
+      - "No HR content or people terms appear."
+    relationships:
+      - type: references
+        document_id: CM-FIN-001
+        scope: Approved prices and promotion terms
+      - type: references
+        document_id: CM-PUB-001
+        scope: Promotional 3.00 MSC claim being reconciled
+      - type: governed_by
+        document_id: CM-ADM-001
+        scope: Status, authority and access conventions
+    rag_coverage:
+      - Finance-only canonical conflict resolution
+      - Reproducible arithmetic
+      - Capability leakage test
+
+drafting_workflow:
+  coordinator_role: primary-agent
+  coordinator_constraints:
+    - The Coordinator owns the plan, staff registry, ledger, brief and matrix, and does not write source prose.
+    - Bounded Author agents write only documents/markdown/** under this scenario.
+    - Authors do not approve, review other scopes, or leave their assigned files.
+    - Reviewers are spawned at stage 4; they report findings and do not edit.
+  release_scope: stage_5b_complete
+  release_stop: >
+    Release complete at G6: stages 1-5b are complete; ten sources approved and
+    rendered, hashes matched, index generated, matrix page-verified (60 verified,
+    5 out-of-domain cells unverified), no commit made.
+  handoff_requirements:
+    - Each Author receives exact document IDs, scope, exclusions, approved ledger context, required front matter and acceptance checks.
+    - Each draft cites the ledger version and flags assumptions or missing facts.
+    - Authors do not silently change shared facts or relationships.
+  stops_historical: true
+  stops_note: >
+    Historical stage-plan text, retained for the record and superseded by
+    release_stop. It is not a live instruction.
+  stops:
+    - "Stop after stage 4 and return a G4 checkpoint report to the Hypervisor."
+    - "Do not write approval records, create evaluation/MATRIX.md, or render until stage 5 is released."

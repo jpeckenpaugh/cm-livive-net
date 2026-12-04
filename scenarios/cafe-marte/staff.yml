@@ -1,0 +1,96 @@
+organization: Cafe Marte
+fiction_notice: >
+  All employees, roles and identifiers below are fictional and invented for the
+  Cafe Marte RAG corpus. They are not real people or organizations.
+people:
+  - employee_id: EMP-CM-001
+    name: Ilya Marn
+    role: Cafe Steward
+    department: Cafe Operations
+    home_area: cafe_operations
+    responsibilities:
+      - Cafe governance, document control and approvals
+      - Operations amendment and festival service limits
+      - Cross-role escalation
+    writing_voice: >
+      Formal and precedence-aware; separates base procedure, amendment and
+      operational discretion.
+    assigned_documents:
+      - CM-ADM-001
+      - CM-OPS-001
+
+  - employee_id: EMP-CM-002
+    name: Sera Voss
+    role: Counter Shift Lead
+    department: Counter Service
+    home_area: counter_service
+    responsibilities:
+      - Counter routine and shift briefings
+      - Staff escalation directory
+      - Recording front-counter disputes without resolving them
+    writing_voice: >
+      Practical, checklist-oriented and plain; names the next owner and the record.
+    assigned_documents:
+      - CM-STF-001
+      - CM-STF-002
+
+  - employee_id: EMP-CM-003
+    name: Doran Pike
+    role: Hospitality Host
+    department: Public Hospitality
+    home_area: public_hospitality
+    responsibilities:
+      - Public menu and promotional board
+      - Public hours, access and allergen notices
+      - Customer-facing wording
+    writing_voice: >
+      Warm, direct and promotional; distinguishes advertisement from confirmed
+      public notice.
+    assigned_documents:
+      - CM-PUB-001
+      - CM-PUB-002
+
+  - employee_id: EMP-CM-004
+    name: Nessa Quill
+    role: Finance Steward
+    department: Finance
+    home_area: finance
+    responsibilities:
+      - Canonical price ledger
+      - Promotion reconciliation and subsidy budget
+      - Finance-only price and margin records
+    writing_voice: >
+      Precise and arithmetic; states assumptions, approved terms and variance
+      explicitly.
+    assigned_documents:
+      - CM-FIN-001
+      - CM-FIN-002
+
+  - employee_id: EMP-CM-005
+    name: Bram Osen
+    role: People Steward
+    department: People Operations
+    home_area: people_operations
+    responsibilities:
+      - Rota, leave and pay-band policy
+      - People-issue routing
+      - HR-only records
+    writing_voice: >
+      Neutral and procedural; uses ranges and notice periods without flourish.
+    assigned_documents:
+      - CM-HR-001
+
+  - employee_id: EMP-CM-006
+    name: Tavi Rusk
+    role: Operations Coordinator
+    department: Cafe Operations
+    home_area: cafe_operations
+    responsibilities:
+      - Supplier receiving and roast log
+      - Delivery discrepancy follow-up
+      - Missing-evidence pointers
+    writing_voice: >
+      Terse and record-like; records what is known and explicitly marks what is not
+      attached.
+    assigned_documents:
+      - CM-OPS-002
