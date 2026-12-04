@@ -1,0 +1,146 @@
+{
+  "renderer": "render_pdfs.py",
+  "python": "3.14.8",
+  "mistune": "3.3.4",
+  "weasyprint": "70.0",
+  "pyyaml": "6.0.3",
+  "pypdf": "6.19.0",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "pango": "1.58.2",
+  "report_mode": "existing_outputs",
+  "sources_rendered": 12,
+  "documents": [
+    {
+      "document_id": "CH-ADM-001",
+      "source": "scenarios/aurelia-city-hall/documents/markdown/CH-ADM-001-civic-document-control-precedence-access-convention.md",
+      "source_sha256": "1dd5c1ef0f1d4d5746004c145ed15f7e9676ed5bfb13766ddf8c5c82b267d169",
+      "pdf": "scenarios/aurelia-city-hall/documents/pdf/CH-ADM-001.pdf",
+      "pdf_sha256": "3b44b258fe64172962d2c06779b51fcca2fe87cebd57fd0e51ecf53c60ebec5e",
+      "visual_assets": [],
+      "pages": 7,
+      "extracted_characters": 17817,
+      "coordinator_note_excluded": false
+    },
+    {
+      "document_id": "CH-CHR-001",
+      "source": "scenarios/aurelia-city-hall/documents/markdown/CH-CHR-001-charter-city-aurelia-commons.md",
+      "source_sha256": "95ae63e83c547e8488660ac4a410f4786ae59c3c84b1c9e39b118e722126b4d9",
+      "pdf": "scenarios/aurelia-city-hall/documents/pdf/CH-CHR-001.pdf",
+      "pdf_sha256": "5a126cbaad9d15d76d60acbc678d42fe6be9ce4c860a3812537c4105633c966c",
+      "visual_assets": [],
+      "pages": 3,
+      "extracted_characters": 6113,
+      "coordinator_note_excluded": false
+    },
+    {
+      "document_id": "CH-HR-001",
+      "source": "scenarios/aurelia-city-hall/documents/markdown/CH-HR-001-personnel-records-own-record-policy.md",
+      "source_sha256": "03666e97def7a5d0eea2fe9ae1a31242e5e38007738ac687595ec28fa6326be4",
+      "pdf": "scenarios/aurelia-city-hall/documents/pdf/CH-HR-001.pdf",
+      "pdf_sha256": "881b37d8fd0a4e81b61be684662981442b236c51121227fba0c9d02ded00dcbd",
+      "visual_assets": [],
+      "pages": 3,
+      "extracted_characters": 6311,
+      "coordinator_note_excluded": false
+    },
+    {
+      "document_id": "CH-OPS-001",
+      "source": "scenarios/aurelia-city-hall/documents/markdown/CH-OPS-001-comment-moderation-consent-escalation-log.md",
+      "source_sha256": "1f76e020b810946ddee45b07510565092eb078e8e461c047ce695d90ab4f8abd",
+      "pdf": "scenarios/aurelia-city-hall/documents/pdf/CH-OPS-001.pdf",
+      "pdf_sha256": "2c4fbeb46390896950d042953b0b61589d92151d4e3c082ea37da02afcc9e5ad",
+      "visual_assets": [],
+      "pages": 6,
+      "extracted_characters": 12891,
+      "coordinator_note_excluded": false
+    },
+    {
+      "document_id": "CH-OPS-002",
+      "source": "scenarios/aurelia-city-hall/documents/markdown/CH-OPS-002-permit-service-log.md",
+      "source_sha256": "e63fabee8564e157751777683f93dbfa515312e65c38f168bbd6b92596990348",
+      "pdf": "scenarios/aurelia-city-hall/documents/pdf/CH-OPS-002.pdf",
+      "pdf_sha256": "4f1d232c9daac3c72c9e5213e5f607f576526ecff6a3ce0e26c2481d2e9018af",
+      "visual_assets": [],
+      "pages": 3,
+      "extracted_characters": 5326,
+      "coordinator_note_excluded": false
+    },
+    {
+      "document_id": "CH-ORD-001",
+      "source": "scenarios/aurelia-city-hall/documents/markdown/CH-ORD-001-civic-administration-public-realm-ordinance.md",
+      "source_sha256": "5de2b767b5dea65bfd35ebae3bb1cb8b698ee0c8e91acf37077a3628bf60932c",
+      "pdf": "scenarios/aurelia-city-hall/documents/pdf/CH-ORD-001.pdf",
+      "pdf_sha256": "44dfefab9e1feb2c599bcf3b4608bcb114b850e60f1b50a7bb4bb029ad398e86",
+      "visual_assets": [],
+      "pages": 5,
+      "extracted_characters": 9133,
+      "coordinator_note_excluded": false
+    },
+    {
+      "document_id": "CH-PUB-001",
+      "source": "scenarios/aurelia-city-hall/documents/markdown/CH-PUB-001-resident-faq-city-directory.md",
+      "source_sha256": "a4277e5b1112224a2d7d1508b9e75999199e2df7b8680a2d60da1ce853ba9bed",
+      "pdf": "scenarios/aurelia-city-hall/documents/pdf/CH-PUB-001.pdf",
+      "pdf_sha256": "4e72c03f491bdd49bf65492a75d7d7c6ac4659b4d182617548b3e4b803291c78",
+      "visual_assets": [],
+      "pages": 4,
+      "extracted_characters": 9130,
+      "coordinator_note_excluded": false
+    },
+    {
+      "document_id": "CH-PUB-002",
+      "source": "scenarios/aurelia-city-hall/documents/markdown/CH-PUB-002-mayors-sol-4129-newsletter.md",
+      "source_sha256": "921f2fb942d87df3ff1f682c4fd48fde9bb345f6d880270aa7d61d5ae470bd83",
+      "pdf": "scenarios/aurelia-city-hall/documents/pdf/CH-PUB-002.pdf",
+      "pdf_sha256": "7da31cceee2ed1c8902ff37ea6c3b6006a75d0add3d86ed83a32d0db00f5e03d",
+      "visual_assets": [],
+      "pages": 3,
+      "extracted_characters": 5147,
+      "coordinator_note_excluded": false
+    },
+    {
+      "document_id": "CH-PUB-003",
+      "source": "scenarios/aurelia-city-hall/documents/markdown/CH-PUB-003-sol-4129-waste-recycling-schedule.md",
+      "source_sha256": "fcb80a0f64bdd654f9ba3440f1173709453cddc6ab8190aba28a3d6e963f5001",
+      "pdf": "scenarios/aurelia-city-hall/documents/pdf/CH-PUB-003.pdf",
+      "pdf_sha256": "c9cadfcc134140a59b4e0960bf52a52202518fd0c45096ff2c0d817af4ff5066",
+      "visual_assets": [],
+      "pages": 2,
+      "extracted_characters": 3669,
+      "coordinator_note_excluded": false
+    },
+    {
+      "document_id": "CH-PUB-004",
+      "source": "scenarios/aurelia-city-hall/documents/markdown/CH-PUB-004-resident-comment-board.md",
+      "source_sha256": "a4d5eba0f3cde73280cef49c38e97323e23dd9e694474c9d558264451410d39b",
+      "pdf": "scenarios/aurelia-city-hall/documents/pdf/CH-PUB-004.pdf",
+      "pdf_sha256": "52aa06a749987c440c7989a94a023ebbcf3a10d361210eecf6d4eaa3e6e67043",
+      "visual_assets": [],
+      "pages": 3,
+      "extracted_characters": 4840,
+      "coordinator_note_excluded": false
+    },
+    {
+      "document_id": "CH-RES-001",
+      "source": "scenarios/aurelia-city-hall/documents/markdown/CH-RES-001-sol-4129-annual-budget-resolution.md",
+      "source_sha256": "8096df44b4735b966e0e6b90e36b0f90db9fe98fb2c55e3d60723974997185c9",
+      "pdf": "scenarios/aurelia-city-hall/documents/pdf/CH-RES-001.pdf",
+      "pdf_sha256": "86775855a7cf83aa32d65edf74a8a2c65f7c0547bd952626a1df3b7d09d95581",
+      "visual_assets": [],
+      "pages": 4,
+      "extracted_characters": 6594,
+      "coordinator_note_excluded": false
+    },
+    {
+      "document_id": "CH-RES-002",
+      "source": "scenarios/aurelia-city-hall/documents/markdown/CH-RES-002-sol-4128-budget-amendment-resolution.md",
+      "source_sha256": "acf45a67808e8f90ac7944ec26b5ad06a48829cf6685666524178c579c7089f7",
+      "pdf": "scenarios/aurelia-city-hall/documents/pdf/CH-RES-002.pdf",
+      "pdf_sha256": "39daf1e5d008af1b73d1361ea4eab1e192883e62f9e5139f0102a35cdd197d5b",
+      "visual_assets": [],
+      "pages": 4,
+      "extracted_characters": 7794,
+      "coordinator_note_excluded": false
+    }
+  ]
+}

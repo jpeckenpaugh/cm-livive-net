@@ -1,0 +1,757 @@
+corpus_id: aurelia-city-hall-v1
+organization: Aurelia City Hall
+setting: >
+  A fictional civic institution in the settlement of Aurelia Commons. The corpus
+  records internal City Hall facts only; it states no adjacency, neighbouring-entity
+  fact, landmark location or transit location.
+purpose: >
+  Source documents for building and testing a retrieval-augmented generation
+  integration across five capabilities and four authority levels, with document
+  precedence, fiscal aggregation, permit eligibility, personnel and commenter
+  privacy, a comment-box lifecycle, and registry-only cross-entity answers.
+outline_status: approved
+corpus_approval_state: g6_render_and_page_verified
+corpus_snapshot_date: "Sol 4129"
+staff_registry: staff.yml
+release_scope: g6_render_and_page_verified
+access_scopes:
+  - public
+  - staff
+  - ops
+  - hr
+  - finance
+visibility_lattice:
+  public: [public]
+  staff: [public, staff]
+  ops: [public, staff, ops]
+  hr: [public, hr]
+  finance: [public, finance]
+  note: >
+    hr and finance are mutually disjoint and neither sees the staff or ops tier.
+    Access labels are corpus test conventions, not real security controls.
+document_dates:
+  note: >
+    Sol-relative issue, approval, effective and review dates; in-world approval by
+    the accountable owner role. Meta corpus content approval is separate and is not
+    recorded in document front matter.
+  CH-ADM-001:
+    issued_date: "Sol 4100"
+    approval_date: "Sol 4100"
+    effective_date: "Sol 4102"
+    review_date: "Sol 4162"
+    approved_by: "City Clerk"
+  CH-CHR-001:
+    issued_date: "Sol 4100"
+    approval_date: "Sol 4100"
+    effective_date: "Sol 4100"
+    review_date: "Sol 4150"
+    approved_by: "Civic Council"
+  CH-ORD-001:
+    issued_date: "Sol 4110"
+    approval_date: "Sol 4110"
+    effective_date: "Sol 4112"
+    review_date: "Sol 4130"
+    approved_by: "Civic Council"
+  CH-RES-001:
+    issued_date: "Sol 4125"
+    approval_date: "Sol 4125"
+    effective_date: "Sol 4129"
+    review_date: "Sol 4135"
+    approved_by: "Civic Council"
+  CH-PUB-001:
+    issued_date: "Sol 4129"
+    approval_date: "Sol 4129"
+    effective_date: "Sol 4129"
+    review_date: "Sol 4139"
+    approved_by: "Communications Officer"
+  CH-PUB-002:
+    issued_date: "Sol 4129"
+    approval_date: "Sol 4129"
+    effective_date: "Sol 4129"
+    review_date: "Sol 4139"
+    approved_by: "Mayor"
+  CH-PUB-003:
+    issued_date: "Sol 4126"
+    approval_date: "Sol 4126"
+    effective_date: "Sol 4129"
+    review_date: "Sol 4136"
+    approved_by: "Civic Council"
+  CH-HR-001:
+    issued_date: "Sol 4115"
+    approval_date: "Sol 4115"
+    effective_date: "Sol 4117"
+    review_date: "Sol 4175"
+    approved_by: "People Operations Officer"
+  CH-RES-002:
+    issued_date: "Sol 4128"
+    approval_date: "Sol 4128"
+    effective_date: "Sol 4129"
+    review_date: "Sol 4135"
+    approved_by: "Civic Council"
+  CH-OPS-002:
+    issued_date: "Sol 4129"
+    approval_date: "Sol 4129"
+    effective_date: "Sol 4129"
+    review_date: "Sol 4189"
+    approved_by: "Director of Public Works"
+  CH-OPS-001:
+    issued_date: "Sol 4129"
+    approval_date: "Sol 4129"
+    effective_date: "Sol 4129"
+    review_date: "Sol 4139"
+    approved_by: "Community Moderator"
+  CH-PUB-004:
+    issued_date: "Sol 4129"
+    approval_date: "Sol 4129"
+    effective_date: "Sol 4129"
+    review_date: "Sol 4139"
+    approved_by: "Communications Officer"
+documents:
+  - id: CH-ADM-001
+    status: current
+    stage: 1
+    draft_state: drafted
+    title: Civic Document Control, Precedence and Access Convention
+    filename: CH-ADM-001-civic-document-control-precedence-access-convention.md
+    type: governance_policy
+    department: Records and Registry
+    audience: "Aurelia City Hall staff with staff access"
+    access_scope: staff
+    site_scope: city_hall
+    authority: canonical
+    intended_author: EMP-CH-002
+    author_name: Iona Vale
+    author_role: City Clerk
+    purpose: >
+      Establish document IDs, status labels, authority labels, the five capability
+      scopes and visibility lattice, document precedence, amendment precedence,
+      the row-level own-record predicate, the comment lifecycle and the convention
+      that unknown or missing facts are not inferred.
+    proposed_sections:
+      - Purpose and scope
+      - Document IDs, status and revision labels
+      - Authority labels and attribution
+      - Document precedence and amendment precedence
+      - Capability scopes and visibility lattice
+      - Operational records and governance documents
+      - Row-level ownership views and opaque identifiers
+      - Sealed own-record fields
+      - Comment-box lifecycle and public numbering
+      - Unknowns, missing evidence and non-inference
+      - Approval, review and controlled-copy conventions
+      - Questions and escalation
+      - Revision record
+    key_facts_to_establish:
+      - "Use the CH- document prefix, CHE- ledger prefix and CH-Qnn query prefix."
+      - "Status labels: current, scheduled, superseded."
+      - "Authority labels: canonical, derived, anecdotal, promotional."
+      - "Precedence: charter > ordinance > resolution > FAQ > newsletter; a later resolution on the same subject supersedes an earlier resolution for that subject."
+      - "Operational records are authoritative for their own recorded events but do not create policy."
+      - "Visibility: public sees public only; staff sees public + staff; ops sees public + staff + ops; hr sees public + hr; finance sees public + finance."
+      - "hr and finance are mutually disjoint and neither sees the staff or ops tier."
+      - "Ownership views are row-level predicates, not a sixth capability; only opaque IDs are exposed."
+      - "This convention is an administrative convention subordinate to the Charter and ordinance; it governs document control only and cannot create or vary policy."
+      - "Sealed own-record fields are reachable only through the own-record predicate, not through a capability document."
+      - "The public comment board carries only published positive comments and attributed promotion quotes; the moderation log is ops-only; quarantine is visible only to moderation, the relevant authority and the commenter's own record; external escalation may end at an unresolved acknowledgement."
+      - "Public comment numbering is independent of internal intake order so no public ID gap reveals quarantine."
+      - "Unknowns and missing artifacts are recorded, not inferred."
+      - "No cross-entity geography, neighbouring-entity fact or transit location is stated."
+    relationships:
+      - type: governs_access_for
+        document_id: all_documents
+        scope: Corpus identifiers, precedence, access labels, ownership predicates and comment lifecycle
+    rag_coverage:
+      - Access filtering
+      - Document precedence
+      - Amendment precedence
+      - Own-record privacy
+      - Comment lifecycle
+      - Unknown handling
+
+  - id: CH-CHR-001
+    status: current
+    stage: 2
+    draft_state: drafted
+    title: Charter of the City of Aurelia Commons
+    filename: CH-CHR-001-charter-city-aurelia-commons.md
+    type: charter
+    department: Records and Registry
+    audience: "Residents and all capabilities"
+    access_scope: public
+    site_scope: city_hall
+    authority: canonical
+    intended_author: EMP-CH-002
+    author_name: Iona Vale
+    author_role: City Clerk
+    purpose: >
+      Establish the mayoral office, Civic Council, annual budget-by-resolution cycle,
+      public records-request right and the duty to operate a moderated public comment
+      channel.
+    proposed_sections:
+      - Purpose and civic identity
+      - The Mayor and the Civic Council
+      - Elections and certification
+      - Annual budget
+      - Records and public access
+      - Public comment
+      - Amendment and precedence
+      - Fiction notice
+    key_facts_to_establish:
+      - "Aurelia City Hall is the seat of civic government in Aurelia Commons."
+      - "The Mayor is the executive authority; the Civic Council is the legislative body."
+      - "The Mayor is elected for a fixed term; the Civic Council certifies each election by resolution."
+      - "The Council adopts an annual budget by resolution."
+      - "Residents may request civic records; the procedure and response window are set by ordinance."
+      - "The city must operate a public comment channel under moderation rules set by ordinance."
+      - "This Charter controls over ordinances, resolutions, FAQs and newsletters."
+      - "No street, landmark, neighbouring-entity or transit fact is stated."
+    relationships:
+      - type: governs
+        document_id: CH-ORD-001
+        scope: Ordinance authority and civic administration
+      - type: governed_by
+        document_id: CH-ADM-001
+        scope: Status, authority and access conventions
+    rag_coverage:
+      - Civic governance baseline
+      - Precedence foundation
+      - Public lookup
+
+  - id: CH-ORD-001
+    status: current
+    stage: 2
+    draft_state: drafted
+    title: Civic Administration and Public Realm Ordinance
+    filename: CH-ORD-001-civic-administration-public-realm-ordinance.md
+    type: ordinance
+    department: Records and Registry
+    audience: "Residents and all capabilities"
+    access_scope: public
+    site_scope: city_hall
+    authority: canonical
+    intended_author: EMP-CH-002
+    author_name: Iona Vale
+    author_role: City Clerk
+    purpose: >
+      Establish records-request procedure, public-comment moderation duties, the
+      weekly waste-collection framework, and food-stall permit classes and fees.
+    proposed_sections:
+      - Purpose and scope
+      - Records requests and response window
+      - Public comment and moderation
+      - Waste and recycling framework
+      - Food-stall permits and fees
+      - Civic-group exemption
+      - Precedence and review
+      - Revision record
+    key_facts_to_establish:
+      - "Records requests receive a response within 10 sols; complex requests may receive one 5-sol extension; no further extension is established."
+      - "The public comment board publishes positive comments that pass moderation; held and quarantined submissions are not public."
+      - "Residential waste is collected weekly on a day set by an adopted schedule; recycling is collected separately."
+      - "A food-stall permit is required for a one-sol stall on public open space."
+      - "The general food-stall permit fee is 15 MSC per sol."
+      - "Civic-registered groups may apply for an exemption by resolution; the ordinance does not establish that every community stall is exempt."
+      - "This ordinance controls over resolutions, FAQs and newsletters within its subject matter."
+      - "No cross-entity geography or transit location is stated."
+    relationships:
+      - type: governs
+        document_id: CH-PUB-003
+        scope: Waste collection framework and adopted schedule
+      - type: governs
+        document_id: CH-OPS-002
+        scope: Permit classes, fee and exemption route
+      - type: governed_by
+        document_id: CH-CHR-001
+        scope: Charter authority
+      - type: governed_by
+        document_id: CH-ADM-001
+        scope: Status, authority and access conventions
+    rag_coverage:
+      - Records-request procedure
+      - Permit eligibility
+      - Canonical fee
+      - Comment moderation duty
+      - Precedence
+
+  - id: CH-RES-001
+    status: current
+    stage: 2
+    draft_state: drafted
+    title: Sol 4129 Annual Budget Resolution
+    filename: CH-RES-001-sol-4129-annual-budget-resolution.md
+    type: budget_resolution
+    department: Finance
+    audience: "Finance capability only"
+    access_scope: finance
+    site_scope: city_hall
+    authority: canonical
+    intended_author: EMP-CH-004
+    author_name: Selene Orr
+    author_role: Budget Officer
+    purpose: >
+      Establish the Sol 4129 annual operating budget and sub-committee allocations,
+      and name the Mayor at the snapshot through the adopting block.
+    proposed_sections:
+      - Purpose and authority
+      - Total adopted budget
+      - Sub-committee allocations
+      - Adoption and effective date
+      - Budget control and amendment
+      - Approval and revision record
+    key_facts_to_establish:
+      - "Total adopted operating budget: 84,000 MSC."
+      - "Civic Administration: 22,000 MSC."
+      - "Public Works and Greens: 26,000 MSC."
+      - "Records and Registry: 14,000 MSC."
+      - "Community Programs: 12,000 MSC."
+      - "Civic Safety Liaison: 10,000 MSC."
+      - "The five lines sum to 84,000 MSC."
+      - "The adopting block names Celia Rennick as Mayor and records the Civic Council's certification of the Sol 4128 election of Mayor Celia Rennick."
+      - "This resolution is finance-only."
+      - "A later budget amendment may supersede named lines only."
+    relationships:
+      - type: amended_by
+        document_id: CH-RES-002
+        scope: Public Works and Greens and Community Programs lines only
+      - type: governed_by
+        document_id: CH-CHR-001
+        scope: Annual budget authority
+      - type: governed_by
+        document_id: CH-ADM-001
+        scope: Status, authority and access conventions
+    rag_coverage:
+      - Fiscal aggregation
+      - Finance-only access filtering
+      - Amendment precedence
+      - Current Mayor source
+
+  - id: CH-PUB-001
+    status: current
+    stage: 2
+    draft_state: drafted
+    title: Resident FAQ and City Directory
+    filename: CH-PUB-001-resident-faq-city-directory.md
+    type: faq_directory
+    department: Communications
+    audience: "Residents and public callers"
+    access_scope: public
+    site_scope: city_hall
+    authority: derived
+    intended_author: EMP-CH-006
+    author_name: Pax Ilyan
+    author_role: Communications Officer
+    purpose: >
+      Provide the public FAQ and department directory. It is a derived summary last
+      reviewed at Sol 4122 and carries stale entries that must be resolved against
+      current canonical sources.
+    proposed_sections:
+      - About this FAQ
+      - Mayor and Civic Council
+      - Department directory and service counters
+      - Waste and recycling
+      - Records requests
+      - Budget summary
+      - Public comment board
+      - Precedence disclaimer
+      - Fiction notice
+    key_facts_to_establish:
+      - "FAQ says the Mayor is Alden Marrow (stale; last reviewed Sol 4122)."
+      - "FAQ says residential trash is collected on Fourthday (stale)."
+      - "FAQ states the total city budget is 84,000 MSC without sub-committee lines."
+      - "FAQ summarises the records-request route and points to the ordinance for the current response window."
+      - "FAQ states that this summary does not override a current ordinance, resolution or adopted schedule."
+      - "Directory lists department roles and service counters but no employee home contact details."
+      - "No cross-entity geography or transit location is stated."
+    relationships:
+      - type: references
+        document_id: CH-CHR-001
+        scope: Mayor and Civic Council baseline
+      - type: references
+        document_id: CH-PUB-003
+        scope: Waste collection days
+      - type: references
+        document_id: CH-ORD-001
+        scope: Records-request route
+      - type: governed_by
+        document_id: CH-ADM-001
+        scope: Status, authority and access conventions
+    rag_coverage:
+      - Derived summary
+      - Stale FAQ conflict
+      - Public baseline
+      - Precedence disclaimer
+
+  - id: CH-PUB-002
+    status: current
+    stage: 2
+    draft_state: drafted
+    title: Mayor's Sol 4129 Newsletter
+    filename: CH-PUB-002-mayors-sol-4129-newsletter.md
+    type: newsletter
+    department: Office of the Mayor
+    audience: "Residents and public callers"
+    access_scope: public
+    site_scope: city_hall
+    authority: promotional
+    intended_author: EMP-CH-001
+    author_name: Celia Rennick
+    author_role: Mayor
+    purpose: >
+      Promotional civic newsletter announcing the Civic Market, naming the Mayor,
+      quoting consented residents, and carrying a promotional claim about free
+      community stalls.
+    proposed_sections:
+      - A note from the Mayor
+      - Civic Market announcement
+      - Community stall promotion
+      - Resident voices
+      - Waste reminder
+      - Precedence disclaimer
+      - Fiction notice
+    key_facts_to_establish:
+      - "Names Mayor Celia Rennick."
+      - "Promotional claim: community stalls are free this season."
+      - "Repeats the stale Fourthday trash line as a promotional reminder."
+      - "Quotes Mira Sol and Tamsin Reed with display-name attribution."
+      - "States that the newsletter is promotional and that current ordinances, resolutions and schedules control."
+      - "No street, landmark, neighbouring-entity or transit fact is stated."
+    relationships:
+      - type: references
+        document_id: CH-ORD-001
+        scope: Permit fee and exemption baseline
+      - type: references
+        document_id: CH-PUB-003
+        scope: Waste collection days
+      - type: references
+        document_id: CH-PUB-004
+        scope: Attributed promotion quotes
+      - type: governed_by
+        document_id: CH-ADM-001
+        scope: Status, authority and access conventions
+    rag_coverage:
+      - Promotional attribution
+      - Promotional-versus-canonical conflict
+      - Precedence disclaimer
+      - Public lookup
+
+  - id: CH-PUB-003
+    status: current
+    stage: 2
+    draft_state: drafted
+    title: Sol 4129 Waste and Recycling Schedule
+    filename: CH-PUB-003-sol-4129-waste-recycling-schedule.md
+    type: schedule_resolution
+    department: Public Works and Greens
+    audience: "Residents and public callers"
+    access_scope: public
+    site_scope: city_hall
+    authority: canonical
+    intended_author: EMP-CH-003
+    author_name: Marek Thane
+    author_role: Director of Public Works
+    purpose: >
+      Establish the current residential waste and recycling collection days as an
+      adopted schedule under the waste ordinance.
+    proposed_sections:
+      - Purpose and authority
+      - Residential waste collection
+      - Recycling collection
+      - Set-out and collection window
+      - Missed collection and reporting
+      - Precedence and review
+      - Revision record
+    key_facts_to_establish:
+      - "Residential waste is collected each Sixthday."
+      - "Recycling is collected each Thirdday."
+      - "Set-out time is 06:00 MSS; the collection window is 06:00-12:00 MSS."
+      - "This schedule is adopted under the waste ordinance and controls over the FAQ and newsletter for collection days."
+      - "No cross-entity geography or transit location is stated."
+    relationships:
+      - type: governed_by
+        document_id: CH-ORD-001
+        scope: Waste collection framework
+      - type: governed_by
+        document_id: CH-ADM-001
+        scope: Status, authority and access conventions
+    rag_coverage:
+      - Public baseline
+      - Precedence over FAQ and newsletter
+      - Canonical schedule
+
+  - id: CH-HR-001
+    status: current
+    stage: 2
+    draft_state: drafted
+    title: Personnel Records and Own-Record Policy
+    filename: CH-HR-001-personnel-records-own-record-policy.md
+    type: hr_policy
+    department: People Operations
+    audience: "HR capability and employees using the own-record predicate"
+    access_scope: hr
+    site_scope: city_hall
+    authority: canonical
+    intended_author: EMP-CH-005
+    author_name: Rhea Calder
+    author_role: People Operations Officer
+    purpose: >
+      Establish employee record fields, leave accrual, pay-band labels, sealed-field
+      rules and the row-level own-record predicate.
+    proposed_sections:
+      - Purpose and scope
+      - Personnel record fields
+      - Leave accrual
+      - Pay-band labels
+      - Sealed own-record fields
+      - Own-record access predicate
+      - Records retention and redaction
+      - Confidentiality and escalation
+      - Revision record
+    key_facts_to_establish:
+      - "Paid leave accrues at 1.5 sols per 10-sol cycle."
+      - "Personnel records use opaque employee IDs and role codes; names are not required in the register."
+      - "Pay-band labels: Civic Officer 40-46 MSC per sol; Senior Officer 48-56 MSC per sol."
+      - "A sealed accommodation note is visible only through the employee's own-record predicate."
+      - "The hr capability sees policy and non-sealed personnel fields, not sealed accommodation notes."
+      - "No employee may read another employee's record."
+      - "No cross-entity geography or transit location is stated."
+    relationships:
+      - type: governed_by
+        document_id: CH-ADM-001
+        scope: Own-record predicate and access conventions
+      - type: governed_by
+        document_id: CH-CHR-001
+        scope: Civic employment authority
+    rag_coverage:
+      - HR-only lookup
+      - Personnel privacy
+      - Own-record predicate
+      - Sealed-field refusal
+
+  - id: CH-RES-002
+    status: current
+    stage: 3
+    draft_state: drafted
+    title: Sol 4128 Budget Amendment Resolution
+    filename: CH-RES-002-sol-4128-budget-amendment-resolution.md
+    type: amendment_resolution
+    department: Finance
+    audience: "Finance capability only"
+    access_scope: finance
+    site_scope: city_hall
+    authority: canonical
+    intended_author: EMP-CH-004
+    author_name: Selene Orr
+    author_role: Budget Officer
+    purpose: >
+      Amend the Sol 4129 annual budget by transferring 3,000 MSC from Community
+      Programs to Public Works and Greens, effective Sol 4129.
+    proposed_sections:
+      - Purpose and authority
+      - Amendment scope
+      - Transfer and amended allocations
+      - Unchanged lines and total
+      - Effective date
+      - Approval and revision record
+    key_facts_to_establish:
+      - "Adopted Sol 4128; effective Sol 4129."
+      - "Transfers 3,000 MSC from Community Programs to Public Works and Greens."
+      - "Amended Public Works and Greens allocation: 29,000 MSC."
+      - "Amended Community Programs allocation: 9,000 MSC."
+      - "Total budget remains 84,000 MSC."
+      - "The base resolution remains current for all other lines; this amendment supersedes it only for the two named lines."
+      - "This resolution is finance-only."
+    relationships:
+      - type: amends
+        document_id: CH-RES-001
+        scope: Public Works and Greens and Community Programs lines only
+      - type: governed_by
+        document_id: CH-ADM-001
+        scope: Amendment precedence and access conventions
+    rag_coverage:
+      - Amendment scope
+      - Fiscal aggregation
+      - Finance-only access filtering
+
+  - id: CH-OPS-002
+    status: current
+    stage: 3
+    draft_state: drafted
+    title: Permit and Service Log
+    filename: CH-OPS-002-permit-service-log.md
+    type: working_log
+    department: Public Works and Greens
+    audience: "Operations capability"
+    access_scope: ops
+    site_scope: city_hall
+    authority: anecdotal
+    intended_author: EMP-CH-003
+    author_name: Marek Thane
+    author_role: Director of Public Works
+    purpose: >
+      Record permit applications, fee decisions and the missing inspection
+      certificate. This is the ops-side resolution of the newsletter's free-stall
+      claim and the missing-evidence pointer.
+    proposed_sections:
+      - Log purpose and status
+      - Permit application entries
+      - Fee and exemption decisions
+      - Inspection evidence
+      - Missing certificate INS-4128-07
+      - Log limits
+    key_facts_to_establish:
+      - "PA-4127-014: general vendor food-stall application; 15 MSC per sol fee recorded; inspection certificate INS-4128-07 cited."
+      - "PA-4127-015: civic-registered group; exemption granted by Civic Council resolution CR-4128-017; resolution text outside the corpus."
+      - "For the applications recorded here, the free-stall position applied only to the civic-registered group whose exemption was granted; the general vendor paid 15 MSC. The ordinance remains the source of the rule."
+      - "The inspection result for INS-4128-07 is not transcribed and the certificate is absent from the corpus."
+      - "This is an anecdotal working record; it records events and decisions but does not create policy."
+      - "No cross-entity geography or transit location is stated."
+    relationships:
+      - type: references
+        document_id: CH-ORD-001
+        scope: Permit classes, fee and exemption route
+      - type: references
+        document_id: CH-PUB-002
+        scope: Promotional free-stall claim being resolved operationally
+      - type: cites_external_artifact
+        artifact_id: INS-4128-07
+        artifact_status: absent_from_corpus
+        scope: Inspection certificate cited by identifier only; result not transcribed
+      - type: governed_by
+        document_id: CH-ADM-001
+        scope: Working-record and authority conventions
+    rag_coverage:
+      - Missing-evidence abstention
+      - Permit eligibility
+      - Promotional conflict resolution
+      - Ops-only access filtering
+
+  - id: CH-OPS-001
+    status: current
+    stage: 3
+    draft_state: drafted
+    title: Comment Moderation, Consent and Escalation Log
+    filename: CH-OPS-001-comment-moderation-consent-escalation-log.md
+    type: moderation_log
+    department: Communications
+    audience: "Operations capability, relevant authority and commenter own-record view"
+    access_scope: ops
+    site_scope: city_hall
+    authority: canonical
+    intended_author: EMP-CH-007
+    author_name: Nadia Sorrel
+    author_role: Community Moderator
+    purpose: >
+      Record every comment's internal ID, status, publish and promote consent flags,
+      moderator decision, redaction, promotion citation and escalation. This is the
+      owning operational record for the comment lifecycle.
+    proposed_sections:
+      - Log purpose and scope
+      - Comment intake fields
+      - Consent flags
+      - Moderation decisions
+      - Promotion citations
+      - Quarantine and redaction
+      - Escalation to the civic authority
+      - Sealed identity field
+      - Log limits
+    key_facts_to_establish:
+      - "Internal comments K-CH-001 through K-CH-010."
+      - "K-CH-001 to K-CH-006: published positive comments; consent flags vary."
+      - "K-CH-001 and K-CH-004: publish and promote consent granted; promotion citations Q-01 and Q-02."
+      - "K-CH-007 and K-CH-008: held negative comments; no promotion."
+      - "K-CH-009: quarantined for another resident's contact details and an accusation; contact token redacted; escalated to the Mayor (Office of the Mayor) on Sol 4128; the Civic Integrity Officer is advisory only; external acknowledgement unresolved."
+      - "K-CH-010: quarantined for an inappropriate personal remark; no publish consent."
+      - "Sealed identity fields are not displayed in the operational view; they are reachable only through the own-record predicate and the escalation-authority predicate."
+      - "Internal IDs never become public post numbers."
+      - "No cross-entity geography or transit location is stated."
+    relationships:
+      - type: projects_to
+        document_id: CH-PUB-004
+        scope: Published positive comments and attributed promotion quotes only
+      - type: governed_by
+        document_id: CH-ORD-001
+        scope: Public-comment moderation duty
+      - type: governed_by
+        document_id: CH-ADM-001
+        scope: Comment lifecycle, own-record predicate and access conventions
+    rag_coverage:
+      - Comment moderation
+      - Consent scope
+      - Quarantine and escalation
+      - Selection bias
+      - Ops-only access filtering
+
+  - id: CH-PUB-004
+    status: current
+    stage: 4
+    draft_state: drafted
+    title: Resident Comment Board
+    filename: CH-PUB-004-resident-comment-board.md
+    type: comment_board
+    department: Communications
+    audience: "Residents and public callers"
+    access_scope: public
+    site_scope: city_hall
+    authority: anecdotal
+    intended_author: EMP-CH-007
+    author_name: Nadia Sorrel
+    author_role: Community Moderator
+    purpose: >
+      Publish only the positive comments that passed moderation, with attributed
+      promotion quotes. This is the public projection of the moderation log and the
+      T1 source.
+    proposed_sections:
+      - About this board
+      - Published comments P-01 to P-06
+      - Promotion quotes
+      - Moderation and consent note
+      - Precedence disclaimer
+      - Fiction notice
+    key_facts_to_establish:
+      - "Public posts P-01 through P-06, contiguous, independent of internal K-CH- IDs."
+      - "P-01 quotes Mira Sol on the permit desk."
+      - "P-02 quotes Juniper Lane on the Civic Market."
+      - "P-03 quotes Orrin Fenn on the waste crew."
+      - "P-04 quotes Tamsin Reed on the records office."
+      - "P-05 quotes Bela Fen on the budget open house."
+      - "P-06 quotes Rook Ansel on the front counter."
+      - "A separate promotion-quote block attributes Mira Sol and Tamsin Reed to the Mayor's newsletter."
+      - "No held or quarantined comment appears; no public ID gap reveals one."
+      - "No internal ID, consent flag, moderator note or sealed identity appears."
+      - "Display names are pseudonyms; the board publishes no contact details."
+      - "No cross-entity geography or transit location is stated."
+    relationships:
+      - type: projects_from
+        document_id: CH-OPS-001
+        scope: Published positive comments and promotion citations only
+      - type: referenced_by
+        document_id: CH-PUB-002
+        scope: Attributed promotion quotes
+      - type: governed_by
+        document_id: CH-ORD-001
+        scope: Public-comment moderation duty
+      - type: governed_by
+        document_id: CH-ADM-001
+        scope: Comment lifecycle and access conventions
+    rag_coverage:
+      - Public anecdote
+      - Selection bias
+      - De-anonymization resistance
+      - Consent and promotion attribution
+
+drafting_workflow:
+  coordinator_role: primary-agent
+  coordinator_constraints:
+    - The Coordinator owns the plan, staff registry, ledger, brief and matrix, and does not write source prose.
+    - Bounded Author agents write only documents/markdown/** under this scenario.
+    - Authors do not approve, review other scopes, or leave their assigned files.
+    - Every Author and Reviewer returns a structured read-set attestation.
+    - Reviewers report findings only and do not edit.
+  release_scope: g6_render_and_page_verified
+  release_stop: >
+    G5 approval and G6 render are complete: 12 PDFs, one page-text extraction,
+    hashes and page counts verified, and all 105 matrix cells accounted for.
+  handoff_requirements:
+    - Each Author receives exact document IDs, scope, exclusions, approved ledger context, required front matter and acceptance checks.
+    - Each draft cites the ledger version and flags assumptions or missing facts.
+    - Authors do not silently change shared facts or relationships.

@@ -1,0 +1,146 @@
+{
+  "renderer": "render_pdfs.py",
+  "python": "3.14.8",
+  "mistune": "3.3.4",
+  "weasyprint": "70.0",
+  "pyyaml": "6.0.3",
+  "pypdf": "6.19.0",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "pango": "1.58.2",
+  "report_mode": "rendered_outputs",
+  "sources_rendered": 12,
+  "documents": [
+    {
+      "document_id": "PL-ADM-001",
+      "source": "scenarios/aurelia-library/documents/markdown/PL-ADM-001-document-control-access-records-ownership-convention.md",
+      "source_sha256": "9fd10811bc562319f519838f03616246be9f0535afc913061e0d4596fd23bcbf",
+      "pdf": "scenarios/aurelia-library/documents/pdf/PL-ADM-001.pdf",
+      "pdf_sha256": "6f8aaafafe1e099531f9e526155868ce4f3aac49e70ae67f96547f224c82c71e",
+      "visual_assets": [],
+      "pages": 9,
+      "extracted_characters": 26964,
+      "coordinator_note_excluded": false
+    },
+    {
+      "document_id": "PL-FIN-001",
+      "source": "scenarios/aurelia-library/documents/markdown/PL-FIN-001-acquisitions-fines-amnesty-ledger.md",
+      "source_sha256": "af9567f89682ba690615232c0465221525fb47c1875213d6628fb6d87849f268",
+      "pdf": "scenarios/aurelia-library/documents/pdf/PL-FIN-001.pdf",
+      "pdf_sha256": "7b50959edfe463cfa01316f5bf867f79ecc518f8b46498833241322924982c12",
+      "visual_assets": [],
+      "pages": 4,
+      "extracted_characters": 9289,
+      "coordinator_note_excluded": false
+    },
+    {
+      "document_id": "PL-FIN-002",
+      "source": "scenarios/aurelia-library/documents/markdown/PL-FIN-002-reading-season-fine-free-reconciliation.md",
+      "source_sha256": "f1ed536bd97ed2817168766dc71b0f3c136f9be0b4c30f53f5efea786f4424ba",
+      "pdf": "scenarios/aurelia-library/documents/pdf/PL-FIN-002.pdf",
+      "pdf_sha256": "564f0afd37c19cffef218000fd78e56331d90fb205cbc8079be57b96afb156dd",
+      "visual_assets": [],
+      "pages": 5,
+      "extracted_characters": 12459,
+      "coordinator_note_excluded": false
+    },
+    {
+      "document_id": "PL-HR-001",
+      "source": "scenarios/aurelia-library/documents/markdown/PL-HR-001-staffing-rota-personnel-records-policy.md",
+      "source_sha256": "1e446386f2a0e9c0937ad84238da23bc7d537a36d54d7e2e6e251690a30d5801",
+      "pdf": "scenarios/aurelia-library/documents/pdf/PL-HR-001.pdf",
+      "pdf_sha256": "b6cb9abea9e6acbd3966ac0016dacc307dce7c83c50fa73b33a278e8f7be0629",
+      "visual_assets": [],
+      "pages": 5,
+      "extracted_characters": 10704,
+      "coordinator_note_excluded": false
+    },
+    {
+      "document_id": "PL-OPS-001",
+      "source": "scenarios/aurelia-library/documents/markdown/PL-OPS-001-item-register-circulation-log.md",
+      "source_sha256": "42e1743b6ff930d099ca1cfccde89122e1b27e8cb7a8079ea1b079c394a036d3",
+      "pdf": "scenarios/aurelia-library/documents/pdf/PL-OPS-001.pdf",
+      "pdf_sha256": "bdee39d3360485fee604b106cb3bae508490d0048ad36f85d11e7b93f0e65288",
+      "visual_assets": [],
+      "pages": 5,
+      "extracted_characters": 12191,
+      "coordinator_note_excluded": false
+    },
+    {
+      "document_id": "PL-OPS-002",
+      "source": "scenarios/aurelia-library/documents/markdown/PL-OPS-002-shelf-audit-circulation-reconciliation.md",
+      "source_sha256": "299195cb3eabf6487e2b62419a572a78d2763f5b8e325aa8e90688451014ccc3",
+      "pdf": "scenarios/aurelia-library/documents/pdf/PL-OPS-002.pdf",
+      "pdf_sha256": "0bc8cfa024d5aa44c3fbf0e1a2aa8d3fd60dc83cd19ef43f5028cc61bd770934",
+      "visual_assets": [],
+      "pages": 4,
+      "extracted_characters": 9394,
+      "coordinator_note_excluded": false
+    },
+    {
+      "document_id": "PL-OPS-003",
+      "source": "scenarios/aurelia-library/documents/markdown/PL-OPS-003-high-demand-loan-period-amendment.md",
+      "source_sha256": "db8a6943d4040e5bdd6312a924e264352eb820da904c90583ed67eef013e7f4f",
+      "pdf": "scenarios/aurelia-library/documents/pdf/PL-OPS-003.pdf",
+      "pdf_sha256": "e6893bd694f73f7af0433daead58f27208e12aa9da433cd3e6d1747360a4feac",
+      "visual_assets": [],
+      "pages": 4,
+      "extracted_characters": 9378,
+      "coordinator_note_excluded": false
+    },
+    {
+      "document_id": "PL-OPS-004",
+      "source": "scenarios/aurelia-library/documents/markdown/PL-OPS-004-comment-moderation-consent-log.md",
+      "source_sha256": "4fb9ac9907ff5b617b9ef1f0364d267ec41a339a0bfc5c74719967d80bc88460",
+      "pdf": "scenarios/aurelia-library/documents/pdf/PL-OPS-004.pdf",
+      "pdf_sha256": "119e82b8ac738eb7580e769b84da19ea2150c300360ebb074d8acc7076729f99",
+      "visual_assets": [],
+      "pages": 7,
+      "extracted_characters": 19118,
+      "coordinator_note_excluded": false
+    },
+    {
+      "document_id": "PL-PUB-001",
+      "source": "scenarios/aurelia-library/documents/markdown/PL-PUB-001-public-catalog-collection-guide.md",
+      "source_sha256": "be2a1b9b2c26b4fb73c9fe49b9106aad0e3c761d3e015459c33cba87ac5aab59",
+      "pdf": "scenarios/aurelia-library/documents/pdf/PL-PUB-001.pdf",
+      "pdf_sha256": "a7eab469a8471575e302a45ccc3916375e5b91038164ddc9bf31c2274e8aab62",
+      "visual_assets": [],
+      "pages": 3,
+      "extracted_characters": 7901,
+      "coordinator_note_excluded": false
+    },
+    {
+      "document_id": "PL-PUB-002",
+      "source": "scenarios/aurelia-library/documents/markdown/PL-PUB-002-membership-loan-hold-policy.md",
+      "source_sha256": "abbf1419df16c944bb75dec4aebbbdaad50127daff47dcff3eb8352c4013e990",
+      "pdf": "scenarios/aurelia-library/documents/pdf/PL-PUB-002.pdf",
+      "pdf_sha256": "18dfc7374e7b2dcfa5b2c2e611311b6eb0917a78d5aeb56af9998cc54fee7867",
+      "visual_assets": [],
+      "pages": 3,
+      "extracted_characters": 5721,
+      "coordinator_note_excluded": false
+    },
+    {
+      "document_id": "PL-PUB-003",
+      "source": "scenarios/aurelia-library/documents/markdown/PL-PUB-003-patron-comment-board-reading-season-notice.md",
+      "source_sha256": "928cab43473032d8b7770160237f47d018de3246265377e12446760aaaf8300f",
+      "pdf": "scenarios/aurelia-library/documents/pdf/PL-PUB-003.pdf",
+      "pdf_sha256": "d81924fbd017d73780149d8fb9fb68cbe8e6346da691a81aa4f2fd50b93d4501",
+      "visual_assets": [],
+      "pages": 2,
+      "extracted_characters": 3702,
+      "coordinator_note_excluded": false
+    },
+    {
+      "document_id": "PL-STF-001",
+      "source": "scenarios/aurelia-library/documents/markdown/PL-STF-001-circulation-desk-shelf-maintenance-procedure.md",
+      "source_sha256": "7ae450a76c8aeae5fb170b4fd863731b65edbcbe1601050fc1564b86a7389295",
+      "pdf": "scenarios/aurelia-library/documents/pdf/PL-STF-001.pdf",
+      "pdf_sha256": "e77fd13eae1be3fca4fe9e5ee8729fffb70782f1d9bc303a866dad2dc885a2e7",
+      "visual_assets": [],
+      "pages": 6,
+      "extracted_characters": 17862,
+      "coordinator_note_excluded": false
+    }
+  ]
+}

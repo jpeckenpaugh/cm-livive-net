@@ -1,0 +1,127 @@
+organization: Aurelia Public Library
+fiction_notice: >
+  All employees, roles and identifiers below are fictional and invented for the
+  Aurelia Public Library RAG corpus. They are not real people or organizations.
+people:
+  - employee_id: EMP-PL-001
+    name: Irena Vale
+    role: Library Registrar
+    department: Library Governance
+    home_area: library_governance
+    responsibilities:
+      - Document control, IDs, status and authority labels
+      - Capability lattice and ownership-view predicate
+      - Non-inference and controlled-copy conventions
+    writing_voice: >
+      Formal, precise and precedence-aware; defines terms before using them and
+      separates corpus conventions from in-world policy.
+    assigned_documents:
+      - PL-ADM-001
+
+  - employee_id: EMP-PL-002
+    name: Marrow Quist
+    role: Collections Librarian
+    department: Collections
+    home_area: collections
+    responsibilities:
+      - Public catalog and collection guide
+      - Membership, loan and hold policy
+      - Public availability wording
+    writing_voice: >
+      Clear public-service register; distinguishes catalog fact from item availability
+      and avoids implying borrower identity.
+    assigned_documents:
+      - PL-PUB-001
+      - PL-PUB-002
+
+  - employee_id: EMP-PL-003
+    name: Tamsin Roke
+    role: Circulation Supervisor
+    department: Circulation
+    home_area: circulation
+    responsibilities:
+      - Circulation desk and shelf procedure
+      - Item register and circulation log
+      - Shelf audit and reconciliation
+    writing_voice: >
+      Checklist-practical and state-transition explicit; names the owner of the next
+      action and the record that proves it.
+    assigned_documents:
+      - PL-STF-001
+      - PL-OPS-001
+      - PL-OPS-002
+
+  - employee_id: EMP-PL-004
+    name: Oren Vail
+    role: Head of Operations
+    department: Library Operations
+    home_area: library_operations
+    responsibilities:
+      - High-demand loan-period amendment
+      - Operations reconciliation and non-exposure rules
+      - Escalation of operational exceptions
+    writing_voice: >
+      Scoped-bulletin formal; states the effective window, the exact documents amended,
+      and who must not see the amended values.
+    assigned_documents:
+      - PL-OPS-003
+
+  - employee_id: EMP-PL-005
+    name: Sable Wynn
+    role: Community Programs Coordinator
+    department: Community Programs
+    home_area: community_programs
+    responsibilities:
+      - Public comment board and reading-season notice
+      - Moderation, consent and promotion citations
+      - Quarantine and escalation records
+    writing_voice: >
+      Warm and public-facing on the board; meticulous and status-driven in the
+      moderation log.
+    assigned_documents:
+      - PL-PUB-003
+      - PL-OPS-004
+
+  - employee_id: EMP-PL-006
+    name: Delia Marsh
+    role: People Administrator
+    department: People Operations
+    home_area: people_operations
+    responsibilities:
+      - Role bands, rota and leave policy
+      - Personnel register keyed by opaque employee IDs
+      - Own-record and confidentiality rules
+    writing_voice: >
+      Neutral and procedural; uses ranges, notice periods and accrual rules without
+      flourish.
+    assigned_documents:
+      - PL-HR-001
+
+  - employee_id: EMP-PL-007
+    name: Corin Ashe
+    role: Finance Officer
+    department: Finance
+    home_area: finance
+    responsibilities:
+      - Acquisitions, fines and amnesty ledger
+      - Fine-free reconciliation and counterfactual arithmetic
+      - Finance-only record control
+    writing_voice: >
+      Arithmetic-first and explicit; separates approved terms from claims and shows
+      every derivation.
+    assigned_documents:
+      - PL-FIN-001
+      - PL-FIN-002
+
+  - employee_id: EMP-PL-008
+    name: Hollis Renn
+    role: Library Director
+    department: Library Executive
+    home_area: library_executive
+    responsibilities:
+      - External escalation authority for quarantined comments
+      - Does not author any corpus document
+    writing_voice: >
+      Not applicable; the Director is the escalation authority and the external decision
+      remains outside the corpus.
+    assigned_documents: []

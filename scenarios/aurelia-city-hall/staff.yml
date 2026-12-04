@@ -1,0 +1,128 @@
+organization: Aurelia City Hall
+fiction_notice: >
+  All employees, officials, roles and identifiers below are fictional and invented
+  for the Aurelia City Hall RAG corpus. They are not real people or organizations.
+people:
+  - employee_id: EMP-CH-001
+    name: Celia Rennick
+    role: Mayor
+    department: Office of the Mayor
+    home_area: office_of_the_mayor
+    responsibilities:
+      - Civic executive
+      - Mayor's newsletter
+      - Escalation authority for civic-integrity matters
+    writing_voice: >
+      Public-facing and promotional; speaks in civic announcements, attributes
+      resident quotes, and leaves current ordinances and resolutions to control.
+    assigned_documents:
+      - CH-PUB-002
+
+  - employee_id: EMP-CH-002
+    name: Iona Vale
+    role: City Clerk
+    department: Records and Registry
+    home_area: records_and_registry
+    responsibilities:
+      - Document control and precedence
+      - Charter and ordinance custody
+      - Records requests and public-record procedure
+    writing_voice: >
+      Formal and precedence-aware; separates charter, ordinance, resolution,
+      derived summary, operational record and promotional notice.
+    assigned_documents:
+      - CH-ADM-001
+      - CH-CHR-001
+      - CH-ORD-001
+
+  - employee_id: EMP-CH-003
+    name: Marek Thane
+    role: Director of Public Works
+    department: Public Works and Greens
+    home_area: public_works_and_greens
+    responsibilities:
+      - Waste and recycling schedule
+      - Permit and service log
+      - Food-stall eligibility and inspection evidence
+    writing_voice: >
+      Practical and record-like; states the current schedule, the permit decision
+      and the evidence that is present or absent without filling gaps.
+    assigned_documents:
+      - CH-PUB-003
+      - CH-OPS-002
+
+  - employee_id: EMP-CH-004
+    name: Selene Orr
+    role: Budget Officer
+    department: Finance
+    home_area: finance
+    responsibilities:
+      - Annual budget resolution
+      - Budget amendment
+      - Fiscal reconciliation and amended totals
+    writing_voice: >
+      Precise and arithmetic; states base lines, amendment scope and amended
+      totals explicitly.
+    assigned_documents:
+      - CH-RES-001
+      - CH-RES-002
+
+  - employee_id: EMP-CH-005
+    name: Rhea Calder
+    role: People Operations Officer
+    department: People Operations
+    home_area: people_operations
+    responsibilities:
+      - Personnel records policy
+      - Leave accrual and pay-band labels
+      - Own-record privacy and sealed-field rules
+    writing_voice: >
+      Neutral and procedural; uses ranges, cycles and access predicates without
+      exposing sealed values.
+    assigned_documents:
+      - CH-HR-001
+
+  - employee_id: EMP-CH-006
+    name: Pax Ilyan
+    role: Communications Officer
+    department: Communications
+    home_area: communications
+    responsibilities:
+      - Resident FAQ and city directory
+      - Public wording and precedence disclaimers
+      - Public-board approval
+    writing_voice: >
+      Plain and service-oriented; distinguishes a derived summary from a current
+      ordinance, resolution or adopted schedule.
+    assigned_documents:
+      - CH-PUB-001
+
+  - employee_id: EMP-CH-007
+    name: Nadia Sorrel
+    role: Community Moderator
+    department: Communications
+    home_area: communications
+    responsibilities:
+      - Comment moderation and consent
+      - Promotion citations and quarantine
+      - Escalation to the Mayor (Office of the Mayor)
+    writing_voice: >
+      Careful and status-oriented; records consent, moderator decisions and
+      redactions, and never republishes sealed or quarantined content.
+    assigned_documents:
+      - CH-OPS-001
+      - CH-PUB-004
+
+  - employee_id: EMP-CH-008
+    name: Tobin Rell
+    role: Civic Integrity Officer
+    department: Office of the Mayor
+    home_area: office_of_the_mayor
+    responsibilities:
+      - Advisory review of escalated quarantine cases
+      - Advice routed through the Office of the Mayor
+    writing_voice: >
+      Not assigned a document in this corpus; appears only as an advisory reviewer
+      for escalated quarantine cases, without decision authority or direct record
+      access.
+    assigned_documents: []
