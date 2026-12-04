@@ -1,0 +1,13 @@
+================================================================
+  CAFE MARTE CORPUS V1  —  GOLD SEAL
+================================================================
+  tag          cafe-marte-v1
+  corpus       cafe-marte
+  source       2cca8792e8a06e6edf0aa43f1bb8a3ea13c8b970
+  generated    2026-12-04T08:34:05.433608+00:00
+  files        42
+  bytes        561229
+  merkle root  6d3f8061e6a1429600d029bbdafd525801b680080abc69d8963b44c5d9f7a32d
+  seal         7e971bf781adc65bcf3d00cc14e7c3bbcfd68639d5a9d666968f3c339f08f248
+  verify       python3 scripts/release_seal.py verify releases/cafe-marte-v1/manifest.json
+================================================================

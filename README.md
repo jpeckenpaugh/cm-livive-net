@@ -68,6 +68,11 @@ docs/
     superdo.md                  break-glass only; not used in supervised runs
 scripts/
   render_scenario.py            repo-root render wrapper (anchors engine output root)
+  release_seal.py               nested Merkle seal and verifier
+releases/
+  <tag>/
+    manifest.json               per-file lengths and hashes, group roots, corpus root, seal
+    SEAL.txt                    human-readable gold stamp
 todo/hypervisor/                run orders for the Hypervisor
 rag-data-synthesizer/           read-only engine (git submodule)
 scenarios/
@@ -89,6 +94,45 @@ Markdown sources, rendered PDFs, a document index, a rendering provenance report
 and a `(Query × Capability)` golden matrix. The matrix is human-authored during
 corpus validation and later frozen as integer golden vectors for a deterministic
 appliance.
+
+A released version is also sealed — see below.
+
+## Release sealing
+
+A released corpus is sealed with a nested Merkle manifest. Every file contributes
+a leaf of `path + NUL + byte_length + NUL + sha256`; every directory group
+contributes a Merkle root; the corpus contributes a Merkle root; and the canonical
+manifest body is sealed with a top-level SHA-256. The annotated git tag carries the
+seal, so the chain is:
+
+```
+file bytes → file leaves → group roots → corpus Merkle root → manifest seal → annotated tag
+```
+
+This is a tamper-evident content seal, not an identity signature. Add a GPG or SSH
+signature to the tag if authorship must be proven.
+
+Current seal: **`cafe-marte-v1`**, 42 files, 561,229 bytes.
+
+- Manifest: `releases/cafe-marte-v1/manifest.json`
+- Merkle root: `6d3f8061e6a1429600d029bbdafd525801b680080abc69d8963b44c5d9f7a32d`
+- Seal: `7e971bf781adc65bcf3d00cc14e7c3bbcfd68639d5a9d666968f3c339f08f248`
+- Source commit: `2cca8792e8a06e6edf0aa43f1bb8a3ea13c8b970`
+
+Verify at any time:
+
+```sh
+python3 scripts/release_seal.py verify releases/cafe-marte-v1/manifest.json
+```
+
+Seal a future release:
+
+```sh
+python3 scripts/release_seal.py seal --corpus <slug> --version v1 --tag <tag>
+git add releases/<tag>
+git commit -m "Seal <slug> <version>"
+git tag -a <tag> -m "sealed: <merkle_root>"
+```
 
 ## Ground rules
 
@@ -115,14 +159,18 @@ The complete rules are in [`AGENTS.md`](AGENTS.md). In short:
 - Seat profiles: `hypervisor`, `coordinator`, `author`, `reviewer` defined with
   hard permission boundaries; `superdo` retained as break-glass only.
 - Depth probe: passed (`subagent_depth: 3`).
-- Cafe Marte: stages 1–5a complete and verified; official render (5b) pending the
-  repo-root render wrapper.
-- Scale-out: after Cafe Marte, two concurrent Coordinators on two new concepts.
+- **Cafe Marte v1:** released and sealed. 10 sources, 10 PDFs (39 pages), 65-cell
+  matrix (60 page-verified), G0–G6 passed on evidence. Tag `cafe-marte-v1`; seal
+  `7e971bf781adc65bcf3d00cc14e7c3bbcfd68639d5a9d666968f3c339f08f248`.
+- Next: TODO 02 — two concurrent civic scenarios (Public Library and City Hall) in
+  Aurelia Commons, with the shared geography registry written first.
 
 ## Documentation
 
 - [AGENTS.md](AGENTS.md) — binding rules for all agents.
 - [docs/hypervisor-protocol.md](docs/hypervisor-protocol.md) — protocol detail.
 - [docs/scenario-isolation.md](docs/scenario-isolation.md) — isolation and concurrency.
+- [releases/cafe-marte-v1/SEAL.txt](releases/cafe-marte-v1/SEAL.txt) — current release seal.
+- `scripts/release_seal.py` — nested Merkle seal and verifier.
 - `rag-data-synthesizer/docs/corpus-generation-workflow.md` — the upstream
   authoring workflow this experiment supervises.

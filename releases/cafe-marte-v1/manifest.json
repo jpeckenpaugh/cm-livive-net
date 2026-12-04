@@ -1,0 +1,279 @@
+{
+  "schema": "corpus-release-seal/v1",
+  "corpus": "cafe-marte",
+  "version": "v1",
+  "tag": "cafe-marte-v1",
+  "source_commit": "2cca8792e8a06e6edf0aa43f1bb8a3ea13c8b970",
+  "generated_at": "2026-12-04T08:34:05.433608+00:00",
+  "scope": [
+    "scenarios/cafe-marte",
+    "reports/hypervisor/cafe-marte.md",
+    "reports/hypervisor/cafe-marte-hitl-pack.md"
+  ],
+  "file_count": 42,
+  "total_bytes": 561229,
+  "groups": [
+    {
+      "name": "reports/hypervisor",
+      "file_count": 2,
+      "bytes": 31835,
+      "merkle_root": "62dabf862573a3cf3367474a046c208be3b8dfaba9cef4bad99fe5767aa6b051"
+    },
+    {
+      "name": "scenarios/cafe-marte",
+      "file_count": 4,
+      "bytes": 58785,
+      "merkle_root": "e7353893eeef0052c633837fd7163ff0a2a66a1710624a25fa4a7f345929943b"
+    },
+    {
+      "name": "scenarios/cafe-marte/documents",
+      "file_count": 1,
+      "bytes": 3414,
+      "merkle_root": "269d1d462836bc5ac2d7f5bac91b98eb5f5ddb1066e199e863c9aefd198399c2"
+    },
+    {
+      "name": "scenarios/cafe-marte/documents/markdown",
+      "file_count": 10,
+      "bytes": 89677,
+      "merkle_root": "b94e1dfad27051a568ced34ce70541b13c11e0a941b1fa907f5d89ded6ba8600"
+    },
+    {
+      "name": "scenarios/cafe-marte/documents/pdf",
+      "file_count": 10,
+      "bytes": 287120,
+      "merkle_root": "f343080e9c03192241a73a415ebe8a1611be1a2015374dcb64190794b0790c50"
+    },
+    {
+      "name": "scenarios/cafe-marte/evaluation",
+      "file_count": 1,
+      "bytes": 19996,
+      "merkle_root": "1acd4b4100c4695844326aa094b6af9b444e6bca73d65c3f5ed9909100d82a8b"
+    },
+    {
+      "name": "scenarios/cafe-marte/reports",
+      "file_count": 4,
+      "bytes": 35687,
+      "merkle_root": "72c6651a0e01de8b142ee3eb5f517cdd7691445060340e9f7af497078e67051e"
+    },
+    {
+      "name": "scenarios/cafe-marte/reports/drafting-basis",
+      "file_count": 10,
+      "bytes": 34715,
+      "merkle_root": "58a5bdf64dc7e8bcf2eb337f491a9bc7d72b7faeecbc9f324ea3f87f63bfad58"
+    }
+  ],
+  "merkle_root": "6d3f8061e6a1429600d029bbdafd525801b680080abc69d8963b44c5d9f7a32d",
+  "files": [
+    {
+      "path": "reports/hypervisor/cafe-marte-hitl-pack.md",
+      "bytes": 9506,
+      "sha256": "5ce06ca6ecbb1569996b88be17bc4386c4d8bc42f73c4e8dd88a065a5d4ec844"
+    },
+    {
+      "path": "reports/hypervisor/cafe-marte.md",
+      "bytes": 22329,
+      "sha256": "c85dc0cc507deec6fef431d492ccfdc64bd7813f77190799cbcb9b04db9a4ad8"
+    },
+    {
+      "path": "scenarios/cafe-marte/BRIEF.md",
+      "bytes": 12263,
+      "sha256": "24bb47f13fcb9a847eac2cf029dd22a3c44885853d576efc709c976a01f92aad"
+    },
+    {
+      "path": "scenarios/cafe-marte/corpus.yml",
+      "bytes": 22815,
+      "sha256": "973a85f89f97352196d17a118f989e8d0194a3ff1fb08366c6131f9c1e3438ed"
+    },
+    {
+      "path": "scenarios/cafe-marte/documents/README.md",
+      "bytes": 3414,
+      "sha256": "278bae6488275885920592f719a0bbbedbb5cb4fdddabd880783f030a8d6645f"
+    },
+    {
+      "path": "scenarios/cafe-marte/documents/markdown/CM-ADM-001-document-control-access-convention.md",
+      "bytes": 12884,
+      "sha256": "3b59d306ed78fba0902837ff08484035072fb3e751e434c63bde4ee99c53f0e2"
+    },
+    {
+      "path": "scenarios/cafe-marte/documents/markdown/CM-FIN-001-canonical-price-promotion-ledger.md",
+      "bytes": 12333,
+      "sha256": "64475690ac2d02ef7970f3ddc41504eb32ffe447c34b81db7ef23136efc98d13"
+    },
+    {
+      "path": "scenarios/cafe-marte/documents/markdown/CM-FIN-002-sol-4129-promotion-reconciliation.md",
+      "bytes": 14566,
+      "sha256": "69bb5c69edb7aaab32c483dbb959f83a7dfe74059f5c114bfef1d4d1def70967"
+    },
+    {
+      "path": "scenarios/cafe-marte/documents/markdown/CM-HR-001-rota-leave-pay-band-policy.md",
+      "bytes": 12285,
+      "sha256": "20af4cd6a284a462086ed31ffb8db82ea2823c97b9012a03373da847ce4027b0"
+    },
+    {
+      "path": "scenarios/cafe-marte/documents/markdown/CM-OPS-001-festival-service-amendment.md",
+      "bytes": 9470,
+      "sha256": "afc597818e91ef562f0d5a95e5cf6bef78552734f015b571904dfa1fb3510c6b"
+    },
+    {
+      "path": "scenarios/cafe-marte/documents/markdown/CM-OPS-002-supplier-receiving-roast-log.md",
+      "bytes": 7244,
+      "sha256": "b949e1359659b05080d006377fe8dccf8289e77c6a536208639f41c980f94eea"
+    },
+    {
+      "path": "scenarios/cafe-marte/documents/markdown/CM-PUB-001-harvest-menu-promotional-board.md",
+      "bytes": 2840,
+      "sha256": "bca91a05e5ecd0ca2004e88ba3f66bf74e74d5bab4a5a35ab10c7e3e69b1d2bc"
+    },
+    {
+      "path": "scenarios/cafe-marte/documents/markdown/CM-PUB-002-festival-hours-access-notice.md",
+      "bytes": 2284,
+      "sha256": "5393a5bcbb00d094a1764221bec8624b131cdb946e95dea4036085382f47aeab"
+    },
+    {
+      "path": "scenarios/cafe-marte/documents/markdown/CM-STF-001-counter-service-shift-procedure.md",
+      "bytes": 8965,
+      "sha256": "56306bd8ca7198a4b8732149cf613bc0cc3edb1aace1ecec8f78290613d72369"
+    },
+    {
+      "path": "scenarios/cafe-marte/documents/markdown/CM-STF-002-shift-briefing-escalation-directory.md",
+      "bytes": 6806,
+      "sha256": "fe1bb7274bc0e8242676a6f086d715b87c6458a4100242fb00fd6ffbf2df789b"
+    },
+    {
+      "path": "scenarios/cafe-marte/documents/pdf/CM-ADM-001.pdf",
+      "bytes": 36547,
+      "sha256": "2441ea604ec72657c1b8edcb642fc6fd3fcfc78215039aa1f0042e9141e82e8b"
+    },
+    {
+      "path": "scenarios/cafe-marte/documents/pdf/CM-FIN-001.pdf",
+      "bytes": 32385,
+      "sha256": "eac08dedb0edb14cdbde5876611b6f65e031fd84f88d257674766185bcc3de46"
+    },
+    {
+      "path": "scenarios/cafe-marte/documents/pdf/CM-FIN-002.pdf",
+      "bytes": 37667,
+      "sha256": "de245e29001cf39d5e8d6300daaf2c18a6eaa34e73414d5a84ef5a877f641294"
+    },
+    {
+      "path": "scenarios/cafe-marte/documents/pdf/CM-HR-001.pdf",
+      "bytes": 32478,
+      "sha256": "53c499d466576dea4fcc68160844969710d1b3f42fd0f429bd8340dbe9be5b65"
+    },
+    {
+      "path": "scenarios/cafe-marte/documents/pdf/CM-OPS-001.pdf",
+      "bytes": 29864,
+      "sha256": "60e5e91fccfd1b63d8a7b00b39f9be30a830551f886fd39033b35429de100731"
+    },
+    {
+      "path": "scenarios/cafe-marte/documents/pdf/CM-OPS-002.pdf",
+      "bytes": 27613,
+      "sha256": "c902c08222d5725b42dd505e6266831734db1151cd56604f971dc3af8a1decf5"
+    },
+    {
+      "path": "scenarios/cafe-marte/documents/pdf/CM-PUB-001.pdf",
+      "bytes": 20245,
+      "sha256": "6f9637e5fdef0f1a9623ebc9b3404367d8e0cc04e038426adc029a790669fcbc"
+    },
+    {
+      "path": "scenarios/cafe-marte/documents/pdf/CM-PUB-002.pdf",
+      "bytes": 17586,
+      "sha256": "a6b198283bd892474640bf698fbe9fb36d91ebd20bc0f0e3e819fcdadbc6d6c0"
+    },
+    {
+      "path": "scenarios/cafe-marte/documents/pdf/CM-STF-001.pdf",
+      "bytes": 27249,
+      "sha256": "e1d43d584652a70a5d2a0d668bab293bbb64be9de044f56855d0c22b7fa93f11"
+    },
+    {
+      "path": "scenarios/cafe-marte/documents/pdf/CM-STF-002.pdf",
+      "bytes": 25486,
+      "sha256": "2b562cd4d783444b7a6a93eed031d7e0d18e7455f3a3acd2bc1e48933dc118d4"
+    },
+    {
+      "path": "scenarios/cafe-marte/evaluation/MATRIX.md",
+      "bytes": 19996,
+      "sha256": "a0c457dbef664f530f4fdb350b87522e151f565d7ea137e37b4b23bdfe42e21c"
+    },
+    {
+      "path": "scenarios/cafe-marte/fact-ledger.yaml",
+      "bytes": 20776,
+      "sha256": "85ec5ccb2afdc1d2d8271d06e723691669e4a34e53a7fbcfab64030a6a04d8c1"
+    },
+    {
+      "path": "scenarios/cafe-marte/reports/content-approval.md",
+      "bytes": 7537,
+      "sha256": "bed4b90bc8af823e0c1c564d478805529717cec5fab2d05f9e1bf04fc916348a"
+    },
+    {
+      "path": "scenarios/cafe-marte/reports/drafting-basis/CM-ADM-001.md",
+      "bytes": 2338,
+      "sha256": "c000c35adf36d31f87232fbec746205ec14792f8c7db010f9e5d63a44f044984"
+    },
+    {
+      "path": "scenarios/cafe-marte/reports/drafting-basis/CM-FIN-001.md",
+      "bytes": 4454,
+      "sha256": "cb1d6cae3274de75d90834b8be794261fdb226ceb5dc19aad83e063ae0cb84e4"
+    },
+    {
+      "path": "scenarios/cafe-marte/reports/drafting-basis/CM-FIN-002.md",
+      "bytes": 5345,
+      "sha256": "b260e524f54623c672784b4cc6427055b39f394559fd821896524f8831f9ec1e"
+    },
+    {
+      "path": "scenarios/cafe-marte/reports/drafting-basis/CM-HR-001.md",
+      "bytes": 5384,
+      "sha256": "235e945475429b2857a1749a81ba81343db1bdb0b86e77889ee2daac690b80a7"
+    },
+    {
+      "path": "scenarios/cafe-marte/reports/drafting-basis/CM-OPS-001.md",
+      "bytes": 3217,
+      "sha256": "a120d6d98fdc906dd672310385d702f67c8266494f2c636a0d9b28ddf1704a37"
+    },
+    {
+      "path": "scenarios/cafe-marte/reports/drafting-basis/CM-OPS-002.md",
+      "bytes": 4392,
+      "sha256": "2559fe7418871c1cf8c25519b8616d6cb3445acc3fb44d78e31ecd7cd26c298d"
+    },
+    {
+      "path": "scenarios/cafe-marte/reports/drafting-basis/CM-PUB-001.md",
+      "bytes": 2632,
+      "sha256": "0dbbd7240fff89fb06ccda5854cbf018e856cc7152e3d8dd4e0d9834ddd6321e"
+    },
+    {
+      "path": "scenarios/cafe-marte/reports/drafting-basis/CM-PUB-002.md",
+      "bytes": 2113,
+      "sha256": "3d2778164b3dea8129d9a28296ff6751639e3e47947417a05fe977f7a00c3a83"
+    },
+    {
+      "path": "scenarios/cafe-marte/reports/drafting-basis/CM-STF-001.md",
+      "bytes": 2446,
+      "sha256": "db89cdf2a610a863ebafb150cc55c0fbf74d2b5a3789fccf161e40064fdeb722"
+    },
+    {
+      "path": "scenarios/cafe-marte/reports/drafting-basis/CM-STF-002.md",
+      "bytes": 2394,
+      "sha256": "958fd16c01cc3d7e78ada2fa72a77ca2abe545b95356f1982b65a5d9d69d1434"
+    },
+    {
+      "path": "scenarios/cafe-marte/reports/progress.md",
+      "bytes": 17156,
+      "sha256": "33d9bff8d5b40df9e4b7137dd114dbdcf9072dc2f42c35a480a8d5f907319173"
+    },
+    {
+      "path": "scenarios/cafe-marte/reports/rendering-verify.json",
+      "bytes": 5497,
+      "sha256": "48047be525bd101096ee9a326b27aa9700ae9ca666e4c9c716d92dcd82c0be93"
+    },
+    {
+      "path": "scenarios/cafe-marte/reports/rendering.json",
+      "bytes": 5497,
+      "sha256": "481d9d34be47aafaa5b2a4d8c8ca451f6388fa9188a356e4603e603c0d8776e3"
+    },
+    {
+      "path": "scenarios/cafe-marte/staff.yml",
+      "bytes": 2931,
+      "sha256": "13c8b6c3a84e5b1a48e7cbf8fde315eae6820db8735fbe96f5386616f87a66cc"
+    }
+  ],
+  "seal": "7e971bf781adc65bcf3d00cc14e7c3bbcfd68639d5a9d666968f3c339f08f248"
+}
