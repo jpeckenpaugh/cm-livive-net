@@ -46,10 +46,45 @@ Rules:
   losing the questions, assumptions, and decisions that led to the scope.
 - **Two consecutive revise loops** on the same defect escalate one level.
 - **VERIFY is the parent's job.** A child never certifies its own work.
+- **The top seat orients; it does not interrogate.** The primary Hypervisor's
+  first output is an `orientation_report` (§3.0), never a draft of a child's
+  deliverables.
 
 ## 3. Envelopes
 
 All four messages are structured. Free-form handoffs are rejected.
+
+### 3.0 Orientation report (top seat only)
+
+The primary Hypervisor has no parent agent, so it does not produce an
+`interrogation_report`. Its first output is an `orientation_report`:
+
+```yaml
+orientation_report:
+  scenario: cafe-marte
+  understood_scope: >
+    Restate the Authority's scope in your own words.
+  binding_constraints:
+    - rule or fixed decision that limits the run
+  acceptance_criteria:
+    - checkable condition for the finished scenario
+  role_boundary_notes:
+    - what remains Coordinator-owned and is therefore only delegated
+  delegated_artifacts:
+    - BRIEF.md, corpus.yml, staff.yml, fact-ledger.yaml, evaluation/MATRIX.md
+  questions:
+    - id: Q1
+      question: ...
+      why_blocking: ...
+      options: [ ... ]
+      recommendation: ...
+  readiness: ready | blocked
+```
+
+An `orientation_report` contains **no** proposed brief, org chart, document
+inventory, ledger entries, or matrix cells. Those are Coordinator-owned. A
+child's `interrogation_report` (§3.2) is different: a Coordinator is expected to
+propose those artifacts because it owns them.
 
 ### 3.1 Assignment
 
@@ -145,6 +180,8 @@ A gate is a decision the parent records before the next stage starts.
 
 | Gate | After | Passes when |
 |---|---|---|
+| **G0a Seat** | before first output | the session's `agent` is `hypervisor`, not a default profile |
+| **G0b Boundary** | before assignment | orientation contains no scenario content; no files under `scenarios/` |
 | **G0 Depth** | environment probe | a Coordinator can spawn a worker |
 | **G1 Interrogation** | assignment | every blocking question has a decision or is explicitly deferred |
 | **G2 Foundation** | stage 1 docs | governance, IDs, access model, shared conventions reconciled |
@@ -175,7 +212,7 @@ ledger. This is enforced by **permissions**, not just by instruction.
 
 | Seat | Local read | Edit | Shell | Subagent | Web / browser / MCP |
 |---|---|---|---|---|---|
-| **Hypervisor** | all | rules only (`AGENTS.md`, `docs/`, `.opencode/`, hypervisor reports) | yes | `coordinator` only | allowed for tooling only, never for content |
+| **Hypervisor** | all | `reports/hypervisor/**` and `docs/aurelia-commons.md`; rule changes proposed only | yes | `coordinator` only | allowed for tooling only, never for content |
 | **Coordinator** | all | plan, staff, ledger, brand, reports, evaluation under its scenario | narrow allowlist (git status/diff/log, ls, renderer) | `author`, `reviewer` | **denied** |
 | **Author** | all | `scenarios/**/documents/markdown/**` only | denied | denied | **denied** |
 | **Reviewer** | all | denied | denied | denied | **denied** |
@@ -188,6 +225,19 @@ Consequences:
 - `execute` (Code Mode) is unavailable to the Coordinator and below, which also
   removes the browser and `google_search` surfaces.
 - No MCP server is configured; none may be added for scenario work.
+
+### Artifact ownership
+
+| Artifact | Owner | Hypervisor may |
+|---|---|---|
+| `BRIEF.md`, `corpus.yml`, `staff.yml`, `fact-ledger.yaml`, `evaluation/MATRIX.md` | Coordinator | read and verify only |
+| `documents/markdown/**` | Author | read and spot-check only |
+| reviewer findings | Reviewer | read and verify only |
+| `AGENTS.md`, `docs/**`, `.opencode/**` | Human Authority | propose only |
+| `reports/hypervisor/**`, gate decisions | Hypervisor | write |
+
+A pre-populated scenario artifact is a boundary breach even if labelled
+"proposed." The Coordinator must independently derive and own it.
 
 If a task appears to require an outside source, the correct response is to stop
 and escalate. The answer is either already in the corpus, deliberately unknown,
@@ -213,6 +263,7 @@ role that should have produced it.
 | Failure | Symptom | Response |
 |---|---|---|
 | **Collapse** | Hypervisor starts authoring or reviewing | stop; return the work to the correct role; log it |
+| **Helpful overreach / role capture** | Hypervisor produces Coordinator artifacts because the Authority asked for a plan | stop; discard the draft; convert the request into a Coordinator assignment; log the boundary note |
 | **Boundary breach** | author approves, reviewer edits | reject the artifact; re-run with a corrected envelope; treat as failed round |
 | **Context loss** | child re-instantiated instead of continued | require `sessionID` continuation; if lost, restart from interrogation |
 | **Sideways channel** | child cites a sibling directly | reject; route through the parent |
@@ -236,6 +287,8 @@ There is no continuous background watching; visibility is through reports.
 
 ## 10. Minimum acceptance checklist
 
+- [ ] Session agent is `hypervisor` (G0a).
+- [ ] Orientation contains no scenario content and no `scenarios/` files exist (G0b).
 - [ ] Assignment, interrogation, resolution, and completion envelopes all present.
 - [ ] Every blocking question has a decision with an authority.
 - [ ] Interrogation phase produced no file changes.

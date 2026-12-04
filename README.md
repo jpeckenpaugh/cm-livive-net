@@ -44,6 +44,12 @@ questions (escalating material ones to the level above) and returns a
 and returns a **completion report**. Routine fictional decisions are resolved at
 the lowest competent level; only material decisions travel up.
 
+The **top seat is the exception**. The primary Hypervisor has no parent agent, so
+it returns an `orientation_report` instead of an `interrogation_report`: scope,
+constraints, acceptance criteria, role-boundary notes, delegated artifacts, and
+blocking questions. It does not draft the Coordinator's deliverables. "Frame,
+don't fill."
+
 ## Repository layout
 
 ```
@@ -55,11 +61,12 @@ docs/
 .opencode/
   opencode.json                 project config (subagent depth)
   agents/
-    hypervisor.md               top seat: spawns Coordinators, verifies, maintains rules
+    hypervisor.md               top seat: frames scope, spawns Coordinators, verifies, proposes rules
     coordinator.md              one scenario: plan, ledger, stages, integration
     author.md                   bounded Markdown author
     reviewer.md                 read-only independent reviewer
     superdo.md                  break-glass only; not used in supervised runs
+todo/hypervisor/                run orders for the Hypervisor
 rag-data-synthesizer/           read-only engine (git submodule)
 scenarios/
   <slug>/                       one Coordinator's exclusive workspace
@@ -90,6 +97,8 @@ The complete rules are in [`AGENTS.md`](AGENTS.md). In short:
 - Stay inside your assignment's scope and your scenario directory.
 - Authors do not approve; Reviewers do not edit; Coordinators do not write prose;
   the Hypervisor does none of the work.
+- **Frame, don't fill.** The Hypervisor defines form, acceptance, and gates; the
+  Coordinator owns the brief, plan, staff, ledger, inventory, and matrix.
 - The ledger governs. Never invent a fact; intentional unknowns stay unknown.
 - **No external grounding below the Hypervisor.** No web search, web fetch,
   browser, MCP, or outside source. Every scenario fact is invented by the model
@@ -104,7 +113,8 @@ The complete rules are in [`AGENTS.md`](AGENTS.md). In short:
 - Seat profiles: `hypervisor`, `coordinator`, `author`, `reviewer` defined with
   hard permission boundaries; `superdo` retained as break-glass only.
 - Depth probe: passed (`subagent_depth: 3`).
-- Cafe Marte: planned; starts in interrogation mode.
+- Cafe Marte: planned. The **Coordinator** starts in interrogation mode; the
+  Hypervisor only frames scope, constraints, and gates.
 - Scale-out: after Cafe Marte, two concurrent Coordinators on two new concepts.
 
 ## Documentation

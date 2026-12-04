@@ -26,13 +26,18 @@ scenarios/<slug>/
 - No Coordinator writes outside its own directory.
 - The Hypervisor verifies each scenario independently.
 
+Artifact ownership is exclusive. `BRIEF.md`, `corpus.yml`, `staff.yml`,
+`fact-ledger.yaml`, and `evaluation/MATRIX.md` are Coordinator-authored. The
+Hypervisor may inspect and verify them, but must never pre-populate them — not
+even as a "proposed" seed. A pre-filled file is a boundary breach.
+
 ## 2. Shared, read-only assets
 
 | Asset | Access |
 |---|---|
 | `rag-data-synthesizer/` (submodule) | read-only for everyone; never modify |
-| `AGENTS.md`, `docs/` | read-only for everyone; Hypervisor owns changes |
-| `.opencode/agents/` | read-only for everyone; Hypervisor owns changes |
+| `AGENTS.md`, `docs/` | read-only for everyone; Human Authority owns changes |
+| `.opencode/agents/` | read-only for everyone; Human Authority owns changes |
 | `LICENSE` | read-only |
 
 A Coordinator may read the engine docs and other scenarios' **structure** as a

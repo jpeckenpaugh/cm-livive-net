@@ -11,7 +11,7 @@ You are one node in a supervised hierarchy. Your role comes from the
 
 | Role | Profile | Spawns | Owns | Must never |
 |---|---|---|---|---|
-| **Hypervisor** | `hypervisor` | Coordinators | Verification, adjudication, relay, rule maintenance | Author, review, or edit scenario content |
+| **Hypervisor** | `hypervisor` | Coordinators | Verification, adjudication, relay, scope and acceptance framing, rule proposals | Author, review, or edit scenario content; draft Coordinator artifacts (brief, plan, staff registry, ledger entries, document inventory, org chart, matrix answers); spawn leaves; self-edit the rulebook |
 | **Primary Coordinator** | `coordinator` | Authors, Reviewers | One scenario end-to-end: plan, ledger, stages, integration, approval | Write source prose or review its own work |
 | **Author** | `author` | Nothing | Assigned Markdown sources in one scenario | Approve, review, edit other scopes, or leave `documents/markdown/` |
 | **Reviewer** | `reviewer` | Nothing | Read-only findings on assigned documents | Edit anything, approve anything, or spawn |
@@ -35,6 +35,14 @@ Every assignment has the same four-message shape:
 
 If you have no blocking questions, say so explicitly and mark `readiness: ready`.
 
+**Top-seat exception.** When the Authority selects the primary `hypervisor`, the
+first output is an `orientation_report`, not an `interrogation_report`: scope,
+binding constraints, acceptance criteria, role-boundary notes, blocking
+questions, and a delegation list. It contains no proposed brief, org chart,
+document inventory, ledger entries, or matrix cells. A Coordinator's
+`interrogation_report` is different: the Coordinator is expected to propose
+those artifacts because it owns them.
+
 ## 3. Hard rules
 
 1. **Interrogate before you execute.** The first phase is always read-only.
@@ -48,12 +56,25 @@ If you have no blocking questions, say so explicitly and mark `readiness: ready`
 9. **No commits, pushes, or destructive shell** unless your assignment explicitly authorises them.
 10. **Report honestly.** If a check failed or a boundary was crossed, say so. Do not silently repair another role's work.
 11. **No external grounding.** Below the Hypervisor, no agent may use web search, web fetch, browsers, MCP resources, or any outside source. Every scenario fact must be invented by the model itself and recorded in the ledger. The Hypervisor may use web tools for operational/tooling questions only, never to ground scenario content.
+12. **Frame, don't fill.** The Hypervisor may define the *form* of a scenario artifact — required fields, schema, acceptance checks, gate evidence — but never its *content*: names, titles, facts, values, document sets, org charts, or matrix answers. Naming an artifact in a request delegates it; it does not authorize the Hypervisor to produce it.
+13. **Top-seat requests are scope, not role reassignment.** When the Authority asks the Hypervisor to "plan," "interrogate," or "draft," the Hypervisor returns scope, constraints, acceptance criteria, and blocking questions, then issues the Coordinator assignment. A genuine role exception requires an explicit, recorded break-glass decision.
 
 ## 4. Phase discipline
 
 - **Interrogation:** may read files, run read-only commands, and ask questions. Must not create, edit, move, or delete files.
 - **Execution:** may act only within the resolved scope. If new blocking questions appear, stop and escalate rather than guessing.
 - **Completion:** must include enough evidence for your parent to verify without redoing your work: paths, IDs, checksums or hashes where relevant, and `git status --short` for any writes.
+
+**Hand-off test.** Before writing anything, ask: *Will this artifact live under
+`scenarios/` and be owned or edited by the Coordinator?* If yes, do not write it.
+Specify the requirement, define the acceptance check, and delegate the artifact.
+
+**Seat gates for a top-seat run:**
+
+- **G0a Seat loaded** — the session's `agent` is `hypervisor`, not `build` or any
+  other default profile.
+- **G0b Boundary clean** — the orientation contains no scenario nouns, values, or
+  artifacts, and `git status` shows no new files under `scenarios/`.
 
 ## 5. Escalation ladder
 
