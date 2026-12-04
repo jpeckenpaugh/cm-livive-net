@@ -66,6 +66,8 @@ docs/
     author.md                   bounded Markdown author
     reviewer.md                 read-only independent reviewer
     superdo.md                  break-glass only; not used in supervised runs
+scripts/
+  render_scenario.py            repo-root render wrapper (anchors engine output root)
 todo/hypervisor/                run orders for the Hypervisor
 rag-data-synthesizer/           read-only engine (git submodule)
 scenarios/
@@ -113,8 +115,8 @@ The complete rules are in [`AGENTS.md`](AGENTS.md). In short:
 - Seat profiles: `hypervisor`, `coordinator`, `author`, `reviewer` defined with
   hard permission boundaries; `superdo` retained as break-glass only.
 - Depth probe: passed (`subagent_depth: 3`).
-- Cafe Marte: planned. The **Coordinator** starts in interrogation mode; the
-  Hypervisor only frames scope, constraints, and gates.
+- Cafe Marte: stages 1–5a complete and verified; official render (5b) pending the
+  repo-root render wrapper.
 - Scale-out: after Cafe Marte, two concurrent Coordinators on two new concepts.
 
 ## Documentation

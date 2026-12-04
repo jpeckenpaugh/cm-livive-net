@@ -63,14 +63,16 @@ IDs follow the same prefix (`CME-001`, `LBE-001`). Query IDs follow the scenario
 Render with explicit paths into the scenario's own output directory:
 
 ```sh
-.venv/bin/python rag-data-synthesizer/scripts/render_pdfs.py \
+.venv/bin/python scripts/render_scenario.py \
   --input-dir scenarios/cafe-marte/documents/markdown \
   --output-dir scenarios/cafe-marte/documents/pdf \
   --corpus-yaml scenarios/cafe-marte/corpus.yml \
-  --brand-yaml scenarios/cafe-marte/brand.yml \
-  --illustrations-yaml scenarios/cafe-marte/illustrations.yml \
   --report scenarios/cafe-marte/reports/rendering.json
 ```
+
+`scripts/render_scenario.py` anchors the engine's permitted output root at this
+repository. Add `--brand-yaml` only for an approved brand file; omit
+`--illustrations-yaml` when the scenario has no illustrations.
 
 Rules:
 
@@ -105,7 +107,7 @@ When two or more Coordinators run in parallel:
 5. **Independent verification.** The Hypervisor checks each scenario on its own
    evidence; one passing does not imply the other.
 6. **No shared mutable tooling.** If a scenario needs a script change, the
-   Hypervisor owns the change and records it once, outside any scenario.
+   Authority/HITL owns the change and records it once, outside any scenario.
 7. **Ordering.** Coordinators may start simultaneously. If they must share a
    resource, the Hypervisor serialises that resource, not the scenarios.
 

@@ -53,6 +53,9 @@ permissions:
   - action: shell
     resource: ".venv/bin/python rag-data-synthesizer/scripts/*"
     effect: allow
+  - action: shell
+    resource: ".venv/bin/python scripts/render_scenario.py*"
+    effect: allow
   - action: subagent
     resource: "author"
     effect: allow
@@ -105,9 +108,15 @@ commands. The Hypervisor prepares the environment.
 Render only into your own scenario output directory:
 
 ```sh
-.venv/bin/python rag-data-synthesizer/scripts/render_pdfs.py \
+.venv/bin/python scripts/render_scenario.py \
   --input-dir scenarios/<slug>/documents/markdown \
   --output-dir scenarios/<slug>/documents/pdf \
   --corpus-yaml scenarios/<slug>/corpus.yml \
   --report scenarios/<slug>/reports/rendering.json
 ```
+
+`scripts/render_scenario.py` is the repository-root render wrapper. It loads the
+read-only engine module and anchors its permitted output root at this repository,
+so scenarios outside the engine can render. Add `--brand-yaml` only when the
+scenario has an approved brand file; omit `--illustrations-yaml` when the run has
+no illustrations.
