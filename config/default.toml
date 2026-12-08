@@ -1,0 +1,11 @@
+[project]
+name = "cm-livive-net"
+default_scenario = "cafe-marte"
+
+[paths]
+scenarios_dir = "scenarios"
+releases_dir = "releases"
+reports_dir = "reports"
+
+[sealing]
+schema = "corpus-release-seal/v1"

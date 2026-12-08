@@ -1,0 +1,8 @@
+services:
+  cm-livive-net:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    volumes:
+      - ../releases:/app/releases:ro
+      - ../scenarios:/app/scenarios:ro
