@@ -1,33 +1,91 @@
-[![Livive](docs/assets/livive-banner.png)](https://www.livive.net/)
+<p align="center">
+  <a href="https://www.livive.net/">
+    <img src="docs/assets/livive-banner.png" alt="Livive — interactive portfolio of games, AI/ML, vision, language, and dev tools" width="100%">
+  </a>
+</p>
 
-# Supervised Corpus Synthesis (`cm-livive-net`)
+# cm-livive-net
 
-An experiment in **top-down multi-agent corpus generation** for RAG testing. A single Hypervisor supervises Primary Coordinators, each owning one fictional scenario, instantiating bounded Authors and independent Reviewers to build document corpora.
+A supervised multi-agent experiment that synthesizes fictional document corpora
+for RAG testing — one Hypervisor, scenario-owning Coordinators, bounded Authors,
+and independent Reviewers, with every release sealed by a nested Merkle manifest.
 
-## Quickstart
+[![CI](https://github.com/jpeckenpaugh/cm-livive-net/actions/workflows/ci.yml/badge.svg)](https://github.com/jpeckenpaugh/cm-livive-net/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](#license)
+
+**▶ [Explore the project page](https://www.livive.net/p/cm-livive-net/)** — topology,
+protocol, and sealed releases for Cafe Marte and the Aurelia Commons scenarios.
+
+<p align="center">
+  <a href="https://www.livive.net/p/cm-livive-net/">
+    <img src="docs/assets/cm-livive-net-project.png" alt="Livive project page for Supervised Corpus Synthesis (cm-livive-net)" width="100%">
+  </a>
+</p>
+<p align="center"><sub>Livive project page · <a href="https://www.livive.net/#project=cm-livive-net">Open interactive view</a> · <a href="https://www.livive.net/p/cm-livive-net/">Project details</a></sub></p>
+
+## What it is
+
+- **Supervised, not swarm.** A Hypervisor frames scope and verifies evidence; one
+  Coordinator owns each scenario; Authors write only assigned Markdown; Reviewers
+  are read-only. No sibling communication exists.
+- **Fiction by construction.** Three scenarios — Cafe Marte on Mars, plus the
+  Aurelia Library and City Hall — use invented entities, currency, geography, and
+  calendars so models answer from the corpus, not pretrained memory.
+- **Protocol-enforced.** Every assignment runs ASSIGN → INTERROGATE → ADJUDICATE
+  → EXECUTE → VERIFY → ACCEPT, with fact-ledger provenance and no external
+  grounding below the Hypervisor.
+- **Auditable output.** 34 Markdown sources and 34 rendered PDFs (143 pages)
+  across three corpora, each with a document index, a golden query-by-capability
+  matrix, and isolation reports.
+- **Sealed releases.** `cafe-marte-v1` (42 files) and `aurelia-civic-v1` (98
+  files) verify with one command; CI runs the seal checks on every push.
+
+## Quick start
+
+Python 3.14 is pinned in `.python-version`; `uv` installs it automatically.
 
 ```sh
 uv sync --frozen
 uv run pytest -v
 ```
 
-Verify a sealed release:
+Verify the sealed releases:
 
 ```sh
 uv run python scripts/release_seal.py verify releases/cafe-marte-v1/manifest.json
+uv run python scripts/release_seal.py verify releases/aurelia-civic-v1/manifest.json
 ```
 
-## Structure
+## Documentation
 
-- `AGENTS.md` — binding rules for all agents
-- `config/default.toml` — default project and sealing settings
-- `docs/architecture.md` — topology, protocol, release sealing, and status
-- `docs/hypervisor-protocol.md` — state machine, envelopes, gates, failure modes
-- `docs/scenario-isolation.md` — one-scenario-per-coordinator and concurrency rules
-- `scripts/` — `render_scenario.py`, `extract_pdf_text.py`, `release_seal.py`
-- `scenarios/` — per-scenario workspaces (`cafe-marte`, `aurelia-public-library`, `aurelia-city-hall`)
-- `releases/` — sealed corpus manifests (`cafe-marte-v1`, `aurelia-civic-v1`)
-- `rag-data-synthesizer/` — read-only authoring and rendering engine (git submodule)
+| Doc | Contents |
+| --- | --- |
+| [Architecture](docs/architecture.md) | topology, run output, release sealing, current status |
+| [Hypervisor protocol](docs/hypervisor-protocol.md) | state machine, envelopes, gates, escalation, failure modes |
+| [Scenario isolation](docs/scenario-isolation.md) | workspace ownership, namespacing, concurrency contract |
+| [Aurelia Commons](docs/aurelia-commons.md) | HITL-owned shared geography registry |
+| [Agent rules](AGENTS.md) | binding role, phase, scope, and boundary rules |
+
+## Project layout
+
+```
+AGENTS.md              binding rules loaded by every agent
+config/                default scenario and sealing settings
+docs/                  architecture, protocol, isolation, geography, assets
+scenarios/             cafe-marte, aurelia-library, aurelia-city-hall
+releases/              sealed manifests and human-readable SEAL.txt stamps
+reports/               Hypervisor verification and HITL packs
+scripts/               render wrapper, PDF text extractor, Merkle sealer
+tests/                 config and release-seal verification tests
+docker/                reproducible verify image
+rag-data-synthesizer/  read-only authoring engine (git submodule)
+.opencode/             Hypervisor, Coordinator, Author, Reviewer seat profiles
+.github/               CI workflow
+```
+
+## License
+
+MIT © 2026 Jarad Peckenpaugh. See [LICENSE](LICENSE).
 
 -----
 
