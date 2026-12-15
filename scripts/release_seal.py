@@ -9,6 +9,11 @@ commit carries the manifest.
 
 This is a tamper-evident content seal, not an identity signature. Add a GPG or
 SSH signature to the tag if authorship must be proven.
+
+``verify`` recomputes the manifest body and every file in the manifest scope from
+the working tree and checks that the source commit is an ancestor of the tag. It
+does not parse or validate ``SEAL.txt`` (a human-readable stamp), and it requires
+the repository's git metadata and tags to check tag ancestry.
 """
 
 from __future__ import annotations
@@ -189,6 +194,9 @@ def command_verify(args) -> int:
     except SystemExit as exc:
         failures.append(str(exc))
         current = None
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        failures.append("git metadata unavailable in {} (verify needs the repository history and tags)".format(repo))
+        current = None
 
     if current is not None:
         for key in ("schema", "corpus", "version", "tag", "file_count", "total_bytes", "groups", "merkle_root", "files"):
@@ -206,7 +214,7 @@ def command_verify(args) -> int:
         )
         if ancestor.returncode != 0:
             failures.append("source commit {} is not an ancestor of tag {}".format(source, tag))
-    except subprocess.CalledProcessError:
+    except (subprocess.CalledProcessError, FileNotFoundError):
         failures.append("tag not found or unreadable: {}".format(tag))
 
     if failures:

@@ -56,6 +56,13 @@ uv run python scripts/release_seal.py verify releases/cafe-marte-v1/manifest.jso
 uv run python scripts/release_seal.py verify releases/aurelia-civic-v1/manifest.json
 ```
 
+Run the deterministic lexical retrieval baseline over the unsealed question
+fixture (synthetic corpora; lexical only, not model or semantic quality):
+
+```sh
+uv run python scripts/retrieval_baseline.py --questions evaluation/questions.json --k 1 3 5
+```
+
 ## Documentation
 
 | Doc | Contents |
@@ -64,6 +71,8 @@ uv run python scripts/release_seal.py verify releases/aurelia-civic-v1/manifest.
 | [Hypervisor protocol](docs/hypervisor-protocol.md) | state machine, envelopes, gates, escalation, failure modes |
 | [Scenario isolation](docs/scenario-isolation.md) | workspace ownership, namespacing, concurrency contract |
 | [Aurelia Commons](docs/aurelia-commons.md) | HITL-owned shared geography registry |
+| [Release trace](docs/release-trace.md) | pinned engine revision, end-to-end scenario trace, seal verification |
+| [Retrieval baseline](evaluation/README.md) | unsealed question fixture, lexical Recall@k and control behavior |
 | [Agent rules](AGENTS.md) | binding role, phase, scope, and boundary rules |
 
 ## Project layout
@@ -74,9 +83,11 @@ config/                default scenario and sealing settings
 docs/                  architecture, protocol, isolation, geography, assets
 scenarios/             cafe-marte, aurelia-library, aurelia-city-hall
 releases/              sealed manifests and human-readable SEAL.txt stamps
+evaluation/            unsealed retrieval-baseline fixture and report
 reports/               Hypervisor verification and HITL packs
-scripts/               render wrapper, PDF text extractor, Merkle sealer
-tests/                 config and release-seal verification tests
+scripts/               render wrapper, PDF text extractor, Merkle sealer,
+                       deterministic retrieval baseline
+tests/                 config, release-seal (including tamper), and baseline tests
 docker/                reproducible verify image
 rag-data-synthesizer/  read-only authoring engine (git submodule)
 .opencode/             Hypervisor, Coordinator, Author, Reviewer seat profiles

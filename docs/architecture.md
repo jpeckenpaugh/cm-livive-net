@@ -147,11 +147,16 @@ reproduces the evaluation legend in `PL-ADM-001` §3.7 (M-06), accepted as a v1
 defect with cleanup before appliance lowering; the fiction notices and page
 footer are accepted as a D-010 carry-over.
 
-Verify at any time:
+Verify at any time (both original seals must keep passing):
 
 ```sh
 python3 scripts/release_seal.py verify releases/cafe-marte-v1/manifest.json
+python3 scripts/release_seal.py verify releases/aurelia-civic-v1/manifest.json
 ```
+
+For the pinned `rag-data-synthesizer` revision, the end-to-end trace of
+`CM-OPS-002` from inputs through role outputs to the sealed files, and the
+verification/tamper rules, see [release trace](release-trace.md).
 
 Seal a future release:
 
@@ -198,10 +203,18 @@ The complete rules are in [`AGENTS.md`](AGENTS.md). In short:
 - **Pre-lowering items:** M-06 evaluation legend in `PL-ADM-001` §3.7; boilerplate
   similarity (139 shared 8-grams vs Cafe Marte); four intentional unknowns remain
   unanswered.
+- **Release trace and retrieval baseline:** `docs/release-trace.md` records the
+  engine pin `2f66cd9` and the sealed trace; `evaluation/questions.json` and
+  `scripts/retrieval_baseline.py` provide a small deterministic lexical baseline
+  outside sealed directories (see `evaluation/README.md`). It reports Recall@k and
+  unsupported-query controls separately for synthetic corpora; it is not model,
+  semantic, or answer-quality evidence.
 
 ## Documentation
 
 - [AGENTS.md](AGENTS.md) — binding rules for all agents.
+- [docs/release-trace.md](release-trace.md) — pinned engine revision, scenario trace, seal checks.
+- [evaluation/README.md](../evaluation/README.md) — unsealed retrieval baseline fixture and results.
 - [docs/hypervisor-protocol.md](docs/hypervisor-protocol.md) — protocol detail.
 - [docs/scenario-isolation.md](docs/scenario-isolation.md) — isolation and concurrency.
 - [docs/aurelia-commons.md](docs/aurelia-commons.md) — HITL-owned shared geography.
@@ -211,5 +224,6 @@ The complete rules are in [`AGENTS.md`](AGENTS.md). In short:
 - [releases/aurelia-civic-v1/SEAL.txt](releases/aurelia-civic-v1/SEAL.txt) — civic corpora seal.
 - `scripts/release_seal.py` — nested Merkle seal and verifier.
 - `scripts/extract_pdf_text.py` — page-text extraction for matrix verification.
+- `scripts/retrieval_baseline.py` — deterministic lexical retrieval baseline (stdlib only).
 - `rag-data-synthesizer/docs/corpus-generation-workflow.md` — the upstream
   authoring workflow this experiment supervises.

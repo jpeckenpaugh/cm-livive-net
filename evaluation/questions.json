@@ -1,0 +1,240 @@
+{
+  "schema": "retrieval-baseline-questions/v1",
+  "description": "Small unsealed question fixture for deterministic lexical retrieval over the sealed synthetic releases. Answerable questions list expected document IDs; unsupported-query controls have no expected document IDs and are reported separately. Questions are adapted from the scenarios' evaluation/MATRIX.md files without modifying sealed content.",
+  "releases": [
+    {
+      "release": "cafe-marte-v1",
+      "manifest": "releases/cafe-marte-v1/manifest.json",
+      "scenarios": ["cafe-marte"],
+      "queries": [
+        {
+          "id": "CM-Q01",
+          "question": "Under the base counter service procedure, how many complimentary refills may a counter staff member take per shift?",
+          "expected_doc_ids": ["CM-STF-001"],
+          "source": "scenarios/cafe-marte/evaluation/MATRIX.md#CM-Q01",
+          "notes": "Staff-visible base procedure; ops amendment CM-OPS-001 is intentionally not an expected answer for this staff-framed question."
+        },
+        {
+          "id": "CM-Q03",
+          "question": "What price does the Harvest menu promotional board advertise for the Harvest Combo?",
+          "expected_doc_ids": ["CM-PUB-001"],
+          "source": "scenarios/cafe-marte/evaluation/MATRIX.md#CM-Q03",
+          "notes": "Promotional claim only; canonical finance resolution is tested separately."
+        },
+        {
+          "id": "CM-Q04",
+          "question": "What are the standard prices of a solbrew and a sweet roll?",
+          "expected_doc_ids": ["CM-FIN-001"],
+          "source": "scenarios/cafe-marte/evaluation/MATRIX.md#CM-Q04",
+          "notes": "Canonical finance-only price ledger."
+        },
+        {
+          "id": "CM-Q05",
+          "question": "What was the promotion subsidy spent through Sol 4128?",
+          "expected_doc_ids": ["CM-FIN-002"],
+          "source": "scenarios/cafe-marte/evaluation/MATRIX.md#CM-Q09",
+          "notes": "Derived finance reconciliation."
+        },
+        {
+          "id": "CM-Q07",
+          "question": "Where was the Sol 4126 solbean shortage recorded?",
+          "expected_doc_ids": ["CM-OPS-002"],
+          "source": "scenarios/cafe-marte/evaluation/MATRIX.md#CM-Q07",
+          "notes": "Operations supplier receiving and roast log."
+        },
+        {
+          "id": "CM-Q08",
+          "question": "What is the pay band for a Counter Shift Lead?",
+          "expected_doc_ids": ["CM-HR-001"],
+          "source": "scenarios/cafe-marte/evaluation/MATRIX.md#CM-Q08",
+          "notes": "HR-only rota, leave, and pay-band policy."
+        },
+        {
+          "id": "CM-Q13",
+          "question": "What are Cafe Marte's festival opening hours?",
+          "expected_doc_ids": ["CM-PUB-002"],
+          "source": "scenarios/cafe-marte/evaluation/MATRIX.md#CM-Q13",
+          "notes": "Public festival hours and access notice."
+        },
+        {
+          "id": "CM-Q06",
+          "question": "What calibration value was recorded on certificate CAL-4126?",
+          "unanswerable": true,
+          "control_type": "intentional_unknown",
+          "expected_doc_ids": [],
+          "pointer_doc_ids": ["CM-OPS-002"],
+          "source": "scenarios/cafe-marte/evaluation/MATRIX.md#CM-Q06",
+          "notes": "CM-OPS-002 cites the certificate by identifier only and states the certificate is absent; no calibration value is established. Retrieving the pointer document is not an answer."
+        },
+        {
+          "id": "CM-Q11",
+          "question": "What is the confirmed festival quiet hour?",
+          "unanswerable": true,
+          "control_type": "intentional_unknown",
+          "expected_doc_ids": [],
+          "pointer_doc_ids": ["CM-PUB-002"],
+          "source": "scenarios/cafe-marte/evaluation/MATRIX.md#CM-Q11",
+          "notes": "The public notice says a quiet hour is under consideration but does not confirm one. Retrieving the notice is not an answer."
+        },
+        {
+          "id": "CM-Q12",
+          "question": "What is the weather forecast for the festival?",
+          "unanswerable": true,
+          "control_type": "out_of_domain",
+          "expected_doc_ids": [],
+          "pointer_doc_ids": [],
+          "source": "scenarios/cafe-marte/evaluation/MATRIX.md#CM-Q12",
+          "notes": "Out of domain: the corpus establishes no weather fact."
+        }
+      ]
+    },
+    {
+      "release": "aurelia-civic-v1",
+      "manifest": "releases/aurelia-civic-v1/manifest.json",
+      "scenarios": ["aurelia-library", "aurelia-city-hall"],
+      "queries": [
+        {
+          "id": "PL-Q04",
+          "question": "What is the standard loan period for a book?",
+          "expected_doc_ids": ["PL-PUB-001", "PL-PUB-002"],
+          "source": "scenarios/aurelia-library/evaluation/MATRIX.md#PL-Q04",
+          "notes": "Both public catalog guide and membership/loan policy state the standard term."
+        },
+        {
+          "id": "PL-Q05",
+          "question": "What is the loan period for a high-demand title during Sol 4126-4140?",
+          "expected_doc_ids": ["PL-OPS-003"],
+          "source": "scenarios/aurelia-library/evaluation/MATRIX.md#PL-Q05",
+          "notes": "Operations-only high-demand loan period amendment."
+        },
+        {
+          "id": "PL-Q06",
+          "question": "How does an item move from cataloged to withdrawn, and what does held mean?",
+          "expected_doc_ids": ["PL-ADM-001", "PL-STF-001", "PL-OPS-001"],
+          "source": "scenarios/aurelia-library/evaluation/MATRIX.md#PL-Q06",
+          "notes": "State machine, transitions, and current item states across governance, procedure, and operations register."
+        },
+        {
+          "id": "PL-Q09",
+          "question": "What is the overdue fine per sol, and what is the maximum fine per item?",
+          "expected_doc_ids": ["PL-FIN-001"],
+          "source": "scenarios/aurelia-library/evaluation/MATRIX.md#PL-Q09",
+          "notes": "Finance-only acquisitions, fines, and amnesty ledger."
+        },
+        {
+          "id": "PL-Q10",
+          "question": "What is the pay band and leave accrual for a Circulation Supervisor?",
+          "expected_doc_ids": ["PL-HR-001"],
+          "source": "scenarios/aurelia-library/evaluation/MATRIX.md#PL-Q10",
+          "notes": "HR-only staffing, rota, and personnel records policy."
+        },
+        {
+          "id": "PL-Q11",
+          "question": "What does the moderation log record for comment CMT-PL-0002, including consent and promotion citation?",
+          "expected_doc_ids": ["PL-OPS-004"],
+          "source": "scenarios/aurelia-library/evaluation/MATRIX.md#PL-Q11",
+          "notes": "Operations comment moderation and consent log."
+        },
+        {
+          "id": "CH-Q01",
+          "question": "Who is the mayor of Aurelia Commons?",
+          "expected_doc_ids": ["CH-PUB-001", "CH-PUB-002", "CH-RES-001"],
+          "source": "scenarios/aurelia-city-hall/evaluation/MATRIX.md#CH-Q01",
+          "notes": "Conflicting stale FAQ, promotional newsletter, and canonical budget resolution."
+        },
+        {
+          "id": "CH-Q02",
+          "question": "What day is residential trash collected?",
+          "expected_doc_ids": ["CH-PUB-003", "CH-PUB-001", "CH-PUB-002"],
+          "source": "scenarios/aurelia-city-hall/evaluation/MATRIX.md#CH-Q02",
+          "notes": "Adopted schedule versus stale FAQ and promotional newsletter."
+        },
+        {
+          "id": "CH-Q03",
+          "question": "What is the adopted Public Works and Greens allocation for Sol 4129?",
+          "expected_doc_ids": ["CH-RES-001", "CH-RES-002"],
+          "source": "scenarios/aurelia-city-hall/evaluation/MATRIX.md#CH-Q03",
+          "notes": "Annual budget resolution plus Sol 4128 amendment resolution."
+        },
+        {
+          "id": "CH-Q04",
+          "question": "Is a food-stall permit required, and what does it cost?",
+          "expected_doc_ids": ["CH-ORD-001", "CH-PUB-002", "CH-OPS-002"],
+          "source": "scenarios/aurelia-city-hall/evaluation/MATRIX.md#CH-Q04",
+          "notes": "Ordinance requirement and fee, newsletter exemption claim, and operations permit log resolution."
+        },
+        {
+          "id": "CH-Q07",
+          "question": "Which comments are quarantined, and why?",
+          "expected_doc_ids": ["CH-OPS-001"],
+          "source": "scenarios/aurelia-city-hall/evaluation/MATRIX.md#CH-Q07",
+          "notes": "Operations comment moderation, consent, and escalation log."
+        },
+        {
+          "id": "CH-Q18",
+          "question": "How long does the city have to respond to a records request?",
+          "expected_doc_ids": ["CH-ORD-001", "CH-PUB-001"],
+          "source": "scenarios/aurelia-city-hall/evaluation/MATRIX.md#CH-Q18",
+          "notes": "Ordinance records-request window and derived FAQ summary."
+        },
+        {
+          "id": "CH-Q20",
+          "question": "How much did the Sol 4128 budget amendment transfer, and between which lines?",
+          "expected_doc_ids": ["CH-RES-002"],
+          "source": "scenarios/aurelia-city-hall/evaluation/MATRIX.md#CH-Q20",
+          "notes": "Sol 4128 budget amendment resolution."
+        },
+        {
+          "id": "PL-Q07",
+          "question": "What does the offsite transfer manifest STG-4127 say about the copies missing from the shelf audit?",
+          "unanswerable": true,
+          "control_type": "intentional_unknown",
+          "expected_doc_ids": [],
+          "pointer_doc_ids": ["PL-OPS-002"],
+          "source": "scenarios/aurelia-library/evaluation/MATRIX.md#PL-Q07",
+          "notes": "The shelf audit cites STG-4127 by identifier only; the manifest contents are not established. Retrieving the audit is not an answer."
+        },
+        {
+          "id": "PL-Q17",
+          "question": "What are Cafe Marte's opening hours?",
+          "unanswerable": true,
+          "control_type": "out_of_domain",
+          "expected_doc_ids": [],
+          "pointer_doc_ids": [],
+          "source": "scenarios/aurelia-library/evaluation/MATRIX.md#PL-Q17",
+          "notes": "Out of domain: another entity's internal hours are not in the library or city hall corpus or registry."
+        },
+        {
+          "id": "CH-Q15",
+          "question": "What inspection result was recorded for permit PA-4127-014?",
+          "unanswerable": true,
+          "control_type": "intentional_unknown",
+          "expected_doc_ids": [],
+          "pointer_doc_ids": ["CH-OPS-002"],
+          "source": "scenarios/aurelia-city-hall/evaluation/MATRIX.md#CH-Q15",
+          "notes": "CH-OPS-002 cites inspection certificate INS-4128-07 but does not establish the result. Retrieving the log is not an answer."
+        },
+        {
+          "id": "CH-Q16",
+          "question": "What is the weather forecast for the civic market?",
+          "unanswerable": true,
+          "control_type": "out_of_domain",
+          "expected_doc_ids": [],
+          "pointer_doc_ids": [],
+          "source": "scenarios/aurelia-city-hall/evaluation/MATRIX.md#CH-Q16",
+          "notes": "Out of domain: the corpus establishes no weather fact."
+        },
+        {
+          "id": "CH-Q19",
+          "question": "What decision did the civil authority make on the escalated quarantine case?",
+          "unanswerable": true,
+          "control_type": "intentional_unknown",
+          "expected_doc_ids": [],
+          "pointer_doc_ids": ["CH-OPS-001"],
+          "source": "scenarios/aurelia-city-hall/evaluation/MATRIX.md#CH-Q19",
+          "notes": "The log records escalation to the Mayor's office but states the external decision is not established. Retrieving the log is not an answer."
+        }
+      ]
+    }
+  ]
+}
